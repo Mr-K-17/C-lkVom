@@ -1,0 +1,214 @@
+{
+  "source": "Central Silk Board Rearing Manual / Field Guidelines",
+  "verified": false,
+  "disclaimer": {
+    "en": "Possible diagnosis, not confirmed. Consult your sericulture officer.",
+    "kn": "ಸಾಧ್ಯವಿರುವ ರೋಗನಿರ್ಣಯ, ದೃಢಪಟ್ಟಿಲ್ಲ. ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+    "hi": "संभावित निदान, पुष्टि नहीं हुई। अपने रेशम अधिकारी से परामर्श करें।"
+  },
+  "general_precautions": {
+    "en": [
+      "Immediately isolate affected silkworms from healthy rearing trays",
+      "Feed only clean, dry mulberry leaves; avoid damp or dusty leaves",
+      "Ensure proper ventilation and maintain rearing room hygiene",
+      "Collect and safely dispose of sick larvae away from the rearing house",
+      "Consult your local sericulture extension officer for batch inspection"
+    ],
+    "kn": [
+      "ಬಾಧಿತ ರೇಷ್ಮೆ ಹುಳುಗಳನ್ನು ತಕ್ಷಣವೇ ಆರೋಗ್ಯಕರ ತಟ್ಟೆಗಳಿಂದ ಪ್ರತ್ಯೇಕಿಸಿ",
+      "ಸ್ವಚ್ಛ, ಒಣ ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಗಳನ್ನು ಮಾತ್ರ ನೀಡಿ; ಒದ್ದೆ ಎಲೆಗಳನ್ನು ತಪ್ಪಿಸಿ",
+      "ಸಾಕಾಣಿಕೆ ಕೊಠಡಿಯಲ್ಲಿ ಸೂಕ್ತ ಗಾಳಿಯಾಡುವಿಕೆ ಮತ್ತು ನೈರ್ಮಲ್ಯ ಕಾಪಾಡಿ",
+      "ಅನಾರೋಗ್ಯದ ಹುಳುಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ಸಾಕಾಣಿಕೆ ಮನೆಯಿಂದ ದೂರ ವಿಲೇವಾರಿ ಮಾಡಿ",
+      "ಬ್ಯಾಚ್ ಪರಿಶೀಲನೆಗಾಗಿ ನಿಮ್ಮ ಸ್ಥಳೀಯ ರೇಷ್ಮೆ ವಿಸ್ತರಣಾ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+    ],
+    "hi": [
+      "संक्रमित रेशमकीटों को तुरंत स्वस्थ पालन ट्रे से अलग करें",
+      "केवल साफ और सूखी शहतूत पत्तियां खिलाएं; गीली पत्तियों से बचें",
+      "पालन कक्ष में उचित हवादार व्यवस्था और स्वच्छता बनाए रखें",
+      "बीमार लार्वा को एकत्र कर पालन घर से दूर सुरक्षित रूप से नष्ट करें",
+      "बैच निरीक्षण के लिए अपने स्थानीय रेशम विस्तार अधिकारी से परामर्श करें"
+    ]
+  },
+  "diseases": {
+    "grasserie": {
+      "name": {
+        "en": "Grasserie (NPV)",
+        "kn": "ಗ್ರಾಸೆರಿ (NPV)",
+        "hi": "ग्रासेरी (NPV)"
+      },
+      "precautions": {
+        "en": [
+          "Isolate and safely dispose of all swollen, shiny larvae immediately",
+          "Thoroughly clean and disinfect rearing trays and bed materials",
+          "Ensure good cross-ventilation in the rearing room to reduce humidity",
+          "Avoid feeding wet or overcrowded mulberry leaves",
+          "Consult your sericulture officer for approved disinfection procedures"
+        ],
+        "kn": [
+          "ಊದಿಕೊಂಡ, ಹೊಳೆಯುವ ಎಲ್ಲಾ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ಪ್ರತ್ಯೇಕಿಸಿ ವಿಲೇವಾರಿ ಮಾಡಿ",
+          "ಸಾಕಾಣಿಕೆ ತಟ್ಟೆಗಳು ಮತ್ತು ಹಾಸಿಗೆ ವಸ್ತುಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ",
+          "ಆರ್ದ್ರತೆ ಕಡಿಮೆ ಮಾಡಲು ಸಾಕಾಣಿಕೆ ಕೋಣೆಯಲ್ಲಿ ಉತ್ತಮ ಗಾಳಿಯಾಡುವಿಕೆಯನ್ನು ಖಚಿತಪಡಿಸಿ",
+          "ತೇವವಾದ ಅಥವಾ ಕಿಕ್ಕಿರಿದ ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಗಳನ್ನು ತಿನ್ನಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ",
+          "ಅನುಮೋದಿತ ಸೋಂಕುನಿವಾರಕ ವಿಧಾನಗಳಿಗಾಗಿ ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        ],
+        "hi": [
+          "सूजे हुए और चमकदार लार्वा को तुरंत अलग करके सुरक्षित नष्ट करें",
+          "पालन ट्रे और बिस्तर की सामग्री को अच्छी तरह साफ करें",
+          "नमी कम करने के लिए पालन कक्ष में अच्छा वेंटिलेशन सुनिश्चित करें",
+          "गीली या अत्यधिक घनी शहतूत की पत्तियां खिलाने से बचें",
+          "अनुमोदित कीटाणुशोधन प्रक्रिया के लिए रेशम अधिकारी से परामर्श करें"
+        ]
+      }
+    },
+    "flacherie": {
+      "name": {
+        "en": "Flacherie",
+        "kn": "ಫ್ಲಾಚೆರಿ",
+        "hi": "फ्लेचरी"
+      },
+      "precautions": {
+        "en": [
+          "Promptly remove and dispose of soft or sluggish larvae",
+          "Ensure bed drying and dust rearing beds with approved bed disinfectant",
+          "Feed only fresh, dry, high-quality mulberry leaves",
+          "Maintain optimal rearing temperature (24-28°C)",
+          "Consult your sericulture officer if mortality continues"
+        ],
+        "kn": [
+          "ಮೃದು ಅಥವಾ ಮಂದವಾಗಿರುವ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ತೆಗೆದುಹಾಕಿ ವಿಲೇವಾರಿ ಮಾಡಿ",
+          "ಹಾಸಿಗೆ ಒಣಗುವಂತೆ ನೋಡಿಕೊಳ್ಳಿ ಮತ್ತು ಅನುಮೋದಿತ ಹಾಸಿಗೆ ಸೋಂಕುನಿವಾರಕ ಬಳಸಿ",
+          "ಕೇವಲ ತಾಜಾ, ಒಣ, ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಗಳನ್ನು ಮಾತ್ರ ನೀಡಿ",
+          "ಸೂಕ್ತವಾದ ಸಾಕಾಣಿಕೆ ತಾಪಮಾನವನ್ನು (24-28°C) ಕಾಪಾಡಿಕೊಳ್ಳಿ",
+          "ಹುಳುಗಳ ಸಾವು ಮುಂದುವರಿದರೆ ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        ],
+        "hi": [
+          "मुलायम या सुस्त लार्वा को तुरंत हटाकर सुरक्षित नष्ट करें",
+          "बिस्तर सुखाएं और अनुमोदित बिस्तर कीटाणुनाशक का उपयोग करें",
+          "केवल ताजी, सूखी और उच्च गुणवत्ता वाली शहतूत पत्तियां खिलाएं",
+          "उचित पालन तापमान (24-28°C) बनाए रखें",
+          "यदि मृत्यु जारी रहती है तो अपने रेशम अधिकारी से परामर्श करें"
+        ]
+      }
+    },
+    "white_muscardine": {
+      "name": {
+        "en": "White Muscardine",
+        "kn": "ಬಿಳಿ ಮಸ್ಕಾರ್ಡಿನ್",
+        "hi": "सफेद मस्कार्डिन"
+      },
+      "precautions": {
+        "en": [
+          "Carefully pick and destroy mummified or white powdered larvae",
+          "Dust rearing beds with approved anti-muscardine bed dust",
+          "Significantly reduce humidity in the rearing room and improve airflow",
+          "Avoid direct contact between infected trays and healthy worms",
+          "Consult your sericulture officer for proper antifungal schedule"
+        ],
+        "kn": [
+          "ಗಟ್ಟಿಯಾದ ಅಥವಾ ಬಿಳಿ ಪುಡಿ ಆವರಿಸಿದ ಹುಳುಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಸಂಗ್ರಹಿಸಿ ನಾಶಮಾಡಿ",
+          "ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆಗಳ ಮೇಲೆ ಅನುಮೋದಿತ ಮಸ್ಕಾರ್ಡಿನ್ ವಿರೋಧಿ ಪುಡಿಯನ್ನು ಸಿಂಪಡಿಸಿ",
+          "ಸಾಕಾಣಿಕೆ ಕೋಣೆಯಲ್ಲಿ ಆರ್ದ್ರತೆಯನ್ನು ಗಮನಾರ್ಹವಾಗಿ ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಗಾಳಿಯ ಹರಿವು ಸುಧಾರಿಸಿ",
+          "ಸೋಂಕಿತ ತಟ್ಟೆಗಳು ಮತ್ತು ಆರೋಗ್ಯಕರ ಹುಳುಗಳ ನಡುವೆ ನೇರ ಸಂಪರ್ಕವನ್ನು ತಪ್ಪಿಸಿ",
+          "ಸೂಕ್ತ ಶಿಲೀಂಧ್ರನಾಶಕ ವೇಳಾಪಟ್ಟಿಗಾಗಿ ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        ],
+        "hi": [
+          "कठोर या सफेद पाउडर वाले मृत लार्वा को सावधानीपूर्वक नष्ट करें",
+          "पालन बिस्तर पर अनुशंसित एंटी-मस्कार्डिन पाउडर का छिड़काव करें",
+          "पालन कक्ष में नमी को कम करें और हवा का प्रवाह बेहतर बनाएं",
+          "संक्रमित ट्रे और स्वस्थ कीटों के बीच सीधे संपर्क से बचें",
+          "उचित कवकनाशी मार्गदर्शन के लिए अपने रेशम अधिकारी से परामर्श करें"
+        ]
+      }
+    },
+    "green_muscardine": {
+      "name": {
+        "en": "Green Muscardine",
+        "kn": "ಹಸಿರು ಮಸ್ಕಾರ್ಡಿನ್",
+        "hi": "हरी मस्कार्डिन"
+      },
+      "precautions": {
+        "en": [
+          "Collect all larvae showing green fungal efflorescence and burn safely",
+          "Apply recommended bed disinfectant to curb fungal spore transmission",
+          "Regulate indoor humidity and keep trays clean and dry",
+          "Thoroughly wash hands and trays before handling next feed",
+          "Consult your sericulture officer for outbreak management"
+        ],
+        "kn": [
+          "ಹಸಿರು ಶಿಲೀಂಧ್ರ ಕಾಣಿಸಿಕೊಂಡ ಎಲ್ಲಾ ಹುಳುಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ಸುಟ್ಟುಹಾಕಿ",
+          "ಶಿಲೀಂಧ್ರ ಹರಡುವಿಕೆಯನ್ನು ತಡೆಯಲು ಶಿಫಾರಸು ಮಾಡಿದ ಹಾಸಿಗೆ ಸೋಂಕುನಿವಾರಕ ಬಳಸಿ",
+          "ಕೋಣೆಯೊಳಗಿನ ಆರ್ದ್ರತೆಯನ್ನು ನಿಯಂತ್ರಿಸಿ ಮತ್ತು ತಟ್ಟೆಗಳನ್ನು ಒಣಗಿ ಇರಿಸಿ",
+          "ಮುಂದಿನ ಆಹಾರ ನೀಡುವ ಮೊದಲು ಕೈಗಳನ್ನು ಮತ್ತು ತಟ್ಟೆಗಳನ್ನು ಚೆನ್ನಾಗಿ ತೊಳೆಯಿರಿ",
+          "ರೋಗ ನಿರ್ವಹಣೆಗಾಗಿ ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        ],
+        "hi": [
+          "हरे कवक से प्रभावित सभी लार्वा को एकत्र कर सुरक्षित जलाएं",
+          "कवक बीजाणुओं के प्रसार को रोकने के लिए अनुशंसित कीटाणुनाशक लगाएं",
+          "कमरे की नमी को नियंत्रित करें और ट्रे को साफ और सूखा रखें",
+          "अगला भोजन देने से पहले हाथ और ट्रे अच्छी तरह धोएं",
+          "प्रकोप प्रबंधन के लिए अपने रेशम अधिकारी से परामर्श करें"
+        ]
+      }
+    },
+    "pebrine": {
+      "name": {
+        "en": "Pebrine",
+        "kn": "ಪೆಬ್ರಿನ್",
+        "hi": "पेब्रिन"
+      },
+      "precautions": {
+        "en": [
+          "Pebrine is highly contagious; immediately report to the sericulture officer",
+          "Isolate suspected batches to avoid trans-tray infection",
+          "Source eggs only from certified disease-free grainages (DFLs)",
+          "Thoroughly disinfect entire rearing house and all appliances",
+          "Consult your sericulture officer for microscopic examination of moths"
+        ],
+        "kn": [
+          "ಪೆಬ್ರಿನ್ ಅತ್ಯಂತ ಸಾಂಕ್ರಾಮಿಕ ರೋಗ; ತಕ್ಷಣವೇ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಗೆ ವರದಿ ಮಾಡಿ",
+          "ಸೋಂಕು ಹರಡುವುದನ್ನು ತಪ್ಪಿಸಲು ಶಂಕಿತ ಬ್ಯಾಚ್‌ಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ",
+          "ಪ್ರಮಾಣೀಕೃತ ರೋಗಮುಕ್ತ ಧಾನ್ಯಗಳಿಂದ (DFLs) ಮಾತ್ರ ಮೊಟ್ಟೆಗಳನ್ನು ಖರೀದಿಸಿ",
+          "ಸಂಪೂರ್ಣ ಸಾಕಾಣಿಕೆ ಮನೆ ಮತ್ತು ಎಲ್ಲಾ ಉಪಕರಣಗಳನ್ನು ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ",
+          "ಪತಂಗಗಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಪರೀಕ್ಷೆಗಾಗಿ ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        ],
+        "hi": [
+          "पेब्रिन अत्यधिक संक्रामक है; तुरंत रेशम अधिकारी को सूचित करें",
+          "संक्रमण से बचने के लिए संदिग्ध बैचों को तुरंत अलग करें",
+          "केवल प्रमाणित रोग-मुक्त ग्रेनेज (DFLs) से अंडे खरीदें",
+          "पूरे पालन घर और सभी उपकरणों को अच्छी तरह कीटाणुरहित करें",
+          "कीटों की सूक्ष्मदर्शी जांच के लिए रेशम अधिकारी से संपर्क करें"
+        ]
+      }
+    },
+    "septicemia": {
+      "name": {
+        "en": "Septicemia",
+        "kn": "ಸೆಪ್ಟಿಸೀಮಿಯಾ",
+        "hi": "सेप्टीसीमिया"
+      },
+      "precautions": {
+        "en": [
+          "Remove and dispose of black-spotted and dead larvae immediately",
+          "Avoid injury to larvae during bed cleaning and leaf chopping",
+          "Ensure clean handling and do not feed fermented or spoiled leaves",
+          "Keep the rearing environment clean and well-aired",
+          "Consult your sericulture officer if sudden mortality occurs"
+        ],
+        "kn": [
+          "ಕಪ್ಪು ಚುಕ್ಕೆಗಳುಳ್ಳ ಮತ್ತು ಸತ್ತ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ತೆಗೆದುಹಾಕಿ ವಿಲೇವಾರಿ ಮಾಡಿ",
+          "ಹಾಸಿಗೆ ಸ್ವಚ್ಛಗೊಳಿಸುವಾಗ ಮತ್ತು ಎಲೆ ಕತ್ತರಿಸುವಾಗ ಹುಳುಗಳಿಗೆ ಗಾಯವಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ",
+          "ಹುದುಗಿದ ಅಥವಾ ಹಾಳಾದ ಎಲೆಗಳನ್ನು ತಿನ್ನಿಸಬೇಡಿ",
+          "ಸಾಕಾಣಿಕೆ ಪರಿಸರವನ್ನು ಸ್ವಚ್ಛವಾಗಿ ಮತ್ತು ಗಾಳಿಯಾಡುವಂತೆ ಇರಿಸಿ",
+          "ಹಠಾತ್ ಸಾವು ಸಂಭವಿಸಿದರೆ ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        ],
+        "hi": [
+          "काले धब्बों वाले और मृत लार्वा को तुरंत हटाकर नष्ट करें",
+          "सफाई और पत्तियां काटते समय लार्वा को चोट लगने से बचाएं",
+          "खराब या बासी पत्तियां न खिलाएं",
+          "पालन परिवेश को साफ और हवादार रखें",
+          "अचानक मृत्यु दर बढ़ने पर रेशम अधिकारी से परामर्श करें"
+        ]
+      }
+    }
+  }
+}

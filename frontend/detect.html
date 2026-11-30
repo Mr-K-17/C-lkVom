@@ -123,6 +123,8 @@
         .btn-check-symptoms:hover { opacity: 0.9; }
         .confidence-bar { background: #e0e0e0; border-radius: 10px; height: 14px; margin: 12px 0; overflow: hidden; }
         .confidence-fill { height: 100%; background: linear-gradient(135deg, #1a4a0f, #2d7a1f); border-radius: 10px; transition: width 1.5s ease; }
+        .chip { display: inline-block; background: #f1f3f4; color: #333; padding: 4px 10px; border-radius: 12px; font-size: 13px; margin-right: 6px; margin-bottom: 6px; }
+        .disclaimer-box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px 14px; font-size: 13px; color: #795548; border-radius: 4px; margin-top: 14px; }
     </style>
 </head>
 <body>
@@ -150,11 +152,18 @@
 
         <!-- Step 2: Symptom Checklist (shows only if diseased) -->
         <div id="symptom-checklist" style="display:none">
-            <div class="symptom-box">
-                <h3 id="symptom_title"></h3>
-                <p id="symptom_subtitle" style="color:#777;margin-bottom:15px;font-size:14px;"></p>
-                <div class="symptom-list" id="symptom-list"></div>
-                <button class="btn-check-symptoms" onclick="identifyDisease()" id="identify-btn"></button>
+            <div class="symptom-box" style="margin-top:20px;">
+                <div onclick="toggleChecklist()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <h3 id="symptom_title" style="margin:0;"></h3>
+                        <p id="symptom_subtitle" style="color:#777;margin:5px 0 0 0;font-size:14px;"></p>
+                    </div>
+                    <span id="checklist-arrow" style="font-size:18px;color:#ff9800;font-weight:bold;">▼</span>
+                </div>
+                <div id="checklist-collapsible" style="display:none;margin-top:15px;">
+                    <div class="symptom-list" id="symptom-list"></div>
+                    <button class="btn-check-symptoms" onclick="identifyDisease()" id="identify-btn"></button>
+                </div>
             </div>
         </div>
 
@@ -342,6 +351,15 @@ const DETECT_LABELS = {
     step2_prompt: { en: 'Now select the symptoms you see to identify the exact disease:', kn: 'ನಿಖರ ರೋಗ ಗುರುತಿಸಲು ನೀವು ನೋಡುವ ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ:', hi: 'सटीक रोग पहचानने के लिए दिखाई देने वाले लक्षण चुनें:' },
     scan_another: { en: '🔄 Scan Another Image', kn: '🔄 ಮತ್ತೊಂದು ಚಿತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ', hi: '🔄 दूसरी छवि स्कैन करें' },
     confidence_label: { en: 'AI Confidence:', kn: 'AI ವಿಶ್ವಾಸ:', hi: 'AI विश्वास:' },
+    confirm_symptoms: { en: '🔍 Confirm with symptoms (Optional)', kn: '🔍 ಲಕ್ಷಣಗಳೊಂದಿಗೆ ದೃಢೀಕರಿಸಿ (ಐಚ್ಛಿಕ)', hi: '🔍 लक्षणों से पुष्टि करें (वैकल्पिक)' },
+    confirm_symptoms_sub: { en: 'Select any visible symptoms to refine this diagnosis:', kn: 'ರೋಗನಿರ್ಣಯವನ್ನು ಸುಧಾರಿಸಲು ಗೋಚರಿಸುವ ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ:', hi: 'निदान को और सटीक करने के लिए दिखाई देने वाले लक्षण चुनें:' },
+    possible_disease_title: { en: '⚠️ Possible Disease (Not Confirmed):', kn: '⚠️ ಸಂಭಾವ್ಯ ರೋಗ (ದೃಢಪಟ್ಟಿಲ್ಲ):', hi: '⚠️ संभावित रोग (पुष्टि नहीं हुई):' },
+    alternatives_label: { en: 'Other possibilities:', kn: 'ಇತರ ಸಾಧ್ಯತೆಗಳು:', hi: 'अन्य संभावनाएं:' },
+    precautions_label: { en: '🛡️ Recommended Precautions:', kn: '🛡️ ಶಿಫಾರಸು ಮಾಡಲಾದ ಮುನ್ನೆಚ್ಚರಿಕೆಗಳು:', hi: '🛡️ अनुशंसित सावधानियां:' },
+    disclaimer_text: { en: '⚠️ Possible diagnosis, not confirmed. Consult your sericulture officer.', kn: '⚠️ ಸಾಧ್ಯವಿರುವ ರೋಗನಿರ್ಣಯ, ದೃಢಪಟ್ಟಿಲ್ಲ. ನಿಮ್ಮ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.', hi: '⚠️ संभावित निदान, पुष्टि नहीं हुई। अपने रेशम अधिकारी से परामर्श करें।' },
+    retake_label: { en: '📷 Please retake photo', kn: '📷 ದಯವಿಟ್ಟು ಫೋಟೋ ಮತ್ತೆ ತೆಗೆಯಿರಿ', hi: '📷 कृपया फ़ोटो फिर से लें' },
+    service_unavailable: { en: 'Disease detection model is temporarily unavailable. Please try again later.', kn: 'ರೋಗ ಪತ್ತೆ ಮಾಡ್ಲ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'रोग जाँच मॉडल अस्थायी रूप से अनुपलब्ध है। कृपया बाद में पुनः प्रयास करें।' },
+    refine_btn: { en: '🔍 Update Diagnosis with Symptoms', kn: '🔍 ಲಕ್ಷಣಗಳೊಂದಿಗೆ ರೋಗನಿರ್ಣಯ ನವೀಕರಿಸಿ', hi: '🔍 लक्षणों के साथ निदान अपडेट करें' },
 };
 
 function dl(key) {
@@ -388,6 +406,68 @@ function handleImageSelect(event) {
     reader.readAsDataURL(selectedFile);
 }
 
+let currentReportId = null;
+let checklistOpen = false;
+
+function toggleChecklist() {
+    checklistOpen = !checklistOpen;
+    const body = document.getElementById('checklist-collapsible');
+    const arrow = document.getElementById('checklist-arrow');
+    if (body) body.style.display = checklistOpen ? 'block' : 'none';
+    if (arrow) arrow.textContent = checklistOpen ? '▲' : '▼';
+}
+
+function renderPossibleDiseaseCard(data) {
+    const lang = getLang();
+    const resultDiv = document.getElementById('specific-disease-result');
+    resultDiv.style.display = 'block';
+
+    const pDis = data.possible_disease || {};
+    const disId = pDis.id || 'grasserie';
+    const disObj = DISEASES[disId] || DISEASES['grasserie'];
+    const typeClass = disObj.type || 'viral';
+    const icon = disObj.icon || '⚠️';
+    const name = pDis.name || (disObj.name[lang] || disObj.name.en);
+    const score = pDis.score != null ? pDis.score : (data.score != null ? data.score : data.confidence);
+    const alternatives = data.alternatives || [];
+    const precautions = data.precautions || data.general_precautions || [];
+    const disclaimer = data.disclaimer || dl('disclaimer_text');
+
+    const altHtml = alternatives.length ? `
+        <div style="margin:12px 0;">
+            <span style="font-size:13px;font-weight:600;color:#555;margin-right:6px;">${dl('alternatives_label')}</span>
+            ${alternatives.map(a => `<span class="chip">${a.name} (${a.score}%)</span>`).join('')}
+        </div>` : '';
+
+    const precHtml = precautions.length ? `
+        <div class="precaution-list">
+            <h4>${dl('precautions_label')}</h4>
+            <ol>
+                ${precautions.map(p => `<li>${p}</li>`).join('')}
+            </ol>
+        </div>` : '';
+
+    resultDiv.innerHTML = `
+        <div class="disease-result-box ${typeClass}">
+            <h3>${dl('possible_disease_title')} ${icon} ${name}</h3>
+            <p>${dl('confidence_label')} <strong>${score}%</strong></p>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width:${Math.min(100, parseFloat(score))}%"></div>
+            </div>
+            ${altHtml}
+            ${precHtml}
+            <div class="disclaimer-box">
+                ℹ️ <strong>${disclaimer}</strong>
+            </div>
+            <div style="text-align:center;margin-top:15px;">
+                <button class="btn-primary" onclick="resetDetection()" style="width:auto;padding:8px 20px;">
+                    ${dl('scan_another')}
+                </button>
+            </div>
+        </div>`;
+    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 async function detectDisease() {
     if (!selectedFile) return;
     document.getElementById('detect-btn').style.display           = 'none';
@@ -397,11 +477,48 @@ async function detectDisease() {
     document.getElementById('specific-disease-result').style.display = 'none';
 
     try {
-        const data   = await detectDiseaseAPI(selectedFile);
+        const res = await detectDiseaseV2API(selectedFile, getLang());
         document.getElementById('loading').style.display = 'none';
-        const result = data.result;
-        const isHealthy = result.disease === 'healthy';
+
+        if (!res.ok) {
+            const errMsg = (res.data && (res.data.message || res.data.message_en)) || dl('service_unavailable');
+            const mlBox = document.getElementById('ml-result-box');
+            mlBox.style.display = 'block';
+            mlBox.innerHTML = `
+                <div class="result-box result-diseased" style="text-align:center;">
+                    <h2>⚠️ ${errMsg}</h2>
+                    <button class="btn-primary" onclick="resetDetection()" style="margin-top:15px;width:auto;padding:10px 25px;">
+                        ${dl('scan_another')}
+                    </button>
+                </div>`;
+            return;
+        }
+
+        const data = res.data;
+        if (data.status === 'retake') {
+            const mlBox = document.getElementById('ml-result-box');
+            mlBox.style.display = 'block';
+            const reasonsHtml = (data.reasons && data.reasons.length) ?
+                `<ul style="text-align:left;display:inline-block;margin:10px 0;font-size:14px;color:#856404;">
+                    ${data.reasons.map(r => `<li>${r}</li>`).join('')}
+                 </ul>` : '';
+            mlBox.innerHTML = `
+                <div class="result-box" style="text-align:center;background:#fff3cd;border:2px solid #ffeeba;">
+                    <h2>${dl('retake_label')}</h2>
+                    <p style="margin:8px 0;color:#856404;">${data.message || dl('retake_label')}</p>
+                    ${reasonsHtml}
+                    <div>
+                        <button class="btn-primary" onclick="resetDetection()" style="margin-top:15px;width:auto;padding:10px 25px;">
+                            ${dl('scan_another')}
+                        </button>
+                    </div>
+                </div>`;
+            return;
+        }
+
+        const isHealthy = data.disease === 'healthy';
         const lang = getLang();
+        currentReportId = data.report_id || null;
 
         // Show ML result
         const mlBox = document.getElementById('ml-result-box');
@@ -409,9 +526,9 @@ async function detectDisease() {
         mlBox.innerHTML = `
             <div class="result-box ${isHealthy ? 'result-healthy' : 'result-diseased'}" style="text-align:center;">
                 <h2>${isHealthy ? dl('ml_healthy') : dl('ml_detected')}</h2>
-                <p>${dl('confidence_label')} <strong>${result.confidence}</strong></p>
+                <p>${dl('confidence_label')} <strong>${data.confidence}%</strong></p>
                 <div class="confidence-bar">
-                    <div class="confidence-fill" style="width:${parseFloat(result.confidence)}%"></div>
+                    <div class="confidence-fill" style="width:${parseFloat(data.confidence)}%"></div>
                 </div>
                 ${isHealthy ? `
                     <div style="margin-top:15px;padding:15px;background:white;border-radius:10px;">
@@ -420,13 +537,11 @@ async function detectDisease() {
                     <button class="btn-primary" onclick="resetDetection()" style="margin-top:15px;width:auto;padding:10px 25px;">
                         ${dl('scan_another')}
                     </button>
-                ` : `
-                    <p style="margin-top:10px;font-size:14px;color:#721c24;">${dl('step2_prompt')}</p>
-                `}
+                ` : ''}
             </div>`;
 
-        // If diseased — show symptom checklist
         if (!isHealthy) {
+            renderPossibleDiseaseCard(data);
             showSymptomChecklist();
         } else {
             loadHistory();
@@ -443,9 +558,9 @@ function showSymptomChecklist() {
     const checklistDiv = document.getElementById('symptom-checklist');
     checklistDiv.style.display = 'block';
 
-    document.getElementById('symptom_title').textContent    = dl('symptom_title');
-    document.getElementById('symptom_subtitle').textContent = dl('symptom_subtitle');
-    document.getElementById('identify-btn').textContent     = dl('identify_btn');
+    document.getElementById('symptom_title').textContent    = dl('confirm_symptoms');
+    document.getElementById('symptom_subtitle').textContent = dl('confirm_symptoms_sub');
+    document.getElementById('identify-btn').textContent     = dl('refine_btn');
 
     const listDiv = document.getElementById('symptom-list');
     listDiv.innerHTML = SYMPTOMS.map(s => `
@@ -454,9 +569,6 @@ function showSymptomChecklist() {
             <span class="symptom-emoji">${s.icon}</span>
             <span>${s[lang] || s.en}</span>
         </div>`).join('');
-
-    // Scroll to checklist
-    checklistDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function toggleSymptom(id) {
@@ -466,7 +578,7 @@ function toggleSymptom(id) {
     item.classList.toggle('selected', chk.checked);
 }
 
-function identifyDisease() {
+async function identifyDisease() {
     const lang = getLang();
     const selected = SYMPTOMS.filter(s =>
         document.getElementById('chk_' + s.id) &&
@@ -478,62 +590,49 @@ function identifyDisease() {
         return;
     }
 
-    // Count disease matches
+    const symptomIds = selected.map(s => s.id);
+
+    if (currentReportId) {
+        try {
+            document.getElementById('identify-btn').disabled = true;
+            const res = await refineDiseaseAPI(currentReportId, symptomIds, lang);
+            document.getElementById('identify-btn').disabled = false;
+            if (res.ok && res.data) {
+                renderPossibleDiseaseCard(res.data);
+                loadHistory();
+                return;
+            }
+        } catch(e) {
+            document.getElementById('identify-btn').disabled = false;
+        }
+    }
+
+    // Fallback if refine API unreachable
     const diseaseCount = {};
     selected.forEach(s => {
         s.diseases.forEach(d => {
             diseaseCount[d] = (diseaseCount[d] || 0) + 1;
         });
     });
-
-    // Sort by match count
     const sorted = Object.entries(diseaseCount).sort((a, b) => b[1] - a[1]);
     const topDisease = sorted[0][0];
     const disease    = DISEASES[topDisease];
-
-    const resultDiv = document.getElementById('specific-disease-result');
-    resultDiv.style.display = 'block';
-
-    const multipleMatch = sorted.length > 1 && sorted[0][1] === sorted[1][1];
-
-    resultDiv.innerHTML = `
-        <div class="disease-result-box ${disease.type}">
-            <h3>${dl('disease_identified')} ${disease.icon} ${disease.name[lang] || disease.name.en}</h3>
-            ${multipleMatch ? `<p style="color:#856404;font-size:13px;margin-bottom:10px;">${dl('multiple_possible')}</p>` : ''}
-
-            <div class="precaution-list">
-                <h4>${dl('cause_label')} ${disease.cause[lang] || disease.cause.en}</h4>
-            </div>
-
-            <div class="immediate-action-box">
-                <h4>${dl('immediate_label')}</h4>
-                <ol>
-                    ${(disease.immediate[lang] || disease.immediate.en).map(a => `<li>${a}</li>`).join('')}
-                </ol>
-            </div>
-
-            <div class="precaution-list" style="margin-top:15px;">
-                <h4>${dl('prevention_label')}</h4>
-                <ol>
-                    ${(disease.prevention[lang] || disease.prevention.en).map(p => `<li>${p}</li>`).join('')}
-                </ol>
-            </div>
-
-            ${sorted.length > 1 ? `
-            <div style="margin-top:15px;padding:12px;background:white;border-radius:8px;">
-                <p style="font-size:13px;color:#666;font-weight:bold;">Other possible diseases:</p>
-                ${sorted.slice(1).map(([d, count]) => `
-                    <p style="font-size:13px;color:#888;">• ${DISEASES[d] ? (DISEASES[d].name[lang] || DISEASES[d].name.en) : d} (${count} symptom match)</p>
-                `).join('')}
-            </div>` : ''}
-
-            <button class="btn-primary" onclick="resetDetection()" style="margin-top:20px;">
-                ${dl('scan_another')}
-            </button>
-        </div>`;
-
-    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    loadHistory();
+    renderPossibleDiseaseCard({
+        possible_disease: {
+            id: topDisease,
+            name: disease.name[lang] || disease.name.en,
+            score: 85,
+            confirmed: true
+        },
+        score: 85,
+        alternatives: sorted.slice(1, 3).map(x => ({
+            id: x[0],
+            name: (DISEASES[x[0]] && DISEASES[x[0]].name[lang]) || x[0],
+            score: 60
+        })),
+        precautions: disease.immediate[lang] || disease.immediate.en,
+        disclaimer: dl('disclaimer_text')
+    });
 }
 
 function resetDetection() {

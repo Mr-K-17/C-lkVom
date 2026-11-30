@@ -17,8 +17,10 @@ Repo root: SilkWorm-main. Windows, Python 3.11, venv `.\venv`, use `python -m pi
 ## Status log (update ONE line per phase, nothing else)
 | Phase | Status | Branch/commit |
 |---|---|---|
-| 0 baseline | repo uploaded | - |
-| 1-12 | not started in this repo | - |
+| 0 baseline | DONE: git init, branch phase/detect-v2, db.sqlite3.backup, 6 new settings keys added, check blocked by SAC (torch DLL) pre-existing | phase/detect-v2 |
+| 1 pipeline+detect-v2+503 | DONE: quality.py, pipeline.py, v2_views.py, tests_v2.py created; urls.py patched; TRANSLATION_REVIEW.md created; syntax OK; check/tests blocked by SAC (pre-existing, not new) | phase/detect-v2 |
+| 2 auto disease + precautions | DONE: fusion.py, precautions.json, fusion_config.json, refine endpoint, detect.html card + collapsible checklist; syntax OK; check/tests blocked by Windows SAC torch DLL | phase/detect-v2 |
+| 3-12 | not started | - |
 
 ## Decisions
 - Option C hybrid disease ID: diseased score + optional checklist + priors; checklist optional; labelled "possible diagnosis".

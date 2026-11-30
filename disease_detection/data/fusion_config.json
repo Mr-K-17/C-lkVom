@@ -1,0 +1,30 @@
+{
+  "diseases": [
+    "grasserie",
+    "flacherie",
+    "white_muscardine",
+    "green_muscardine",
+    "pebrine",
+    "septicemia"
+  ],
+  "priors": {
+    "grasserie": 0.30,
+    "flacherie": 0.30,
+    "white_muscardine": 0.15,
+    "pebrine": 0.10,
+    "green_muscardine": 0.08,
+    "septicemia": 0.07
+  },
+  "symptom_weights": {
+    "yellow_swollen": { "grasserie": 1.0 },
+    "white_powder": { "white_muscardine": 1.0 },
+    "black_soft": { "flacherie": 1.0 },
+    "black_pepper": { "pebrine": 1.0 },
+    "green_mold": { "green_muscardine": 1.0 },
+    "sudden_death": { "septicemia": 1.0 },
+    "stop_feeding": { "flacherie": 0.5, "grasserie": 0.5 },
+    "diarrhea": { "flacherie": 0.6, "grasserie": 0.4 },
+    "hard_body": { "white_muscardine": 0.5, "green_muscardine": 0.5 },
+    "poor_cocoon": { "pebrine": 0.5, "grasserie": 0.5 }
+  }
+}

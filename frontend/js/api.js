@@ -36,6 +36,29 @@ async function detectDiseaseAPI(imageFile) {
     return res.json();
 }
 
+async function detectDiseaseV2API(imageFile, lang) {
+    const formData = new FormData();
+    formData.append('image', imageFile);
+    if (lang) formData.append('lang', lang);
+    const res = await fetch(`${API_URL}/disease/detect-v2/`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${getToken()}` },
+        body: formData
+    });
+    const data = await res.json();
+    return { ok: res.ok, status: res.status, data: data };
+}
+
+async function refineDiseaseAPI(reportId, symptoms, lang) {
+    const res = await fetch(`${API_URL}/disease/refine/`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ report_id: reportId, symptoms: symptoms, lang: lang })
+    });
+    const data = await res.json();
+    return { ok: res.ok, status: res.status, data: data };
+}
+
 async function getDiseaseHistoryAPI() {
     const res = await fetch(`${API_URL}/disease/history/`, { headers: authHeaders() });
     return res.json();

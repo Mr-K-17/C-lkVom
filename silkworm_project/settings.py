@@ -158,3 +158,11 @@ SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(hours=24),   # 24 hours
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),    # 7 days
 }
+
+# --- Seric AI Phase 0: new config keys (do not change existing settings) ---
+MODEL_FILE = BASE_DIR / 'ml_model' / 'silkworm_model.pth'
+GATE_MODEL_FILE = BASE_DIR / 'ml_model' / 'gate_model.pth'   # optional; skip if absent
+USE_GEMINI_GATE = False
+RETAKE_THRESHOLD = 0.15        # quality score below this -> retake
+OUTBREAK_MIN_COUNT = 5         # min reports to show on outbreak map
+OUTBREAK_DAYS = 30             # rolling window for outbreak aggregation
