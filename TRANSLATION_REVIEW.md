@@ -23,3 +23,14 @@
 | 2 | retake_label | 📷 Please retake photo | 📷 ದಯವಿಟ್ಟು ಫೋಟೋ ಮತ್ತೆ ತೆಗೆಯಿರಿ | 📷 कृपया फ़ोटो फिर से लें |
 | 2 | refine_btn | 🔍 Update Diagnosis with Symptoms | 🔍 ಲಕ್ಷಣಗಳೊಂದಿಗೆ ರೋಗನಿರ್ಣಯ ನವೀಕರಿಸಿ | 🔍 लक्षणों के साथ निदान अपडेट करें |
 
+## Phase 3 — Retake + not_silkworm states
+
+| Phase | Key | EN | KN | HI |
+|---|---|---|---|---|
+| 3 | retake_btn | 📷 Retake | 📷 ಮರುಚಿತ್ರೀಕರಿಸಿ | 📷 दोबारा लें |
+| 3 | not_silkworm_title | 🔍 Not a Silkworm | 🔍 ರೇಷ್ಮೆ ಹುಳು ಅಲ್ಲ | 🔍 रेशमकीट नहीं है |
+| 3 | choose_another_photo | 🖼️ Choose another photo | 🖼️ ಮತ್ತೊಂದು ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ | 🖼️ दूसरी फ़ोटो चुनें |
+| 3 | tips_label | 💡 Helpful Tips: | 💡 ಸಹಾಯಕ ಸಲಹೆಗಳು: | 💡 उपयोगी सुझाव: |
+| 3 | conf_retake_msg | Confidence is low. Please retake the photo for an accurate diagnosis. | ವಿಶ್ವಾಸಾರ್ಹತೆ ಕಡಿಮೆಯಾಗಿದೆ. ನಿಖರ ರೋಗನಿರ್ಣಯಕ್ಕಾಗಿ ದಯವಿಟ್ಟು ಫೋಟೋ ಮತ್ತೆ ತೆಗೆಯಿರಿ. | विश्वसनीयता कम है। सटीक निदान के लिए कृपया फ़ोटो फिर से लें। |
+
+

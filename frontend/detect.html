@@ -360,6 +360,10 @@ const DETECT_LABELS = {
     retake_label: { en: '📷 Please retake photo', kn: '📷 ದಯವಿಟ್ಟು ಫೋಟೋ ಮತ್ತೆ ತೆಗೆಯಿರಿ', hi: '📷 कृपया फ़ोटो फिर से लें' },
     service_unavailable: { en: 'Disease detection model is temporarily unavailable. Please try again later.', kn: 'ರೋಗ ಪತ್ತೆ ಮಾಡ್ಲ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'रोग जाँच मॉडल अस्थायी रूप से अनुपलब्ध है। कृपया बाद में पुनः प्रयास करें।' },
     refine_btn: { en: '🔍 Update Diagnosis with Symptoms', kn: '🔍 ಲಕ್ಷಣಗಳೊಂದಿಗೆ ರೋಗನಿರ್ಣಯ ನವೀಕರಿಸಿ', hi: '🔍 लक्षणों के साथ निदान अपडेट करें' },
+    retake_btn: { en: '📷 Retake', kn: '📷 ಮರುಚಿತ್ರೀಕರಿಸಿ', hi: '📷 दोबारा लें' },
+    not_silkworm_title: { en: '🔍 Not a Silkworm', kn: '🔍 ರೇಷ್ಮೆ ಹುಳು ಅಲ್ಲ', hi: '🔍 रेशमकीट नहीं है' },
+    choose_another_photo: { en: '🖼️ Choose another photo', kn: '🖼️ ಮತ್ತೊಂದು ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ', hi: '🖼️ दूसरी फ़ोटो चुनें' },
+    tips_label: { en: '💡 Helpful Tips:', kn: '💡 ಸಹಾಯಕ ಸಲಹೆಗಳು:', hi: '💡 उपयोगी सुझाव:' },
 };
 
 function dl(key) {
@@ -495,6 +499,22 @@ async function detectDisease() {
         }
 
         const data = res.data;
+        if (data.status === 'not_silkworm') {
+            const mlBox = document.getElementById('ml-result-box');
+            mlBox.style.display = 'block';
+            mlBox.innerHTML = `
+                <div class="result-box" style="text-align:center;background:#fff3cd;border:2px solid #ffeeba;">
+                    <h2>${dl('not_silkworm_title')}</h2>
+                    <p style="margin:8px 0;color:#856404;">${data.message || dl('not_silkworm_title')}</p>
+                    <div style="margin-top:15px;">
+                        <button class="btn-primary" onclick="resetDetection()" style="width:auto;padding:10px 25px;">
+                            ${dl('choose_another_photo')}
+                        </button>
+                    </div>
+                </div>`;
+            return;
+        }
+
         if (data.status === 'retake') {
             const mlBox = document.getElementById('ml-result-box');
             mlBox.style.display = 'block';
@@ -502,14 +522,17 @@ async function detectDisease() {
                 `<ul style="text-align:left;display:inline-block;margin:10px 0;font-size:14px;color:#856404;">
                     ${data.reasons.map(r => `<li>${r}</li>`).join('')}
                  </ul>` : '';
+            const tipsHtml = data.tips ?
+                `<p style="margin:8px 0;font-size:13px;color:#666;"><strong>${dl('tips_label')}</strong> ${data.tips}</p>` : '';
             mlBox.innerHTML = `
                 <div class="result-box" style="text-align:center;background:#fff3cd;border:2px solid #ffeeba;">
                     <h2>${dl('retake_label')}</h2>
                     <p style="margin:8px 0;color:#856404;">${data.message || dl('retake_label')}</p>
                     ${reasonsHtml}
-                    <div>
-                        <button class="btn-primary" onclick="resetDetection()" style="margin-top:15px;width:auto;padding:10px 25px;">
-                            ${dl('scan_another')}
+                    ${tipsHtml}
+                    <div style="margin-top:15px;">
+                        <button class="btn-primary" onclick="resetDetection()" style="width:auto;padding:10px 25px;">
+                            ${dl('retake_btn')}
                         </button>
                     </div>
                 </div>`;

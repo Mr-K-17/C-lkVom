@@ -17,7 +17,7 @@ disease_detection/
   data/fusion_config.json, precautions.json
   tests_v2.py
 ml_model/            # new model files only, new names
-training/            # train_resnet.py, evaluate.py, TRAINING_GUIDE.md
+training/            # train_resnet.py, evaluate.py, train_gate.py, TRAINING_GUIDE.md [DONE]
 farm_management/data/rearing_guide.json  + guide_views.py
 chatbot/             # new app: kb.json (50 Q&A), matcher.py, views.py -> api/chat/
 market_prices/forecast.py  (numpy)  + advice rules JSON

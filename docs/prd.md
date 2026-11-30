@@ -10,21 +10,21 @@ Small sericulture farmers (low literacy, mobile, mixed languages); project guide
 Login/register, photo detect (healthy/diseased) + symptom checklist, farm batch schedules, market prices + alerts + harvest advisory + travel-cost ranking, treatment guide.
 
 ## Requirements
-| ID | Requirement | Phase | Priority |
-|---|---|---|---|
-| R1 | detect-v2: quality gate -> health model -> disease stage, per-stage results | 1 | Must |
-| R2 | 503 + 3-language warning if model fails | 1 | Must |
-| R3 | Diseased result shows Possible disease card + precautions immediately; checklist optional ("Confirm with symptoms") | 3 | Must |
-| R4 | Fusion score (JSON weights/priors), top + 2 alternatives + evidence | 3 | Must |
-| R5 | Retake status with reasons when poor quality/low confidence | 4 | Should |
-| R6 | Training/eval scripts + guide (no claimed accuracy) | 2 | Must |
-| R7 | Rearing guide egg->harvest, timeline, reminders (JSON, unverified) | 5* | Should |
-| R8 | Offline chatbot, 50 Q&A, 3 languages, fallback + top-3 | 6* | Should |
-| R9 | Disease-aware harvest/market advice | 7* | Could |
-| R10 | 7-day price forecast + backtest MAE (numpy) | 8* | Could |
-| R11 | Outbreak map (Leaflet), anonymised | 9* | Could |
-| R12 | Grad-CAM heatmap | 10* | Could |
-| R13 | Trilingual audit + regression + CHANGES.md | 11-12 | Must |
+| ID | Requirement | Phase | Priority | Status |
+|---|---|---|---|---|
+| R1 | detect-v2: quality gate -> health model -> disease stage, per-stage results | 1 | Must | DONE |
+| R2 | 503 + 3-language warning if model fails | 1 | Must | DONE |
+| R3 | Diseased result shows Possible disease card + precautions immediately; checklist optional ("Confirm with symptoms") | 2 | Must | DONE |
+| R4 | Fusion score (JSON weights/priors), top + 2 alternatives + evidence | 2 | Must | DONE |
+| R5 | Retake status with reasons when poor quality/low confidence; not_silkworm gate | 3 | Should | DONE |
+| R6 | Training/eval scripts + guide (no claimed accuracy) | 4 | Must | DONE |
+| R7 | Rearing guide egg->harvest, timeline, reminders (JSON, unverified) | 6* | Should | Pending |
+| R8 | Offline chatbot, 50 Q&A, 3 languages, fallback + top-3 | 5* | Should | Pending |
+| R9 | Disease-aware harvest/market advice | 7* | Could | Pending |
+| R10 | 7-day price forecast + backtest MAE (numpy) | 8* | Could | Pending |
+| R11 | Outbreak map (Leaflet), anonymised | 9* | Could | Pending |
+| R12 | Grad-CAM heatmap | 10* | Could | Pending |
+| R13 | Trilingual audit + regression + CHANGES.md | 11-12 | Must | Pending |
 *Order in phases.md (value per token).
 
 ## Honest limits (state in UI/docs)

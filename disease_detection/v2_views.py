@@ -56,7 +56,7 @@ class DetectV2View(APIView):
         if result['status'] == 'error':
             return Response(payload, status=drf_status.HTTP_503_SERVICE_UNAVAILABLE)
 
-        if result['status'] == 'retake':
+        if result['status'] in ('retake', 'not_silkworm'):
             return Response(payload, status=drf_status.HTTP_200_OK)
 
         report_id = None

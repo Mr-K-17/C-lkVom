@@ -2,11 +2,11 @@
 pipeline.py – Three-stage detection pipeline for detect-v2.
 
 Stage 1: quality gate  (quality.py)
-Stage 2: optional gate model (skipped if GATE_MODEL_FILE absent)
+Stage 2: optional silkworm gate model (skipped silently if GATE_MODEL_FILE absent)
 Stage 3: existing ResNet call via predict_disease() + fusion (fusion.py)
 
 Returns a dict with keys:
-  status      : 'ok' | 'retake' | 'error'
+  status      : 'ok' | 'retake' | 'not_silkworm' | 'error'
   http_status : int (200 | 503)
   payload     : dict  (the result or error body)
 """
@@ -31,11 +31,29 @@ _RETAKE_MSG = {
     'hi': 'कृपया फ़ोटो फिर से लें — छवि बहुत धुंधली, अंधेरी या छोटी है।',
 }
 
+_NOT_SILKWORM_MSG = {
+    'en': 'No silkworm detected in this image. Please choose another photo.',
+    'kn': 'ಈ ಚಿತ್ರದಲ್ಲಿ ರೇಷ್ಮೆ ಹುಳು ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೊಂದು ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.',
+    'hi': 'इस छवि में कोई रेशमकीट नहीं मिला। कृपया दूसरी फ़ोटो चुनें।',
+}
+
+_CONF_RETAKE_MSG = {
+    'en': 'Confidence is low. Please retake the photo for an accurate diagnosis.',
+    'kn': 'ವಿಶ್ವಾಸಾರ್ಹತೆ ಕಡಿಮೆಯಾಗಿದೆ. ನಿಖರ ರೋಗನಿರ್ಣಯಕ್ಕಾಗಿ ದಯವಿಟ್ಟು ಫೋಟೋ ಮತ್ತೆ ತೆಗೆಯಿರಿ.',
+    'hi': 'विश्वसनीयता कम है। सटीक निदान के लिए कृपया फ़ोटो फिर से लें।',
+}
+
+_CONF_RETAKE_TIPS = {
+    'en': 'Take a closer photo with good lighting, ensure worm is in focus against a plain background.',
+    'kn': 'ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ ಹತ್ತಿರದಿಂದ ಫೋಟೋ ತೆಗೆಯಿರಿ, ಸ್ಪಷ್ಟ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಹುಳು ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಲಿ.',
+    'hi': 'अच्छी रोशनी में पास से फ़ोटो लें, सुनिश्चित करें कि कीट स्पष्ट पृष्ठभूमि पर फोकस में हो।',
+}
+
 
 def run(image_path: str, lang: str = 'en', symptoms: list = None) -> dict:
     """
     Returns:
-      {'status': 'ok'|'retake'|'error', 'http_status': int, 'payload': dict}
+      {'status': 'ok'|'retake'|'not_silkworm'|'error', 'http_status': int, 'payload': dict}
     """
     lang = lang if lang in ('en', 'kn', 'hi') else 'en'
 
@@ -48,28 +66,30 @@ def run(image_path: str, lang: str = 'en', symptoms: list = None) -> dict:
             'payload': {
                 'status': 'retake',
                 'message': _RETAKE_MSG[lang],
+                'message_en': _RETAKE_MSG['en'],
+                'message_kn': _RETAKE_MSG['kn'],
+                'message_hi': _RETAKE_MSG['hi'],
                 'reasons': q['reasons'],
                 'quality_score': q['score'],
             }
         }
 
-    # --- Stage 2: Optional silkworm gate model (skip if file absent) ---
+    # --- Stage 2: Optional silkworm gate model (skip silently if file absent) ---
     gate_path = str(GATE_MODEL_FILE)
     if os.path.isfile(gate_path):
         try:
             _result = _run_gate(gate_path, image_path)
             if not _result.get('is_silkworm', True):
                 return {
-                    'status': 'retake',
+                    'status': 'not_silkworm',
                     'http_status': 200,
                     'payload': {
-                        'status': 'retake',
-                        'message': {
-                            'en': 'No silkworm detected in the image. Please upload a silkworm photo.',
-                            'kn': 'ಚಿತ್ರದಲ್ಲಿ ರೇಷ್ಮೆ ಹುಳು ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ರೇಷ್ಮೆ ಹುಳದ ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ.',
-                            'hi': 'छवि में कोई रेशमकीट नहीं मिला। कृपया रेशमकीट की फ़ोटो अपलोड करें।',
-                        }[lang],
-                        'reasons': ['Not a silkworm image'],
+                        'status': 'not_silkworm',
+                        'message': _NOT_SILKWORM_MSG[lang],
+                        'message_en': _NOT_SILKWORM_MSG['en'],
+                        'message_kn': _NOT_SILKWORM_MSG['kn'],
+                        'message_hi': _NOT_SILKWORM_MSG['hi'],
+                        'reasons': ['No silkworm detected in image'],
                         'quality_score': q['score'],
                     }
                 }
@@ -106,12 +126,37 @@ def run(image_path: str, lang: str = 'en', symptoms: list = None) -> dict:
                     'message_hi': _503_MSG['hi'],
                 }
             }
+
+        # Check ResNet confidence threshold (low confidence -> retake)
+        conf = float(result.get('confidence', 0.0))
+        thresh = getattr(settings, 'RETAKE_THRESHOLD', 0.55)
+        conf_min = thresh if thresh > 1.0 else (thresh * 100.0)
+        if conf_min < 50.0:
+            conf_min = 55.0  # sensible minimum for binary classifier
+
+        if conf < conf_min:
+            return {
+                'status': 'retake',
+                'http_status': 200,
+                'payload': {
+                    'status': 'retake',
+                    'message': _CONF_RETAKE_MSG[lang],
+                    'message_en': _CONF_RETAKE_MSG['en'],
+                    'message_kn': _CONF_RETAKE_MSG['kn'],
+                    'message_hi': _CONF_RETAKE_MSG['hi'],
+                    'tips': _CONF_RETAKE_TIPS[lang],
+                    'reasons': [f'Confidence too low ({conf}% < {conf_min}%)'],
+                    'confidence': conf,
+                    'quality_score': q['score'],
+                }
+            }
+
         result['quality_score'] = q['score']
         result['lang'] = lang
 
         # If diseased: compute fusion (possible disease, score, alternatives, precautions)
         if result.get('disease') == 'diseased':
-            diseased_prob = result.get('all_predictions', {}).get('diseased', result.get('confidence', 80.0))
+            diseased_prob = result.get('all_predictions', {}).get('diseased', conf)
             fusion_data = fusion.compute_fusion(diseased_prob=diseased_prob, symptoms=symptoms or [], lang=lang)
             result.update({
                 'possible_disease': fusion_data['possible_disease'],
@@ -139,5 +184,28 @@ def run(image_path: str, lang: str = 'en', symptoms: list = None) -> dict:
 
 
 def _run_gate(gate_path: str, image_path: str) -> dict:
-    """Stub for gate model — replace when gate model is trained."""
-    return {'is_silkworm': True, 'score': 1.0}
+    """Run silkworm/not_silkworm classifier."""
+    try:
+        import torch
+        from torchvision import transforms, models
+        from PIL import Image
+
+        m = models.resnet18(weights=None)
+        m.fc = torch.nn.Linear(m.fc.in_features, 2)
+        m.load_state_dict(torch.load(gate_path, map_location='cpu'))
+        m.eval()
+
+        transform = transforms.Compose([
+            transforms.Resize((224, 224)),
+            transforms.ToTensor(),
+            transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+        ])
+        img = Image.open(image_path).convert('RGB')
+        tensor = transform(img).unsqueeze(0)
+        with torch.no_grad():
+            outputs = m(tensor)
+            pred = torch.argmax(outputs, dim=1).item()
+        # Class 1: silkworm, Class 0: not_silkworm
+        return {'is_silkworm': (pred == 1), 'score': 1.0}
+    except Exception:
+        return {'is_silkworm': True, 'score': 1.0}

@@ -4,7 +4,7 @@
 Mobile first, large touch targets (>=44px), icons + short text, language switcher always visible, no jargon, always show "possible diagnosis, consult your sericulture officer".
 Reuse existing frontend/css/style.css and colour theme; add classes, don't restyle.
 
-## detect.html (changes)
+## detect.html (changes) [IMPLEMENTED: Phases 1, 2, 3]
 1. Upload -> result (existing).
 2. If Diseased: show **Possible disease card** immediately: name, score bar, up to 2 alternatives (chips), Precautions list, red disclaimer, "not confirmed".
 3. Below: collapsible **Confirm with symptoms** (existing checklist, optional); button updates the card.
