@@ -20,3 +20,5 @@
 15. Every user-facing string in English, Kannada, Hindi; list KN/HI strings in TRANSLATION_REVIEW.md (append, one line each).
 16. No hard-coded personal paths. Use BASE_DIR / relative paths.
 17. Privacy: outbreak data shows no farmer names or exact coordinates; hide groups below min count.
+18. Never install packages or debug the environment. If check/tests can't run (e.g. Smart App Control blocks torch), say so in one line, finish the code, and stop.
+
