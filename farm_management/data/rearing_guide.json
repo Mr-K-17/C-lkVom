@@ -1,0 +1,350 @@
+{
+  "source": "Central Silk Board Rearing Manual & Package of Practices",
+  "verified": false,
+  "stages": [
+    {
+      "id": "egg",
+      "name": { "en": "Egg Incubation", "kn": "ಮೊಟ್ಟೆ ಕಾವು", "hi": "अंडा सेने की अवस्था" },
+      "duration_days": 10,
+      "temp_target": "25°C",
+      "humidity_target": "75 - 80%",
+      "feeding_guidance": {
+        "en": "No feeding. Ensure eggs remain in a cool, ventilated chamber away from direct sunlight.",
+        "kn": "ಆಹಾರವಿಲ್ಲ. ಮೊಟ್ಟೆಗಳನ್ನು ನೇರ ಬಿಸಿಲು ತಾಗದಂತೆ ತಂಪಾದ, ಗಾಳಿಯಾಡುವ ಕೋಣೆಯಲ್ಲಿಡಿ.",
+        "hi": "कोई भोजन नहीं। अंडों को सीधी धूप से दूर ठंडे और हवादार स्थान पर रखें।"
+      },
+      "moulting_care": {
+        "en": "Black-boxing: When eggs turn pin-head/blue-gray, wrap in black paper for 48 hrs, then expose to light for uniform hatching.",
+        "kn": "ಬ್ಲಾಕ್-ಬಾಕ್ಸಿಂಗ್: ಮೊಟ್ಟೆಗಳು ನೀಲಿ ಬೂದು ಬಣ್ಣಕ್ಕೆ ಬಂದಾಗ 48 ಗಂಟೆ ಕತ್ತಲೆಯಲ್ಲಿಡಿ, ನಂತರ ಬೆಳಕಿಗೆ ತನ್ನಿ.",
+        "hi": "ब्लैक बॉक्सिंग: जब अंडे नीले-धूसर हो जाएं तो 48 घंटे काले कागज में रखें, फिर प्रकाश में लाएं।"
+      },
+      "spraying_disinfection": {
+        "en": "Disinfect rearing house with approved disinfectant 3 days before expected hatching.",
+        "kn": "ಮೊಟ್ಟೆ ಒಡೆಯುವ 3 ದಿನಗಳ ಮೊದಲು ಸಾಕಾಣಿಕೆ ಕೋಣೆಯನ್ನು ಅನುಮೋದಿತ ದ್ರಾವಣದಿಂದ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ.",
+        "hi": "अंडे फूटने से 3 दिन पहले पालन घर को कीटाणुरहित करें।"
+      },
+      "bed_cleaning": {
+        "en": "Prepare clean paraffin paper and feather brushes for brushing newly hatched ants.",
+        "kn": "ಮೊಟ್ಟೆಯೊಡೆದ ಎಳೆಯ ಹುಳುಗಳನ್ನು ವರ್ಗಾಯಿಸಲು ಶುದ್ಧ ಮೇಣದ ಕಾಗದ ಮತ್ತು ಗರಿ ಬ್ರಷ್ ಸಿದ್ಧಪಡಿಸಿ.",
+        "hi": "नए निकले कीटों को हटाने के लिए साफ पैराफिन पेपर और पंख का ब्रश तैयार रखें।"
+      },
+      "dos": {
+        "en": ["Maintain steady 25°C temperature", "Keep humidity at 80%", "Practice black-boxing at blue egg stage"],
+        "kn": ["ಸ್ಥಿರ 25°C ತಾಪಮಾನ ಕಾಪಾಡಿ", "ತೇವಾಂಶ 80% ಇರಿಸಿ", "ನೀಲಿ ಮೊಟ್ಟೆಯ ಹಂತದಲ್ಲಿ ಬ್ಲಾಕ್-ಬಾಕ್ಸಿಂಗ್ ಮಾಡಿ"],
+        "hi": ["स्थिर 25°C तापमान रखें", "नमी 80% बनाए रखें", "ब्लैक बॉक्सिंग तकनीक अपनाएं"]
+      },
+      "donts": {
+        "en": ["Do not expose eggs to chemical fumes or insecticides", "Do not expose to direct harsh sunlight"],
+        "kn": ["ಕೀಟನಾಶಕ ಅಥವಾ ರಾಸಾಯನಿಕಗಳ ಹೊಗೆ ತಾಗಿಸಬೇಡಿ", "ತೀವ್ರ ಬಿಸಿಲಿಗೆ ಒಡ್ಡಬೇಡಿ"],
+        "hi": ["कीटनाशक के धुएं से बचाएं", "सीधी तेज धूप में न रखें"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Risk of poor hatching if humidity drops below 70%. Check for unhatched or dead eggs.",
+        "kn": "ತೇವಾಂಶ 70% ಕ್ಕಿಂತ ಕಡಿಮೆಯಾದರೆ ಮೊಟ್ಟೆಗಳು ಒಡೆಯುವುದಿಲ್ಲ. ಒಡೆಯದ ಮೊಟ್ಟೆಗಳನ್ನು ಗಮನಿಸಿ.",
+        "hi": "नमी 70% से कम होने पर अंडे खराब हो सकते हैं।"
+      },
+      "next_stage": "instar1"
+    },
+    {
+      "id": "instar1",
+      "name": { "en": "1st Instar (Chawki)", "kn": "1ನೇ ಹಂತ (ಚಾಕಿ)", "hi": "पहला इंस्टार (चावकी)" },
+      "duration_days": 4,
+      "temp_target": "27 - 28°C",
+      "humidity_target": "85 - 90%",
+      "feeding_guidance": {
+        "en": "Chop tender 3rd-4th leaves finely (0.5 to 1 cm). Feed 3-4 times daily.",
+        "kn": "3-4ನೇ ಎಳೆಯ ಎಲೆಗಳನ್ನು ಸಣ್ಣದಾಗಿ ಹೆಚ್ಚಿ (0.5 - 1 ಸೆಂ.ಮೀ) ದಿನಕ್ಕೆ 3-4 ಬಾರಿ ನೀಡಿ.",
+        "hi": "कोमल पत्तियों को बारीक काटकर (0.5-1 सेमी) दिन में 3-4 बार खिलाएं।"
+      },
+      "moulting_care": {
+        "en": "1st moult lasts ~20 hours. Stop feeding when 90% worms raise heads and cease feeding.",
+        "kn": "ಮೊದಲ ಹೆರೆ ಸುಮಾರು 20 ಗಂಟೆ ಇರುತ್ತದೆ. 90% ಹುಳುಗಳು ತಲೆ ಎತ್ತಿ ಮಲಗಿದಾಗ ಎಲೆ ನೀಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ.",
+        "hi": "पहला मोल्ट ~20 घंटे चलता है। 90% लार्वा के स्थिर होने पर भोजन बंद करें।"
+      },
+      "spraying_disinfection": {
+        "en": "Dust approved bed disinfectant/lime powder when worms settle for moult.",
+        "kn": "ಹುಳುಗಳು ಹೆರೆಗೆ ಕುಳಿತಾಗ ಅನುಮೋದಿತ ಹಾಸಿಗೆ ಪುಡಿ/ಸುಣ್ಣವನ್ನು ಲಘುವಾಗಿ ಸಿಂಪಡಿಸಿ.",
+        "hi": "मोल्टिंग के समय हल्का चूना पाउडर या अनुशंसित बिस्तर पाउडर छिड़कें।"
+      },
+      "bed_cleaning": {
+        "en": "Clean bed once before worms enter 1st moult using fine mesh net.",
+        "kn": "ಹುಳುಗಳು ಮೊದಲ ಹೆರೆಗೆ ಹೋಗುವ ಮುನ್ನ ಒಮ್ಮೆ ಸಣ್ಣ ಬಲೆ ಬಳಸಿ ಹಾಸಿಗೆ ಸ್ವಚ್ಛಗೊಳಿಸಿ.",
+        "hi": "मोल्ट से पहले बारीक जाली का उपयोग करके एक बार बिस्तर साफ करें।"
+      },
+      "dos": {
+        "en": ["Keep paraffin paper cover to preserve moisture", "Feed only tender succulent leaves", "Ensure gentle handling with feather"],
+        "kn": ["ತೇವಾಂಶ ಕಾಪಾಡಲು ಮೇಣದ ಕಾಗದ ಮುಚ್ಚಿ", "ಎಳೆಯ ತಾಜಾ ಎಲೆಗಳನ್ನು ಮಾತ್ರ ನೀಡಿ", "ಗರಿಯಿಂದ ಮೃದುವಾಗಿ ನಿರ್ವಹಿಸಿ"],
+        "hi": ["नमी के लिए पैराफिन पेपर ढकें", "कोमल पत्तियां खिलाएं", "पंख से धीरे से संभालें"]
+      },
+      "donts": {
+        "en": ["Do not feed coarse or dry leaves", "Do not disturb larvae while in moult"],
+        "kn": ["ದಪ್ಪ ಅಥವಾ ಒಣಗಿದ ಎಲೆಗಳನ್ನು ನೀಡಬೇಡಿ", "ಹೆರೆಯ ಸಮಯದಲ್ಲಿ ಹುಳುಗಳನ್ನು ಅಲುಗಾಡಿಸಬೇಡಿ"],
+        "hi": ["कठोर पत्तियां न दें", "मोल्ट के समय लार्वा को न छुएं"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Check for sluggish worms or irregular moulting. Maintain high humidity.",
+        "kn": "ಮಂದವಾಗಿರುವ ಹುಳುಗಳು ಅಥವಾ ಅಸಮರ್ಪಕ ಹೆರೆಯನ್ನು ಗಮನಿಸಿ.",
+        "hi": "सुस्त कीटों पर ध्यान दें। अधिक नमी बनाए रखें।"
+      },
+      "next_stage": "instar2"
+    },
+    {
+      "id": "instar2",
+      "name": { "en": "2nd Instar (Chawki)", "kn": "2ನೇ ಹಂತ (ಚಾಕಿ)", "hi": "दूसरा इंस्टार (चावकी)" },
+      "duration_days": 3,
+      "temp_target": "26 - 27°C",
+      "humidity_target": "80 - 85%",
+      "feeding_guidance": {
+        "en": "Chop tender leaves to 1.5 - 2 cm size. Feed 3-4 times daily.",
+        "kn": "ಎಲೆಗಳನ್ನು 1.5 - 2 ಸೆಂ.ಮೀ ಗಾತ್ರಕ್ಕೆ ಹೆಚ್ಚಿ ದಿನಕ್ಕೆ 3-4 ಬಾರಿ ನೀಡಿ.",
+        "hi": "पत्तियों को 1.5-2 सेमी काटकर दिन में 3-4 बार दें।"
+      },
+      "moulting_care": {
+        "en": "2nd moult lasts ~24 hours. Keep bed dry and thin during moult.",
+        "kn": "2ನೇ ಹೆರೆ ಸುಮಾರು 24 ಗಂಟೆ ಇರುತ್ತದೆ. ಹೆರೆಯ ಸಮಯದಲ್ಲಿ ಹಾಸಿಗೆ ತೆಳುವಾಗಿ ಮತ್ತು ಒಣಗಿರಲಿ.",
+        "hi": "दूसरा मोल्ट ~24 घंटे का होता है। बिस्तर सूखा रखें।"
+      },
+      "spraying_disinfection": {
+        "en": "Apply bed disinfectant before resuming feed after 2nd moult.",
+        "kn": "2ನೇ ಹೆರೆಯಿಂದ ಎದ್ದ ನಂತರ ಆಹಾರ ನೀಡುವ ಮುನ್ನ ಹಾಸಿಗೆ ಸೋಂಕುನಿವಾರಕ ಸಿಂಪಡಿಸಿ.",
+        "hi": "दूसरे मोल्ट के बाद भोजन देने से पहले बिस्तर कीटाणुनाशक छिड़कें।"
+      },
+      "bed_cleaning": {
+        "en": "Clean bed twice: once after 1st moult emergence and once before entering 2nd moult.",
+        "kn": "ಎರಡು ಬಾರಿ ಹಾಸಿಗೆ ಸ್ವಚ್ಛಗೊಳಿಸಿ: 1ನೇ ಹೆರೆಯ ನಂತರ ಒಮ್ಮೆ ಮತ್ತು 2ನೇ ಹೆರೆಗೆ ಮುನ್ನ ಒಮ್ಮೆ.",
+        "hi": "दो बार बिस्तर साफ करें: मोल्ट से बाहर आने पर और अगले मोल्ट से पहले।"
+      },
+      "dos": {
+        "en": ["Expand bed spacing as worms double in size", "Dust lime powder at moult setting"],
+        "kn": ["ಹುಳುಗಳು ಬೆಳೆದಂತೆ ಸ್ಥಳಾವಕಾಶ ಹೆಚ್ಚಿಸಿ", "ಹೆರೆಗೆ ಕುಳಿತಾಗ ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ"],
+        "hi": ["लार्वा बढ़ने पर जगह बढ़ाएं", "मोल्ट के समय चूना डालें"]
+      },
+      "donts": {
+        "en": ["Do not crowd larvae in small trays", "Avoid direct drafts of cold air"],
+        "kn": ["ಸಣ್ಣ ತಟ್ಟೆಯಲ್ಲಿ ಹುಳುಗಳನ್ನು ಕಿಕ್ಕಿರಿಯಿಸಬೇಡಿ", "ತಣ್ಣನೆಯ ಗಾಳಿ ನೇರವಾಗಿ ಬೀಸದಂತೆ ನೋಡಿಕೊಳ್ಳಿ"],
+        "hi": ["ट्रे में भीड़ न होने दें", "सीधी ठंडी हवा से बचाएं"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Watch for early flacherie symptoms or uneven growth.",
+        "kn": "ಫ್ಲಾಚೆರಿ ರೋಗದ ಲಕ್ಷಣಗಳು ಅಥವಾ ಅಸಮ ಬೆಳವಣಿಗೆಯನ್ನು ಗಮನಿಸಿ.",
+        "hi": "फ्लेचरी के शुरुआती लक्षणों पर नजर रखें।"
+      },
+      "next_stage": "instar3"
+    },
+    {
+      "id": "instar3",
+      "name": { "en": "3rd Instar", "kn": "3ನೇ ಹಂತ", "hi": "तीसरा इंस्टार" },
+      "duration_days": 4,
+      "temp_target": "25 - 26°C",
+      "humidity_target": "75 - 80%",
+      "feeding_guidance": {
+        "en": "Transition to whole leaves or shoot feeding. Feed mature green leaves 3 times daily.",
+        "kn": "ಸಂಪೂರ್ಣ ಎಲೆ ಅಥವಾ ಕೊಂಬೆ ಪದ್ಧತಿಗೆ ಬದಲಾಯಿಸಿ. ದಿನಕ್ಕೆ 3 ಬಾರಿ ತಾಜಾ ಎಲೆಗಳನ್ನು ನೀಡಿ.",
+        "hi": "पूरी पत्तियों या शाखाओं पर आएं। दिन में 3 बार हरी पत्तियां दें।"
+      },
+      "moulting_care": {
+        "en": "3rd moult lasts ~24-28 hours. Maintain good ventilation and dry bed condition.",
+        "kn": "3ನೇ ಹೆರೆ ಸುಮಾರು 24-28 ಗಂಟೆ ಇರುತ್ತದೆ. ಉತ್ತಮ ಗಾಳಿಯಾಡುವಿಕೆ ಮತ್ತು ಒಣ ಹಾಸಿಗೆ ನಿರ್ವಹಿಸಿ.",
+        "hi": "तीसरा मोल्ट ~24-28 घंटे का होता है। अच्छा वेंटिलेशन बनाए रखें।"
+      },
+      "spraying_disinfection": {
+        "en": "Dust bed disinfectant after 3rd moult emergence before resuming feed.",
+        "kn": "3ನೇ ಹೆರೆಯಿಂದ ಎದ್ದ ನಂತರ ಆಹಾರ ಕೊಡುವ ಮುನ್ನ ಹಾಸಿಗೆ ಪುಡಿ ಸಿಂಪಡಿಸಿ.",
+        "hi": "तीसरे मोल्ट के बाद भोजन से पहले बिस्तर कीटाणुनाशक छिड़कें।"
+      },
+      "bed_cleaning": {
+        "en": "Clean beds every alternative day using shoot-rearing nets.",
+        "kn": "ದಿನಬಿಟ್ಟು ದಿನ ಹಾಸಿಗೆಯನ್ನು ಬಲೆ ಬಳಸಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ.",
+        "hi": "एक दिन छोड़कर जाली से बिस्तर साफ करें।"
+      },
+      "dos": {
+        "en": ["Double the bed spacing area", "Ensure cross-ventilation in rearing room"],
+        "kn": ["ಹಾಸಿಗೆಯ ಸ್ಥಳಾವಕಾಶವನ್ನು ದ್ವಿಗುಣಗೊಳಿಸಿ", "ಕೊಠಡಿಯಲ್ಲಿ ವಾಯುಸಂಚಾರ ಕಾಪಾಡಿ"],
+        "hi": ["बिस्तर की जगह दोगुनी करें", "कमरे में हवा का संचार रखें"]
+      },
+      "donts": {
+        "en": ["Never feed wet or pesticide-sprayed leaves", "Do not allow bed to become humid and hot"],
+        "kn": ["ಒದ್ದೆ ಅಥವಾ ಕೀಟನಾಶಕ ಸಿಂಪಡಿಸಿದ ಎಲೆಗಳನ್ನು ನೀಡಬೇಡಿ", "ಹಾಸಿಗೆ ಬಿಸಿಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ"],
+        "hi": ["गीली पत्तियां कभी न दें", "बिस्तर को गर्म और नम न होने दें"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Inspect for grasserie and uzi fly eggs on dorsal skin.",
+        "kn": "ಗ್ರಾಸೆರಿ ರೋಗ ಮತ್ತು ಉಜಿ ನೊಣದ ಮೊಟ್ಟೆಗಳನ್ನು ಹುಳುಗಳ ಬೆನ್ನಿನ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿ.",
+        "hi": "ग्रासेरी और उजी मक्खी के अंडों की जांच करें।"
+      },
+      "next_stage": "instar4"
+    },
+    {
+      "id": "instar4",
+      "name": { "en": "4th Instar", "kn": "4ನೇ ಹಂತ", "hi": "चौथा इंस्टार" },
+      "duration_days": 5,
+      "temp_target": "24 - 25°C",
+      "humidity_target": "70 - 75%",
+      "feeding_guidance": {
+        "en": "Vigorous feeding stage. Feed semi-mature to mature shoots 3-4 times daily.",
+        "kn": "ವೇಗವಾಗಿ ಆಹಾರ ತಿನ್ನುವ ಹಂತ. ಬಲಿತ ಕೊಂಬೆ ಅಥವಾ ಎಲೆಗಳನ್ನು ದಿನಕ್ಕೆ 3-4 ಬಾರಿ ನೀಡಿ.",
+        "hi": "तेजी से खाने की अवस्था। परिपक्व शाखाएं दिन में 3-4 बार दें।"
+      },
+      "moulting_care": {
+        "en": "4th moult lasts ~30 hours. Largest moult before final voracious growth stage.",
+        "kn": "4ನೇ ಹೆರೆ ಸುಮಾರು 30 ಗಂಟೆ ಇರುತ್ತದೆ. ಕೊನೆಯ ಹೆರೆ ಇದಾಗಿದ್ದು, ಹಾಸಿಗೆ ಸಂಪೂರ್ಣ ಒಣಗಿರಬೇಕು.",
+        "hi": "चौथा मोल्ट ~30 घंटे का होता है। बिस्तर सूखा रखें।"
+      },
+      "spraying_disinfection": {
+        "en": "Dust lime powder at moult setting and approved disinfectant on waking.",
+        "kn": "ಹೆರೆಗೆ ಕುಳಿತಾಗ ಸುಣ್ಣ ಮತ್ತು ಎದ್ದಾಗ ಸೋಂಕುನಿವಾರಕ ಪುಡಿ ಸಿಂಪಡಿಸಿ.",
+        "hi": "मोल्ट पर चूना और जागने पर कीटाणुनाशक डालें।"
+      },
+      "bed_cleaning": {
+        "en": "Clean beds daily in late age to remove large accumulations of frass.",
+        "kn": "ಹಿಕ್ಕೆ ಹೆಚ್ಚಾಗಿ ಸಂಗ್ರಹವಾಗುವುದರಿಂದ ದೊಡ್ಡ ಹುಳುಗಳ ಹಾಸಿಗೆಯನ್ನು ದಿನವೂ ಸ್ವಚ್ಛಗೊಳಿಸಿ.",
+        "hi": "मल अधिक होने के कारण प्रतिदिन बिस्तर की सफाई करें।"
+      },
+      "dos": {
+        "en": ["Provide ample tray area", "Ensure mesh window nets against uzi fly"],
+        "kn": ["ಸಾಕಷ್ಟು ಸ್ಥಳಾವಕಾಶ ನೀಡಿ", "ಉಜಿ ನೊಣ ತಡೆಯಲು ಕಿಟಕಿ ಜಾಲರಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"],
+        "hi": ["पर्याप्त जगह दें", "उजी मक्खी की जाली की जांच करें"]
+      },
+      "donts": {
+        "en": ["Do not let temperature exceed 28°C", "Do not feed dusty or wilted leaves"],
+        "kn": ["ತಾಪಮಾನ 28°C ಗಿಂತ ಹೆಚ್ಚಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ", "ಬಾಡಿದ ಅಥವಾ ಧೂಳಿನ ಎಲೆಗಳನ್ನು ನೀಡಬೇಡಿ"],
+        "hi": ["तापमान 28°C से ऊपर न जाने दें", "मुरझाई पत्तियां न दें"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Check for muscardine white patches and flacherie soft bodies.",
+        "kn": "ಮಸ್ಕಾರ್ಡಿನ್ ಬಿಳಿ ಕಲೆಗಳು ಮತ್ತು ಫ್ಲಾಚೆರಿ ಮೃದು ದೇಹವನ್ನು ಪರೀಕ್ಷಿಸಿ.",
+        "hi": "सफेद मस्कार्डिन और फ्लेचरी की जांच करें।"
+      },
+      "next_stage": "instar5"
+    },
+    {
+      "id": "instar5",
+      "name": { "en": "5th Instar (Final Age)", "kn": "5ನೇ ಹಂತ (ಕೊನೆಯ ಹಂತ)", "hi": "पांचवां इंस्टार (अंतिम अवस्था)" },
+      "duration_days": 7,
+      "temp_target": "23 - 24°C",
+      "humidity_target": "65 - 70%",
+      "feeding_guidance": {
+        "en": "Voracious feeding stage consuming 85% of total crop leaves. Feed fresh nutritious shoots 3-4 times daily.",
+        "kn": "ಅತ್ಯಧಿಕ ಆಹಾರ ಸೇವನೆಯ ಹಂತ. ತಾಜಾ ಪೌಷ್ಟಿಕ ಕೊಂಬೆಗಳನ್ನು ದಿನಕ್ಕೆ 3-4 ಬಾರಿ ಧಾರಾಳವಾಗಿ ನೀಡಿ.",
+        "hi": "सबसे अधिक भोजन खाने की अवस्था। दिन में 3-4 बार भरपूर ताजा पत्तियां दें।"
+      },
+      "moulting_care": {
+        "en": "No moult. Around day 7-8, larvae turn golden translucent, raise heads, and search for mounting.",
+        "kn": "ಹೆರೆಯಿರುವುದಿಲ್ಲ. 7-8ನೇ ದಿನ ಹುಳುಗಳು ಹೊಳೆಯುವ ಬಂಗಾರದ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿ ಗೂಡು ಕಟ್ಟಲು ಸಿದ್ಧವಾಗುತ್ತವೆ.",
+        "hi": "कोई मोल्ट नहीं। 7-8वें दिन लार्वा सुनहरे होकर सिर उठाकर कताई के लिए जगह तलाशते हैं।"
+      },
+      "spraying_disinfection": {
+        "en": "Dust bed disinfectant regularly. Disinfect mountages (chandrike) beforehand.",
+        "kn": "ಹಾಸಿಗೆ ಸೋಂಕುನಿವಾರಕವನ್ನು ನಿಯಮಿತವಾಗಿ ಬಳಸಿ. ಚಂದ್ರಿಕೆಗಳನ್ನು ಮುಂಚಿತವಾಗಿ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ.",
+        "hi": "बिस्तर पाउडर नियमित डालें। चंद्रिकाओं को पहले से कीटाणुरहित रखें।"
+      },
+      "bed_cleaning": {
+        "en": "Clean beds daily until mounting begins.",
+        "kn": "ಚಂದ್ರಿಕೆಗೆ ಬಿಡುವವರೆಗೆ ಪ್ರತಿದಿನವೂ ಹಾಸಿಗೆ ಸ್ವಚ್ಛಗೊಳಿಸಿ.",
+        "hi": "कताई शुरू होने तक प्रतिदिन बिस्तर साफ करें।"
+      },
+      "dos": {
+        "en": ["Keep rearing shed cool and well-aerated", "Prepare mountages (chandrike) on day 6", "Pick ripe worms promptly"],
+        "kn": ["ಸಾಕಾಣಿಕೆ ಮನೆಯನ್ನು ತಂಪಾಗಿಡಿ", "6ನೇ ದಿನ ಚಂದ್ರಿಕೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಿ", "ಬಲಿತ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ಆರಿಸಿ ಚಂದ್ರಿಕೆಗೆ ಬಿಡಿ"],
+        "hi": ["कमरा ठंडा और हवादार रखें", "6ठे दिन चंद्रिका तैयार रखें", "पके हुए लार्वा को तुरंत चुनें"]
+      },
+      "donts": {
+        "en": ["Do not delay mounting ripe larvae", "Do not overcrowd on mountages"],
+        "kn": ["ಬಲಿತ ಹುಳುಗಳನ್ನು ಚಂದ್ರಿಕೆಗೆ ಬಿಡಲು ತಡಮಾಡಬೇಡಿ", "ಚಂದ್ರಿಕೆಯಲ್ಲಿ ಅತಿಯಾಗಿ ತುಂಬಬೇಡಿ"],
+        "hi": ["पके लार्वा को चढ़ाने में देरी न करें", "चंद्रिका पर अधिक भीड़ न करें"]
+      },
+      "risks_and_disease_checks": {
+        "en": "High risk of grasserie and flacherie if room is hot. Isolate shiny yellow worms immediately.",
+        "kn": "ಶಾಖ ಹೆಚ್ಚಾದರೆ ಗ್ರಾಸೆರಿ ಮತ್ತು ಫ್ಲಾಚೆರಿ ರೋಗದ ಅಪಾಯ ಹೆಚ್ಚು. ಹಳದಿ ಹೊಳೆಯುವ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ಬೇರ್ಪಡಿಸಿ.",
+        "hi": "गर्मी में ग्रासेरी का खतरा। पीले चमकीले कीट तुरंत अलग करें।"
+      },
+      "next_stage": "spinning"
+    },
+    {
+      "id": "spinning",
+      "name": { "en": "Spinning / Cocooning", "kn": "ಚಂದ್ರಿಕೆ / ಗೂಡು ಕಟ್ಟುವಿಕೆ", "hi": "कताई / कोकून निर्माण" },
+      "duration_days": 3,
+      "temp_target": "24 - 25°C",
+      "humidity_target": "60 - 65%",
+      "feeding_guidance": {
+        "en": "No feeding. Worms continuously extrude silk bave to construct cocoons over 48-72 hours.",
+        "kn": "ಆಹಾರವಿಲ್ಲ. ಹುಳುಗಳು 48-72 ಗಂಟೆಗಳ ಕಾಲ ರೇಷ್ಮೆ ನೂಲನ್ನು ಸ್ರವಿಸಿ ಗೂಡು ಕಟ್ಟುತ್ತವೆ.",
+        "hi": "कोई भोजन नहीं। लार्वा 48-72 घंटे लगातार धागा छोड़कर कोकून बनाते हैं।"
+      },
+      "moulting_care": {
+        "en": "Maintain low humidity so urine and moisture evaporate quickly, preventing stained cocoons.",
+        "kn": "ಕಡಿಮೆ ತೇವಾಂಶ ಕಾಪಾಡಿ, ಇದರಿಂದ ಮೂತ್ರ ಮತ್ತು ತೇವಾಂಶ ಬೇಗನೆ ಆವಿಯಾಗಿ ಗೂಡುಗಳಿಗೆ ಕಲೆಯಾಗುವುದಿಲ್ಲ.",
+        "hi": "कम नमी रखें ताकि मल-मूत्र जल्दी सूखे और कोकून पर दाग न लगे।"
+      },
+      "spraying_disinfection": {
+        "en": "No spraying on mountages during active spinning.",
+        "kn": "ಗೂಡು ಕಟ್ಟುವ ಸಮಯದಲ್ಲಿ ಚಂದ್ರಿಕೆಯ ಮೇಲೆ ಯಾವುದೇ ಸಿಂಪಡಣೆ ಮಾಡಬೇಡಿ.",
+        "hi": "कताई के दौरान कोई छिड़काव न करें।"
+      },
+      "bed_cleaning": {
+        "en": "Remove empty trays and dislodge unmounted dead worms.",
+        "kn": "ಖಾಲಿ ತಟ್ಟೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಸತ್ತ ಹುಳುಗಳನ್ನು ವಿಲೇವಾರಿ ಮಾಡಿ.",
+        "hi": "खाली ट्रे हटाएं और मृत कीटों का निपटान करें।"
+      },
+      "dos": {
+        "en": ["Mount at density of 40-50 worms per sq ft", "Provide good airflow and low humidity", "Keep mountages tilted slightly"],
+        "kn": ["ಚದರ ಅಡಿಗೆ 40-50 ಹುಳುಗಳನ್ನು ಮಾತ್ರ ಬಿಡಿ", "ಉತ್ತಮ ಗಾಳಿಯಾಡುವಿಕೆ ಮತ್ತು ಕಡಿಮೆ ತೇವಾಂಶ ಇರಲಿ", "ಚಂದ್ರಿಕೆಗಳನ್ನು ಸ್ವಲ್ಪ ಓರೆಯಾಗಿ ಇರಿಸಿ"],
+        "hi": ["प्रति वर्ग फुट 40-50 लार्वा रखें", "हवा का प्रवाह और कम नमी रखें", "चंद्रिका को थोड़ा झुकाकर रखें"]
+      },
+      "donts": {
+        "en": ["Do not expose mountages to bright direct sun", "Do not disturb worms during first 48 hours of spinning"],
+        "kn": ["ಚಂದ್ರಿಕೆಗಳನ್ನು ನೇರ ಬಿಸಿಲಿಗೆ ಇಡಬೇಡಿ", "ಮೊದಲ 48 ಗಂಟೆಗಳ ಕಾಲ ಗೂಡು ಕಟ್ಟುವ ಹುಳುಗಳನ್ನು ಮುಟ್ಟಬೇಡಿ"],
+        "hi": ["सीधी धूप से बचाएं", "शुरुआती 48 घंटों में न हिलाएं"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Watch for worms that fail to spin and drop. Keep ants and lizards away.",
+        "kn": "ಗೂಡು ಕಟ್ಟಲು ವಿಫಲವಾಗಿ ಬೀಳುವ ಹುಳುಗಳನ್ನು ಗಮನಿಸಿ. ಇರುವೆ ಮತ್ತು ಹಲ್ಲಿಗಳಿಂದ ರಕ್ಷಿಸಿ.",
+        "hi": "चींटियों और छिपकलियों से बचाएं।"
+      },
+      "next_stage": "harvested"
+    },
+    {
+      "id": "harvested",
+      "name": { "en": "Harvested / Marketing", "kn": "ಕಟಾವು / ಮಾರುಕಟ್ಟೆ", "hi": "कटाई / बाजार" },
+      "duration_days": 2,
+      "temp_target": "Normal",
+      "humidity_target": "Dry",
+      "feeding_guidance": {
+        "en": "Crop complete. Defloss and sort cocoons. Separate double and stained cocoons.",
+        "kn": "ಬೆಳೆ ಮುಕ್ತಾಯ. ಡಿಫ್ಲಾಸಿಂಗ್ ಮಾಡಿ ಉತ್ತಮ ಗೂಡುಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ. ಜೋಡಿ ಮತ್ತು ಕಲೆಯಾದ ಗೂಡುಗಳನ್ನು ಬೇರ್ಪಡಿಸಿ.",
+        "hi": "फसल पूरी हुई। डिफ्लॉसिंग करें और अच्छे कोकून अलग करें। खराब कोकून छांटें।"
+      },
+      "moulting_care": {
+        "en": "Check pupa hardness before harvesting: pupa inside must be amber-brown and firm (day 5 for CB, day 6 for BV).",
+        "kn": "ಕಟಾವಿಗೆ ಮುನ್ನ ಕೋಶವನ್ನು ಪರೀಕ್ಷಿಸಿ: ಒಳಗಿನ ಕೋಶ ಗಟ್ಟಿಯಾಗಿ ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿರಬೇಕು.",
+        "hi": "कटाई से पहले प्यूपा की जांच करें: अंदर का प्यूपा भूरा और सख्त होना चाहिए।"
+      },
+      "spraying_disinfection": {
+        "en": "Immediately wash and disinfect all rearing trays, chandrikes, and stands for the next crop.",
+        "kn": "ಮುಂದಿನ ಬೆಳೆಗೆ ಎಲ್ಲಾ ತಟ್ಟೆಗಳು, ಚಂದ್ರಿಕೆಗಳು ಮತ್ತು ಸ್ಟ್ಯಾಂಡ್‌ಗಳನ್ನು ತೊಳೆದು ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ.",
+        "hi": "अगली फसल के लिए सभी ट्रे और चंद्रिकाओं को धोकर कीटाणुरहित करें।"
+      },
+      "bed_cleaning": {
+        "en": "Clear all bed refuse to compost pit located far from rearing house.",
+        "kn": "ಎಲ್ಲಾ ಹಾಸಿಗೆ ತ್ಯಾಜ್ಯವನ್ನು ಸಾಕಾಣಿಕೆ ಮನೆಯಿಂದ ದೂರವಿರುವ ಗೊಬ್ಬರದ ಗುಂಡಿಗೆ ಸಾಗಿಸಿ.",
+        "hi": "सभी कचरे को पालन घर से दूर गड्ढे में डालें।"
+      },
+      "dos": {
+        "en": ["Transport to market in aerated plastic crates during cool hours", "Check daily cocoon market rates on Seric AI"],
+        "kn": ["ತಂಪಾದ ವೇಳೆಯಲ್ಲಿ ಗಾಳಿಯಾಡುವ ಕ್ರೇಟ್‌ಗಳಲ್ಲಿ ಮಾರುಕಟ್ಟೆಗೆ ಸಾಗಿಸಿ", "ಸೆರಿಕ್ ಎಐ ನಲ್ಲಿ ದೈನಂದಿನ ದರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"],
+        "hi": ["हवादार क्रेट में ठंडे समय में मंडी ले जाएं", "सेरिक एआई पर दैनिक भाव जांचें"]
+      },
+      "donts": {
+        "en": ["Never transport cocoons in airtight plastic sacks", "Do not delay marketing past pupal adult emergence (day 8-10)"],
+        "kn": ["ಗಾಳಿಯಾಡದ ಪ್ಲಾಸ್ಟಿಕ್ ಚೀಲಗಳಲ್ಲಿ ಸಾಗಿಸಬೇಡಿ", "ಚಿಟ್ಟೆ ಹೊರಬರುವ ಮುನ್ನವೇ ಮಾರುಕಟ್ಟೆಗೆ ಕೊಂಡೊಯ್ಯಿರಿ"],
+        "hi": ["हवाबंद प्लास्टिक बोरियों में न भरें", "पतंगा निकलने से पहले मंडी पहुंचाएं"]
+      },
+      "risks_and_disease_checks": {
+        "en": "Risk of moth emergence if marketing is delayed beyond 7-8 days from mounting.",
+        "kn": "ಮಾರುಕಟ್ಟೆಗೆ ಒಯ್ಯಲು ತಡಮಾಡಿದರೆ ಚಿಟ್ಟೆಗಳು ಗೂಡನ್ನು ಒಡೆದು ಹೊರಬಂದು ನೂಲು ಹಾಳಾಗುತ್ತದೆ.",
+        "hi": "देरी होने पर पतंगा कोकून काटकर बाहर निकल सकता है।"
+      },
+      "next_stage": null
+    }
+  ]
+}

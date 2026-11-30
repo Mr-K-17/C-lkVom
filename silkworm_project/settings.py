@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'farm_management',
     'treatment',
     'market_prices',
+    'chatbot',
 ]
 
 MIDDLEWARE = [

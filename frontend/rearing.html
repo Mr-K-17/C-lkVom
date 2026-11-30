@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seric AI — Rearing Stage Roadmap</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .verified-tag {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .roadmap-timeline {
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            padding: 15px 5px;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .stage-pill {
+            min-width: 110px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .stage-pill.active {
+            border-color: #2d7a1f;
+            background: #eef6ec;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(45, 122, 31, 0.2);
+        }
+        .stage-pill.completed {
+            border-color: #81c784;
+            background: #f1f8e9;
+            color: #2e7d32;
+        }
+        .today-badge {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #f57c00;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+        .guide-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .guide-card h3 {
+            color: #1a4a0f;
+            font-size: 17px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .target-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .do-list, .dont-list {
+            padding-left: 20px;
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .do-list li { color: #2e7d32; margin-bottom: 6px; }
+        .dont-list li { color: #c62828; margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+<div id="navbar-container"></div>
+<div class="page-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h1 class="page-title" id="rearing_title">📖 Rearing Stage Roadmap & Timeline</h1>
+        <a href="farm.html" class="btn-primary" style="display:inline-block;text-decoration:none;width:auto;padding:8px 18px;font-size:13px;">← Back to Batches</a>
+    </div>
+
+    <div class="verified-tag">
+        ⚠️ <span id="rearing_unverified_tag">Not expert-verified — Consult your local sericulture extension officer</span>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap;">
+            <label style="font-weight:600;font-size:14px;" id="lbl_select_batch">Select Batch:</label>
+            <select id="batch-select" style="padding:8px 12px;border-radius:8px;border:1px solid #ccc;min-width:220px;" onchange="onBatchChange()">
+                <option value="">-- Standard Roadmap (Default) --</option>
+            </select>
+            <span id="batch-status-badge" style="font-size:13px;color:#2d7a1f;font-weight:600;"></span>
+        </div>
+    </div>
+
+    <!-- Visual Stages Roadmap Timeline -->
+    <div class="card">
+        <h2 id="timeline_title">Stage Roadmap</h2>
+        <div class="roadmap-timeline" id="stages-timeline">
+            <div style="color:#777;padding:10px;">Loading roadmap...</div>
+        </div>
+    </div>
+
+    <!-- Today's Stage Care Details -->
+    <div id="stage-details-container"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/harvest_translations.js"></script>
+<script>
+    checkLogin();
+    document.getElementById('navbar-container').innerHTML = getNavbar('farm');
+
+    let currentBatchId = null;
+    let selectedStageId = null;
+
+    async function loadBatchesDropdown() {
+        try {
+            const schedules = await getSchedulesAPI();
+            const select = document.getElementById('batch-select');
+            if (Array.isArray(schedules) && schedules.length > 0) {
+                schedules.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = `${s.batch_name} (${s.current_stage}) - Started: ${s.start_date}`;
+                    select.appendChild(opt);
+                });
+                // Default to first active batch if available
+                select.value = schedules[0].id;
+                currentBatchId = schedules[0].id;
+            }
+        } catch (e) {
+            console.warn(e);
+        }
+        loadGuide();
+    }
+
+    function onBatchChange() {
+        const val = document.getElementById('batch-select').value;
+        currentBatchId = val ? parseInt(val) : null;
+        selectedStageId = null;
+        loadGuide();
+    }
+
+    async function loadGuide() {
+        const lang = getLang();
+        const base = (typeof API_URL !== 'undefined') ? API_URL : 'http://127.0.0.1:8000/api';
+        let url = `${base}/farm/guide/?lang=${lang}`;
+        if (currentBatchId) url += `&schedule_id=${currentBatchId}`;
+        if (selectedStageId) url += `&stage=${selectedStageId}`;
+
+        try {
+            const res = await fetch(url, { headers: authHeaders() });
+            if (!res.ok) throw new Error("Failed to load guide");
+            const data = await res.json();
+            renderRoadmap(data);
+            renderStageDetails(data);
+        } catch (e) {
+            document.getElementById('stages-timeline').innerHTML = `<p style="color:#c62828;">Error loading roadmap.</p>`;
+        }
+    }
+
+    function renderRoadmap(data) {
+        const timeline = document.getElementById('stages-timeline');
+        const stages = data.all_stages || [];
+        const currentStage = data.current_stage;
+
+        let foundCurrent = false;
+
+        timeline.innerHTML = stages.map(s => {
+            const isCur = s.id === (selectedStageId || currentStage);
+            const isBatchToday = s.id === currentStage && data.batch;
+            return `
+                <div class="stage-pill ${isCur ? 'active' : ''}" onclick="selectStage('${s.id}')">
+                    ${isBatchToday ? '<span class="today-badge">TODAY</span>' : ''}
+                    <div style="font-size:12px;color:#777;">${s.duration_days} days</div>
+                    <div style="font-size:14px;margin-top:4px;">${s.name}</div>
+                </div>
+            `;
+        }).join('');
+
+        const badge = document.getElementById('batch-status-badge');
+        if (data.batch) {
+            badge.textContent = `Batch: ${data.batch.batch_name} | Day ${data.batch.days_running} (${data.batch.cocoon_type})`;
+        } else {
+            badge.textContent = `General Roadmap`;
+        }
+    }
+
+    function selectStage(stageId) {
+        selectedStageId = stageId;
+        loadGuide();
+    }
+
+    function renderStageDetails(data) {
+        const tasks = data.today_tasks;
+        const container = document.getElementById('stage-details-container');
+        if (!tasks) {
+            container.innerHTML = '';
+            return;
+        }
+
+        const lang = getLang();
+
+        container.innerHTML = `
+            <div class="card" style="margin-top:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:15px;">
+                    <h2>🎯 ${tasks.stage_name} — Guidelines & Tasks</h2>
+                    <div>
+                        <span class="target-badge">🌡️ ${tasks.temp}</span>
+                        <span class="target-badge">💧 ${tasks.humidity}</span>
+                    </div>
+                </div>
+
+                <div class="guide-grid">
+                    <div class="guide-card">
+                        <h3>🍃 Feeding Care</h3>
+                        <p style="font-size:14px;color:#444;line-height:1.6;">${tasks.feeding}</p>
+                    </div>
+
+                    <div class="guide-card">
+                        <h3>💤 Moulting & Skin Shedding</h3>
+                        <p style="font-size:14px;color:#444;line-height:1.6;">${tasks.moulting}</p>
+                    </div>
+
+                    <div class="guide-card">
+                        <h3>🧹 Bed Cleaning & Disinfection</h3>
+                        <p style="font-size:14px;color:#444;line-height:1.6;">${tasks.disinfection}</p>
+                    </div>
+
+                    <div class="guide-card">
+                        <h3>🔍 Risks & Disease Checks</h3>
+                        <p style="font-size:14px;color:#c62828;line-height:1.6;">${tasks.disease_checks}</p>
+                    </div>
+                </div>
+
+                <div class="guide-grid" style="margin-top:15px;">
+                    <div class="guide-card" style="border-left:4px solid #2e7d32;">
+                        <h3 style="color:#2e7d32;">✅ DOs</h3>
+                        <ul class="do-list">
+                            ${(tasks.dos || []).map(d => `<li>${d}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="guide-card" style="border-left:4px solid #c62828;">
+                        <h3 style="color:#c62828;">❌ DON'Ts</h3>
+                        <ul class="dont-list">
+                            ${(tasks.donts || []).map(d => `<li>${d}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    loadBatchesDropdown();
+</script>
+<script src="js/chat_widget.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ urlpatterns = [
     path('api/farm/', include('farm_management.urls')),
     path('api/treatment/', include('treatment.urls')),
     path('api/market/', include('market_prices.urls')),
+    path('api/chat/', include('chatbot.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

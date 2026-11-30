@@ -22,7 +22,9 @@ Repo root: SilkWorm-main. Windows, Python 3.11, venv `.\venv`, use `python -m pi
 | 2 auto disease + precautions | DONE: fusion.py, precautions.json, fusion_config.json, refine endpoint, detect.html card + collapsible checklist; syntax OK; check/tests blocked by Windows SAC torch DLL | phase/detect-v2 |
 | 3 retake + not_silkworm | DONE: pipeline.py low confidence retake, gate model check, detect.html retake & not_silkworm cards + dl() keys, tests added | phase/detect-v2 |
 | 4 training tooling | DONE: train_resnet.py, evaluate.py, train_gate.py, TRAINING_GUIDE.md created; safe against model overwrite; syntax OK | phase/detect-v2 |
-| 5-12 | not started | - |
+| 5 offline chatbot | DONE: chatbot app, kb.json (50 Q&A), matcher.py (pure Python/numpy), chat_widget.js on 5 pages; syntax OK | phase/detect-v2 |
+| 6 rearing guide | DONE: rearing_guide.json (8 stages), guide_views.py (timeline/today tasks), rearing.html with unverified tag; syntax OK | phase/detect-v2 |
+| 7-12 | not started | - |
 
 ## Decisions
 - Option C hybrid disease ID: diseased score + optional checklist + priors; checklist optional; labelled "possible diagnosis".
