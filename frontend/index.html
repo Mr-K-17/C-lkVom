@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkworm Care — Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-logo">🐛</div>
+        <h1 id="login_title"></h1>
+        <p class="subtitle" id="login_subtitle"></p>
+
+        <!-- Language Switcher -->
+        <div style="text-align:center;margin-bottom:20px;">
+            <select onchange="setLang(this.value)" id="lang-select"
+                style="padding:8px 15px;border-radius:20px;border:2px solid #2d7a1f;
+                       color:#2d7a1f;font-size:14px;cursor:pointer;background:red;">
+                <option value="en">🇬🇧 English</option>
+                <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+                <option value="hi">🇮🇳 हिंदी</option>
+            </select>
+        </div>
+
+        <div id="error-msg" class="alert alert-error" style="display:none"></div>
+
+        <div class="form-group">
+            <label id="lbl_username"></label>
+            <input type="text" id="username" />
+        </div>
+        <div class="form-group">
+            <label id="lbl_password"></label>
+            <input type="password" id="password" />
+        </div>
+
+        <button class="btn-primary" onclick="handleLogin()" id="login-btn"></button>
+
+        <div class="auth-link" style="margin-top:20px;text-align:center;">
+            <span id="register_link_text"></span>
+            <a href="register.html" id="register_link_here" style="color:#2d7a1f;font-weight:bold;text-decoration:none;margin-left:5px;"></a>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script>
+    // Set language selector
+    document.getElementById('lang-select').value = getLang();
+
+    // Apply translations
+    function applyTranslations() {
+        document.getElementById('login_title').textContent        = t('login_title');
+        document.getElementById('login_subtitle').textContent     = t('login_subtitle');
+        document.getElementById('lbl_username').textContent       = t('login_username');
+        document.getElementById('lbl_password').textContent       = t('login_password');
+        document.getElementById('login-btn').textContent          = t('login_btn');
+        document.getElementById('register_link_text').textContent = t('login_register_link');
+        document.getElementById('register_link_here').textContent = t('login_register_here');
+        document.getElementById('username').placeholder           = t('login_username');
+        document.getElementById('password').placeholder           = t('login_password');
+    }
+    applyTranslations();
+
+    // Redirect if already logged in
+    if (localStorage.getItem('access_token')) {
+        window.location.href = 'dashboard.html';
+    }
+
+    async function handleLogin() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const btn      = document.getElementById('login-btn');
+        const errorMsg = document.getElementById('error-msg');
+
+        if (!username || !password) {
+            errorMsg.style.display = 'block';
+            errorMsg.textContent   = t('login_error_empty');
+            return;
+        }
+
+        btn.disabled    = true;
+        btn.textContent = t('login_loading');
+        errorMsg.style.display = 'none';
+
+        try {
+            const data = await loginAPI(username, password);
+            if (data.tokens) {
+                localStorage.setItem('access_token', data.tokens.access);
+                localStorage.setItem('refresh_token', data.tokens.refresh);
+                localStorage.setItem('user_data', JSON.stringify(data.user));
+                window.location.href = 'dashboard.html';
+            } else {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent   = data.error || t('login_error_invalid');
+                btn.disabled    = false;
+                btn.textContent = t('login_btn');
+            }
+        } catch(err) {
+            errorMsg.style.display = 'block';
+            errorMsg.textContent   = t('login_error_server');
+            btn.disabled    = false;
+            btn.textContent = t('login_btn');
+        }
+    }
+
+    document.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
+</script>
+</body>
+</html>

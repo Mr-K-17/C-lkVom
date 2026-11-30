@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkworm Care — Detect Disease</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .symptom-box {
+            background: #fff8e1;
+            border: 2px solid #ffc107;
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        .symptom-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .symptom-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .symptom-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .symptom-item:hover {
+            border-color: #ffc107;
+            background: #fffbf0;
+        }
+        .symptom-item.selected {
+            border-color: #ff9800;
+            background: #fff3cd;
+        }
+        .symptom-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ff9800;
+        }
+        .symptom-emoji { font-size: 22px; }
+        .disease-result-box {
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .disease-result-box h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .disease-result-box.viral   { background: #fff3e0; border: 2px solid #ff9800; }
+        .disease-result-box.bacterial { background: #fce4ec; border: 2px solid #e91e63; }
+        .disease-result-box.fungal  { background: #e8f5e9; border: 2px solid #4caf50; }
+        .disease-result-box.protozoan { background: #f3e5f5; border: 2px solid #9c27b0; }
+        .disease-result-box.healthy { background: #d4edda; border: 2px solid #28a745; }
+        .precaution-list {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .precaution-list h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .precaution-list ol {
+            padding-left: 20px;
+        }
+        .precaution-list li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .immediate-action-box {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .immediate-action-box h4 { color: #c62828; margin-bottom: 8px; }
+        .immediate-action-box ol {
+            padding-left: 20px;
+        }
+        .immediate-action-box li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .btn-check-symptoms {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+        .btn-check-symptoms:hover { opacity: 0.9; }
+        .confidence-bar { background: #e0e0e0; border-radius: 10px; height: 14px; margin: 12px 0; overflow: hidden; }
+        .confidence-fill { height: 100%; background: linear-gradient(135deg, #1a4a0f, #2d7a1f); border-radius: 10px; transition: width 1.5s ease; }
+    </style>
+</head>
+<body>
+<div id="navbar-container"></div>
+<div class="page-container">
+    <h1 class="page-title" id="detect_title"></h1>
+
+    <!-- Upload Card -->
+    <div class="card">
+        <h2 id="detect_upload_title"></h2>
+        <div class="upload-area" onclick="document.getElementById('image-input').click()" id="upload-area">
+            <div class="upload-icon">📷</div>
+            <p><strong id="upload_click_text"></strong> <span id="upload_or_text"></span></p>
+            <p id="upload_formats_text"></p>
+        </div>
+        <input type="file" id="image-input" accept="image/*" style="display:none" onchange="handleImageSelect(event)" />
+        <img id="preview-img" class="preview-image" style="display:none" />
+        <button class="btn-primary" onclick="detectDisease()" id="detect-btn" style="display:none"></button>
+        <div id="loading" style="display:none">
+            <div class="loading"><div class="spinner"></div><span id="analyzing_text"></span></div>
+        </div>
+
+        <!-- Step 1: ML Result -->
+        <div id="ml-result-box" style="display:none"></div>
+
+        <!-- Step 2: Symptom Checklist (shows only if diseased) -->
+        <div id="symptom-checklist" style="display:none">
+            <div class="symptom-box">
+                <h3 id="symptom_title"></h3>
+                <p id="symptom_subtitle" style="color:#777;margin-bottom:15px;font-size:14px;"></p>
+                <div class="symptom-list" id="symptom-list"></div>
+                <button class="btn-check-symptoms" onclick="identifyDisease()" id="identify-btn"></button>
+            </div>
+        </div>
+
+        <!-- Step 3: Specific Disease Result -->
+        <div id="specific-disease-result" style="display:none"></div>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+        <h2 id="detect_history_title"></h2>
+        <div class="table-container">
+            <table>
+                <thead><tr>
+                    <th id="th_date"></th>
+                    <th id="th_result"></th>
+                    <th id="th_confidence"></th>
+                    <th id="th_image"></th>
+                    <th id="th_treatment"></th>
+                </tr></thead>
+                <tbody id="history-tbody">
+                    <tr><td colspan="5" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script>
+checkLogin();
+document.getElementById('navbar-container').innerHTML = getNavbar('detect');
+
+// ── Disease Database ────────────────────────────────────
+const DISEASES = {
+    grasserie: {
+        name: { en: 'Grasserie (NPV)', kn: 'ಗ್ರಾಸ್ಸೆರಿ (NPV)', hi: 'घसेरी (NPV)' },
+        type: 'viral',
+        icon: '🟡',
+        cause: {
+            en: 'Nuclear Polyhedrosis Virus (NPV)',
+            kn: 'ನ್ಯೂಕ್ಲಿಯರ್ ಪಾಲಿಹೆಡ್ರೋಸಿಸ್ ವೈರಸ್ (NPV)',
+            hi: 'न्यूक्लियर पॉलीहेड्रोसिस वायरस (NPV)'
+        },
+        immediate: {
+            en: ['Remove and DESTROY all infected larvae immediately by burning', 'Disinfect rearing trays with 2% formalin solution', 'Avoid feeding wet mulberry leaves', 'Improve ventilation in rearing house', 'Contact sericulture officer immediately'],
+            kn: ['ಸೋಂಕಿತ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ಸುಡುವ ಮೂಲಕ ನಾಶಪಡಿಸಿ', '2% ಫಾರ್ಮಲಿನ್ ದ್ರಾವಣದಿಂದ ಸಾಕಾಣಿಕೆ ತಟ್ಟೆಗಳನ್ನು ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ', 'ಒದ್ದೆ ಎಲೆಗಳನ್ನು ತಿನ್ನಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ', 'ಸಾಕಾಣಿಕೆ ಕೊಠಡಿಯಲ್ಲಿ ಗಾಳಿಯಾಡುವಂತೆ ಮಾಡಿ', 'ತಕ್ಷಣ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ'],
+            hi: ['सभी संक्रमित लार्वा को जलाकर तुरंत नष्ट करें', '2% फॉर्मलिन से पालन ट्रे कीटाणुरहित करें', 'गीली पत्तियां खिलाना बंद करें', 'पालन घर में हवादार बनाएं', 'तुरंत रेशम अधिकारी से संपर्क करें']
+        },
+        prevention: {
+            en: ['Use only certified disease-free eggs (DFLs)', 'Disinfect rearing house with 2% formalin before each batch', 'Avoid UV light exposure during rearing', 'Collect and destroy dead larvae daily'],
+            kn: ['ಪ್ರಮಾಣೀಕೃತ ರೋಗಮುಕ್ತ ಮೊಟ್ಟೆಗಳನ್ನು (DFLs) ಮಾತ್ರ ಬಳಸಿ', 'ಪ್ರತಿ ತಂಡದ ಮೊದಲು ಸಾಕಾಣಿಕೆ ಮನೆಯನ್ನು 2% ಫಾರ್ಮಲಿನ್‌ನಿಂದ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ', 'ಸಾಕಾಣಿಕೆ ಸಮಯದಲ್ಲಿ UV ಬೆಳಕಿಗೆ ತೆರೆದುಕೊಳ್ಳುವುದನ್ನು ತಪ್ಪಿಸಿ', 'ಸತ್ತ ಹುಳುಗಳನ್ನು ದಿನನಿತ್ಯ ಸಂಗ್ರಹಿಸಿ ನಾಶಪಡಿಸಿ'],
+            hi: ['केवल प्रमाणित रोग-मुक्त अंडे (DFLs) उपयोग करें', 'प्रत्येक बैच से पहले 2% फॉर्मलिन से पालन घर कीटाणुरहित करें', 'पालन के दौरान UV प्रकाश से बचाएं', 'मृत लार्वा को प्रतिदिन इकट्ठा कर नष्ट करें']
+        }
+    },
+    flacherie: {
+        name: { en: 'Flacherie (Bacterial/Viral)', kn: 'ಫ್ಲ್ಯಾಚೆರಿ (ಬ್ಯಾಕ್ಟೀರಿಯಾ/ವೈರಸ್)', hi: 'फ्लैचेरी (बैक्टीरिया/वायरस)' },
+        type: 'bacterial',
+        icon: '⚫',
+        cause: {
+            en: 'Infectious Flacherie Virus + Bacteria (Streptococcus, Serratia)',
+            kn: 'ಫ್ಲ್ಯಾಚೆರಿ ವೈರಸ್ + ಬ್ಯಾಕ್ಟೀರಿಯಾ',
+            hi: 'फ्लैचेरी वायरस + बैक्टीरिया'
+        },
+        immediate: {
+            en: ['Isolate infected larvae immediately', 'Apply lime powder on rearing bed', 'Disinfect equipment with 0.5% bleach', 'Feed only dry fresh mulberry leaves', 'Improve ventilation and reduce humidity'],
+            kn: ['ಸೋಂಕಿತ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ಪ್ರತ್ಯೇಕಿಸಿ', 'ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆಯ ಮೇಲೆ ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ', '0.5% ಬ್ಲೀಚ್‌ನಿಂದ ಸಲಕರಣೆಗಳನ್ನು ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ', 'ಒಣ ತಾಜಾ ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಗಳನ್ನು ಮಾತ್ರ ತಿನ್ನಿಸಿ', 'ಗಾಳಿಯಾಡುವಂತೆ ಮಾಡಿ ಮತ್ತು ಆರ್ದ್ರತೆ ಕಡಿಮೆ ಮಾಡಿ'],
+            hi: ['संक्रमित लार्वा को तुरंत अलग करें', 'पालन बिस्तर पर चूना पाउडर लगाएं', '0.5% ब्लीच से उपकरण कीटाणुरहित करें', 'केवल सूखी ताज़ी पत्तियां खिलाएं', 'हवादार बनाएं और नमी कम करें']
+        },
+        prevention: {
+            en: ['Feed only dry leaves', 'Maintain optimal temperature 24-28°C', 'Disinfect rearing house before each batch', 'Practice good personal hygiene while handling larvae'],
+            kn: ['ಒಣ ಎಲೆಗಳನ್ನು ಮಾತ್ರ ತಿನ್ನಿಸಿ', 'ಸೂಕ್ತ ತಾಪಮಾನ 24-28°C ನಿರ್ವಹಿಸಿ', 'ಪ್ರತಿ ತಂಡದ ಮೊದಲು ಸಾಕಾಣಿಕೆ ಮನೆಯನ್ನು ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ', 'ಹುಳುಗಳನ್ನು ನಿರ್ವಹಿಸುವಾಗ ಉತ್ತಮ ವೈಯಕ್ತಿಕ ಸ್ವಚ್ಛತೆ ಅನುಸರಿಸಿ'],
+            hi: ['केवल सूखी पत्तियां खिलाएं', 'उचित तापमान 24-28°C बनाए रखें', 'प्रत्येक बैच से पहले पालन घर कीटाणुरहित करें', 'लार्वा को संभालते समय अच्छी स्वच्छता बनाए रखें']
+        }
+    },
+    white_muscardine: {
+        name: { en: 'White Muscardine (Fungal)', kn: 'ಬಿಳಿ ಮಸ್ಕರ್ಡಿನ್ (ಶಿಲೀಂಧ್ರ)', hi: 'सफेद मस्कर्डाइन (कवक)' },
+        type: 'fungal',
+        icon: '⚪',
+        cause: {
+            en: 'Beauveria bassiana — white entomopathogenic fungus',
+            kn: 'ಬ್ಯುವೇರಿಯಾ ಬಾಸ್ಸಿಯಾನಾ — ಬಿಳಿ ಶಿಲೀಂಧ್ರ',
+            hi: 'ब्यूवेरिया बेसियाना — सफेद कवक'
+        },
+        immediate: {
+            en: ['Apply lime powder liberally around rearing trays', 'Maintain dry conditions — reduce humidity below 75%', 'Remove infected larvae using gloves', 'Spray antifungal solution (thiram 0.1%) on equipment', 'Increase ventilation and air circulation'],
+            kn: ['ಸಾಕಾಣಿಕೆ ತಟ್ಟೆಗಳ ಸುತ್ತಲೂ ಸಾಕಷ್ಟು ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ', 'ಶುಷ್ಕ ಪರಿಸ್ಥಿತಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ — ಆರ್ದ್ರತೆ 75% ಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಿಸಿ', 'ಕೈಗವಸು ಬಳಸಿ ಸೋಂಕಿತ ಹುಳುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ', 'ಸಲಕರಣೆಗಳ ಮೇಲೆ ಶಿಲೀಂಧ್ರನಾಶಕ ದ್ರಾವಣ ಸಿಂಪಡಿಸಿ', 'ವಾಯುಚಲನೆ ಮತ್ತು ಗಾಳಿ ಪ್ರಸರಣ ಹೆಚ್ಚಿಸಿ'],
+            hi: ['पालन ट्रे के आसपास भरपूर चूना पाउडर लगाएं', 'शुष्क परिस्थितियां बनाए रखें — नमी 75% से कम रखें', 'दस्ताने पहनकर संक्रमित लार्वा हटाएं', 'उपकरणों पर एंटीफंगल घोल छिड़कें', 'वेंटिलेशन और वायु संचार बढ़ाएं']
+        },
+        prevention: {
+            en: ['Maintain low humidity (70-75%)', 'Avoid overcrowding of larvae', 'Apply lime powder regularly on floor', 'Ensure good ventilation'],
+            kn: ['ಕಡಿಮೆ ಆರ್ದ್ರತೆ (70-75%) ನಿರ್ವಹಿಸಿ', 'ಹುಳುಗಳ ಅತಿಯಾದ ದಟ್ಟಣೆ ತಪ್ಪಿಸಿ', 'ನೆಲದ ಮೇಲೆ ನಿಯಮಿತವಾಗಿ ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ', 'ಉತ್ತಮ ಗಾಳಿಯಾಡುವಿಕೆ ಖಚಿತಪಡಿಸಿ'],
+            hi: ['कम नमी (70-75%) बनाए रखें', 'लार्वा की अधिक भीड़ से बचें', 'फर्श पर नियमित रूप से चूना पाउडर लगाएं', 'अच्छा वेंटिलेशन सुनिश्चित करें']
+        }
+    },
+    pebrine: {
+        name: { en: 'Pebrine (Protozoan)', kn: 'ಪೆಬ್ರಿನ್ (ಪ್ರೊಟೊಜೋವಾ)', hi: 'पेब्रिन (प्रोटोजोआ)' },
+        type: 'protozoan',
+        icon: '🔵',
+        cause: {
+            en: 'Nosema bombycis — microsporidian protozoan',
+            kn: 'ನೊಸೆಮಾ ಬಾಂಬೈಸಿಸ್ — ಮೈಕ್ರೋಸ್ಪೋರಿಡಿಯನ್',
+            hi: 'नोसेमा बॉम्बाइसिस — माइक्रोस्पोरिडियन'
+        },
+        immediate: {
+            en: ['DESTROY ALL affected batches IMMEDIATELY — highly contagious!', 'Burn all infected larvae, pupae, moths and eggs', 'Thoroughly disinfect entire rearing house with 2% formalin', 'Do NOT use eggs from infected moths', 'Report to sericulture department immediately'],
+            kn: ['ಎಲ್ಲಾ ಪೀಡಿತ ತಂಡಗಳನ್ನು ತಕ್ಷಣ ನಾಶಪಡಿಸಿ — ಅತ್ಯಂತ ಸಾಂಕ್ರಾಮಿಕ!', 'ಸೋಂಕಿತ ಹುಳು, ಕೋಶ, ಚಿಟ್ಟೆ ಮತ್ತು ಮೊಟ್ಟೆಗಳನ್ನು ಸುಡಿ', 'ಸಂಪೂರ್ಣ ಸಾಕಾಣಿಕೆ ಮನೆಯನ್ನು 2% ಫಾರ್ಮಲಿನ್‌ನಿಂದ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ', 'ಸೋಂಕಿತ ಪತಂಗಗಳ ಮೊಟ್ಟೆಗಳನ್ನು ಬಳಸಬೇಡಿ', 'ತಕ್ಷಣ ರೇಷ್ಮೆ ಇಲಾಖೆಗೆ ವರದಿ ಮಾಡಿ'],
+            hi: ['सभी प्रभावित बैच तुरंत नष्ट करें — अत्यधिक संक्रामक!', 'सभी संक्रमित लार्वा, प्यूपा, पतंगे और अंडे जलाएं', '2% फॉर्मलिन से पूरे पालन घर को कीटाणुरहित करें', 'संक्रमित पतंगों के अंडे उपयोग न करें', 'तुरंत रेशम विभाग को रिपोर्ट करें']
+        },
+        prevention: {
+            en: ['Use ONLY certified disease-free eggs from approved sources', 'Microscopically examine parent moths before using eggs', 'Strict quarantine — no visitors in rearing house', 'Never mix eggs from unknown sources'],
+            kn: ['ಅನುಮೋದಿತ ಮೂಲಗಳಿಂದ ಮಾತ್ರ ಪ್ರಮಾಣೀಕೃತ ರೋಗಮುಕ್ತ ಮೊಟ್ಟೆಗಳನ್ನು ಬಳಸಿ', 'ಮೊಟ್ಟೆಗಳನ್ನು ಬಳಸುವ ಮೊದಲು ಪೋಷಕ ಪತಂಗಗಳನ್ನು ಸೂಕ್ಷ್ಮದರ್ಶಕದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ', 'ಕಟ್ಟುನಿಟ್ಟಾದ ಸಂಗ್ರಹ — ಸಾಕಾಣಿಕೆ ಮನೆಯಲ್ಲಿ ಅತಿಥಿಗಳಿಗೆ ಪ್ರವೇಶವಿಲ್ಲ', 'ಅಜ್ಞಾತ ಮೂಲಗಳ ಮೊಟ್ಟೆಗಳನ್ನು ಎಂದಿಗೂ ಬೆರೆಸಬೇಡಿ'],
+            hi: ['केवल अनुमोदित स्रोतों से प्रमाणित रोग-मुक्त अंडे उपयोग करें', 'अंडे उपयोग करने से पहले माता-पिता पतंगों की सूक्ष्मदर्शी जांच करें', 'सख्त संगरोध — पालन घर में कोई आगंतुक नहीं', 'अज्ञात स्रोतों के अंडे कभी न मिलाएं']
+        }
+    },
+    septicemia: {
+        name: { en: 'Septicemia (Bacterial)', kn: 'ಸೆಪ್ಟಿಸೀಮಿಯಾ (ಬ್ಯಾಕ್ಟೀರಿಯಾ)', hi: 'सेप्टिसीमिया (बैक्टीरिया)' },
+        type: 'bacterial',
+        icon: '💀',
+        cause: {
+            en: 'Bacillus thuringiensis, Pseudomonas and other bacteria',
+            kn: 'ಬ್ಯಾಸಿಲಸ್ ಮತ್ತು ಇತರ ಬ್ಯಾಕ್ಟೀರಿಯಾ',
+            hi: 'बेसिलस और अन्य बैक्टीरिया'
+        },
+        immediate: {
+            en: ['IMMEDIATELY isolate and destroy infected larvae by burning', 'Disinfect entire rearing area with 5% bleach', 'Apply lime powder generously on rearing bed', 'Check for physical wounds on larvae', 'Contact sericulture officer immediately'],
+            kn: ['ತಕ್ಷಣ ಸೋಂಕಿತ ಹುಳುಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ ಮತ್ತು ಸುಡುವ ಮೂಲಕ ನಾಶಪಡಿಸಿ', 'ಸಂಪೂರ್ಣ ಸಾಕಾಣಿಕೆ ಪ್ರದೇಶವನ್ನು 5% ಬ್ಲೀಚ್‌ನಿಂದ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ', 'ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆಯ ಮೇಲೆ ಉದಾರವಾಗಿ ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ', 'ಹುಳುಗಳ ಮೇಲೆ ದೈಹಿಕ ಗಾಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ', 'ತಕ್ಷಣ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ'],
+            hi: ['तुरंत संक्रमित लार्वा को अलग करें और जलाकर नष्ट करें', 'पूरे पालन क्षेत्र को 5% ब्लीच से कीटाणुरहित करें', 'पालन बिस्तर पर भरपूर चूना पाउडर लगाएं', 'लार्वा पर शारीरिक घावों की जांच करें', 'तुरंत रेशम अधिकारी से संपर्क करें']
+        },
+        prevention: {
+            en: ['Prevent physical injury during handling', 'Maintain strict sanitation', 'Control insect pests that may wound larvae', 'Maintain proper temperature — avoid heat stress'],
+            kn: ['ನಿರ್ವಹಣೆಯ ಸಮಯದಲ್ಲಿ ದೈಹಿಕ ಗಾಯವನ್ನು ತಡೆಯಿರಿ', 'ಕಟ್ಟುನಿಟ್ಟಾದ ನೈರ್ಮಲ್ಯ ನಿರ್ವಹಿಸಿ', 'ಹುಳುಗಳಿಗೆ ಗಾಯ ಮಾಡಬಹುದಾದ ಕೀಟ ಕೀಟಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ', 'ಸರಿಯಾದ ತಾಪಮಾನ ನಿರ್ವಹಿಸಿ — ಶಾಖ ಒತ್ತಡ ತಪ್ಪಿಸಿ'],
+            hi: ['संभालते समय शारीरिक चोट से बचाएं', 'सख्त स्वच्छता बनाए रखें', 'लार्वा को घायल करने वाले कीटों को नियंत्रित करें', 'उचित तापमान बनाए रखें — गर्मी तनाव से बचाएं']
+        }
+    },
+    green_muscardine: {
+        name: { en: 'Green Muscardine (Fungal)', kn: 'ಹಸಿರು ಮಸ್ಕರ್ಡಿನ್ (ಶಿಲೀಂಧ್ರ)', hi: 'हरी मस्कर्डाइन (कवक)' },
+        type: 'fungal',
+        icon: '🟢',
+        cause: {
+            en: 'Metarhizium anisopliae — green fungus',
+            kn: 'ಮೆಟಾರ್ಹಿಜಿಯಂ ಅನಿಸೋಪ್ಲಿಯಾ — ಹಸಿರು ಶಿಲೀಂಧ್ರ',
+            hi: 'मेटाराइजियम एनिसोप्लिया — हरा कवक'
+        },
+        immediate: {
+            en: ['Remove infected larvae with gloves immediately', 'Apply lime powder on rearing bed', 'Reduce humidity in rearing house', 'Spray antifungal solution on equipment', 'Burn infected larvae far from rearing area'],
+            kn: ['ಕೈಗವಸು ಬಳಸಿ ಸೋಂಕಿತ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ತೆಗೆದುಹಾಕಿ', 'ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆಯ ಮೇಲೆ ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ', 'ಸಾಕಾಣಿಕೆ ಮನೆಯಲ್ಲಿ ಆರ್ದ್ರತೆ ಕಡಿಮೆ ಮಾಡಿ', 'ಸಲಕರಣೆಗಳ ಮೇಲೆ ಶಿಲೀಂಧ್ರನಾಶಕ ದ್ರಾವಣ ಸಿಂಪಡಿಸಿ', 'ಸೋಂಕಿತ ಹುಳುಗಳನ್ನು ಸಾಕಾಣಿಕೆ ಪ್ರದೇಶದಿಂದ ದೂರ ಸುಡಿ'],
+            hi: ['दस्ताने पहनकर संक्रमित लार्वा तुरंत हटाएं', 'पालन बिस्तर पर चूना पाउडर लगाएं', 'पालन घर में नमी कम करें', 'उपकरणों पर एंटीफंगल घोल छिड़कें', 'पालन क्षेत्र से दूर संक्रमित लार्वा जलाएं']
+        },
+        prevention: {
+            en: ['Maintain low humidity', 'Good ventilation', 'Regular disinfection with antifungal agents', 'Avoid moisture accumulation'],
+            kn: ['ಕಡಿಮೆ ಆರ್ದ್ರತೆ ನಿರ್ವಹಿಸಿ', 'ಉತ್ತಮ ಗಾಳಿಯಾಡುವಿಕೆ', 'ಶಿಲೀಂಧ್ರನಾಶಕ ಏಜೆಂಟ್‌ಗಳಿಂದ ನಿಯಮಿತ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸುವಿಕೆ', 'ತೇವಾಂಶ ಶೇಖರಣೆ ತಪ್ಪಿಸಿ'],
+            hi: ['कम नमी बनाए रखें', 'अच्छा वेंटिलेशन', 'एंटीफंगल एजेंटों से नियमित कीटाणुशोधन', 'नमी संचय से बचें']
+        }
+    }
+};
+
+// ── Symptoms for checklist ──────────────────────────────
+const SYMPTOMS = [
+    { id: 'yellow_swollen',   icon: '🟡', en: 'Yellow or swollen shiny body',          kn: 'ಹಳದಿ ಅಥವಾ ಊದಿಕೊಂಡ ಹೊಳೆಯುವ ದೇಹ',        hi: 'पीला या सूजा हुआ चमकदार शरीर',         diseases: ['grasserie'] },
+    { id: 'white_powder',     icon: '⚪', en: 'White cottony powder on body',           kn: 'ದೇಹದ ಮೇಲೆ ಬಿಳಿ ಹತ್ತಿಯಂತಹ ಹುಡಿ',          hi: 'शरीर पर सफेद रुई जैसा पाउडर',          diseases: ['white_muscardine'] },
+    { id: 'black_soft',       icon: '⚫', en: 'Black or soft body with foul smell',    kn: 'ದುರ್ವಾಸನೆಯೊಂದಿಗೆ ಕಪ್ಪು ಅಥವಾ ಮೃದು ದೇಹ', hi: 'दुर्गंध के साथ काला या मुलायम शरीर',    diseases: ['flacherie'] },
+    { id: 'black_pepper',     icon: '🔵', en: 'Black pepper-like spots on body',       kn: 'ದೇಹದ ಮೇಲೆ ಕರಿಮೆಣಸಿನಂತಹ ಚುಕ್ಕೆಗಳು',      hi: 'शरीर पर काली मिर्च जैसे धब्बे',        diseases: ['pebrine'] },
+    { id: 'green_mold',       icon: '🟢', en: 'Green mold or fungus on dead larvae',   kn: 'ಸತ್ತ ಹುಳುಗಳ ಮೇಲೆ ಹಸಿರು ಬೂಸ್ಟ್',         hi: 'मृत लार्वा पर हरा फफूंद',              diseases: ['green_muscardine'] },
+    { id: 'sudden_death',     icon: '💀', en: 'Black spots and sudden unexpected death',kn: 'ಕಪ್ಪು ಚುಕ್ಕೆಗಳು ಮತ್ತು ಹಠಾತ್ ಅನಿರೀಕ್ಷಿತ ಸಾವು', hi: 'काले धब्बे और अचानक अप्रत्याशित मृत्यु', diseases: ['septicemia'] },
+    { id: 'stop_feeding',     icon: '🍃', en: 'Stops feeding and becomes sluggish',    kn: 'ತಿನ್ನುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ ಮತ್ತು ನಿಧಾನವಾಗುತ್ತದೆ', hi: 'खाना बंद कर देता है और सुस्त हो जाता है', diseases: ['flacherie', 'grasserie'] },
+    { id: 'diarrhea',         icon: '💧', en: 'Diarrhea or loose droppings',           kn: 'ಅತಿಸಾರ ಅಥವಾ ಸಡಿಲ ಹಿಕ್ಕೆಗಳು',             hi: 'दस्त या ढीली बीट',                      diseases: ['flacherie', 'grasserie'] },
+    { id: 'hard_body',        icon: '🪨', en: 'Body becomes hard after death (mummified)', kn: 'ಸಾವಿನ ನಂತರ ದೇಹ ಗಟ್ಟಿಯಾಗುತ್ತದೆ (ಮಮ್ಮೀಕರಣ)', hi: 'मृत्यु के बाद शरीर कठोर हो जाता है', diseases: ['white_muscardine', 'green_muscardine'] },
+    { id: 'poor_cocoon',      icon: '🧵', en: 'Poor cocoon quality or cannot spin',    kn: 'ಕಳಪೆ ಗೂಡಿನ ಗುಣಮಟ್ಟ ಅಥವಾ ನೂಲಲು ಸಾಧ್ಯವಿಲ್ಲ', hi: 'खराब कोकून गुणवत्ता या घूम नहीं सकता', diseases: ['pebrine', 'grasserie'] },
+];
+
+// ── Translations for labels ─────────────────────────────
+const DETECT_LABELS = {
+    symptom_title: { en: '🔍 Step 2: Identify the Specific Disease', kn: '🔍 ಹಂತ 2: ನಿರ್ದಿಷ್ಟ ರೋಗವನ್ನು ಗುರುತಿಸಿ', hi: '🔍 चरण 2: विशिष्ट रोग पहचानें' },
+    symptom_subtitle: { en: 'Select ALL symptoms you can see on the silkworm:', kn: 'ರೇಷ್ಮೆಹುಳುವಿನ ಮೇಲೆ ನೀವು ನೋಡಬಹುದಾದ ಎಲ್ಲಾ ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ:', hi: 'रेशमकीट पर दिखाई देने वाले सभी लक्षण चुनें:' },
+    identify_btn: { en: '🔍 Identify Disease & Get Treatment', kn: '🔍 ರೋಗ ಗುರುತಿಸಿ ಮತ್ತು ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ', hi: '🔍 रोग पहचानें और उपचार पाएं' },
+    disease_identified: { en: '🎯 Disease Identified:', kn: '🎯 ರೋಗ ಗುರುತಿಸಲಾಗಿದೆ:', hi: '🎯 रोग पहचाना गया:' },
+    cause_label: { en: '🦠 Cause:', kn: '🦠 ಕಾರಣ:', hi: '🦠 कारण:' },
+    immediate_label: { en: '🚨 Immediate Actions (Do RIGHT NOW):', kn: '🚨 ತಕ್ಷಣದ ಕ್ರಮಗಳು (ಈಗಲೇ ಮಾಡಿ):', hi: '🚨 तत्काल कार्रवाई (अभी करें):' },
+    prevention_label: { en: '🛡️ Prevention Measures:', kn: '🛡️ ತಡೆಗಟ್ಟುವ ಕ್ರಮಗಳು:', hi: '🛡️ रोकथाम के उपाय:' },
+    no_symptom: { en: '⚠️ Please select at least one symptom!', kn: '⚠️ ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ಲಕ್ಷಣ ಆಯ್ಕೆ ಮಾಡಿ!', hi: '⚠️ कृपया कम से कम एक लक्षण चुनें!' },
+    multiple_possible: { en: '⚠️ Multiple diseases possible. Consult sericulture officer for accurate diagnosis.', kn: '⚠️ ಬಹು ರೋಗಗಳು ಸಾಧ್ಯ. ನಿಖರ ರೋಗನಿರ್ಣಯಕ್ಕಾಗಿ ರೇಷ್ಮೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.', hi: '⚠️ कई रोग संभव। सटीक निदान के लिए रेशम अधिकारी से संपर्क करें।' },
+    ml_detected: { en: '⚠️ AI Detected: Disease Found', kn: '⚠️ AI ಪತ್ತೆ ಮಾಡಿದೆ: ರೋಗ ಕಂಡುಬಂದಿದೆ', hi: '⚠️ AI द्वारा पता चला: रोग मिला' },
+    ml_healthy: { en: '✅ AI Detected: Healthy Silkworm', kn: '✅ AI ಪತ್ತೆ ಮಾಡಿದೆ: ಆರೋಗ್ಯಕರ ರೇಷ್ಮೆಹುಳು', hi: '✅ AI द्वारा पता चला: स्वस्थ रेशमकीट' },
+    step2_prompt: { en: 'Now select the symptoms you see to identify the exact disease:', kn: 'ನಿಖರ ರೋಗ ಗುರುತಿಸಲು ನೀವು ನೋಡುವ ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ:', hi: 'सटीक रोग पहचानने के लिए दिखाई देने वाले लक्षण चुनें:' },
+    scan_another: { en: '🔄 Scan Another Image', kn: '🔄 ಮತ್ತೊಂದು ಚಿತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ', hi: '🔄 दूसरी छवि स्कैन करें' },
+    confidence_label: { en: 'AI Confidence:', kn: 'AI ವಿಶ್ವಾಸ:', hi: 'AI विश्वास:' },
+};
+
+function dl(key) {
+    const lang = getLang();
+    return DETECT_LABELS[key][lang] || DETECT_LABELS[key]['en'];
+}
+
+function applyTranslations() {
+    document.getElementById('detect_title').textContent         = t('detect_title');
+    document.getElementById('detect_upload_title').textContent  = t('detect_upload_title');
+    document.getElementById('upload_click_text').textContent    = t('detect_upload_click');
+    document.getElementById('upload_or_text').textContent       = t('detect_upload_or');
+    document.getElementById('upload_formats_text').textContent  = t('detect_upload_formats');
+    document.getElementById('detect-btn').textContent           = t('detect_btn');
+    document.getElementById('analyzing_text').textContent       = t('detect_analyzing');
+    document.getElementById('detect_history_title').textContent = t('detect_history_title');
+    document.getElementById('th_date').textContent              = t('dashboard_date');
+    document.getElementById('th_result').textContent            = t('dashboard_result');
+    document.getElementById('th_confidence').textContent        = t('dashboard_confidence');
+    document.getElementById('th_image').textContent             = t('detect_image');
+    document.getElementById('th_treatment').textContent         = t('nav_treatment');
+}
+applyTranslations();
+
+let selectedFile = null;
+
+function handleImageSelect(event) {
+    selectedFile = event.target.files[0];
+    if (!selectedFile) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = document.getElementById('preview-img');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById('detect-btn').style.display       = 'block';
+        document.getElementById('ml-result-box').style.display    = 'none';
+        document.getElementById('symptom-checklist').style.display = 'none';
+        document.getElementById('specific-disease-result').style.display = 'none';
+        document.getElementById('upload-area').innerHTML = `
+            <div class="upload-icon">✅</div>
+            <p><strong>${selectedFile.name}</strong> ${t('detect_selected')}</p>
+            <p>${t('detect_click_detect')}</p>`;
+    };
+    reader.readAsDataURL(selectedFile);
+}
+
+async function detectDisease() {
+    if (!selectedFile) return;
+    document.getElementById('detect-btn').style.display           = 'none';
+    document.getElementById('loading').style.display              = 'block';
+    document.getElementById('ml-result-box').style.display        = 'none';
+    document.getElementById('symptom-checklist').style.display    = 'none';
+    document.getElementById('specific-disease-result').style.display = 'none';
+
+    try {
+        const data   = await detectDiseaseAPI(selectedFile);
+        document.getElementById('loading').style.display = 'none';
+        const result = data.result;
+        const isHealthy = result.disease === 'healthy';
+        const lang = getLang();
+
+        // Show ML result
+        const mlBox = document.getElementById('ml-result-box');
+        mlBox.style.display = 'block';
+        mlBox.innerHTML = `
+            <div class="result-box ${isHealthy ? 'result-healthy' : 'result-diseased'}" style="text-align:center;">
+                <h2>${isHealthy ? dl('ml_healthy') : dl('ml_detected')}</h2>
+                <p>${dl('confidence_label')} <strong>${result.confidence}</strong></p>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width:${parseFloat(result.confidence)}%"></div>
+                </div>
+                ${isHealthy ? `
+                    <div style="margin-top:15px;padding:15px;background:white;border-radius:10px;">
+                        <p style="color:#155724;font-size:15px;">✅ ${t('immediate_healthy')}</p>
+                    </div>
+                    <button class="btn-primary" onclick="resetDetection()" style="margin-top:15px;width:auto;padding:10px 25px;">
+                        ${dl('scan_another')}
+                    </button>
+                ` : `
+                    <p style="margin-top:10px;font-size:14px;color:#721c24;">${dl('step2_prompt')}</p>
+                `}
+            </div>`;
+
+        // If diseased — show symptom checklist
+        if (!isHealthy) {
+            showSymptomChecklist();
+        } else {
+            loadHistory();
+        }
+    } catch(e) {
+        document.getElementById('loading').style.display    = 'none';
+        document.getElementById('detect-btn').style.display = 'block';
+        alert('Error! Please try again.');
+    }
+}
+
+function showSymptomChecklist() {
+    const lang = getLang();
+    const checklistDiv = document.getElementById('symptom-checklist');
+    checklistDiv.style.display = 'block';
+
+    document.getElementById('symptom_title').textContent    = dl('symptom_title');
+    document.getElementById('symptom_subtitle').textContent = dl('symptom_subtitle');
+    document.getElementById('identify-btn').textContent     = dl('identify_btn');
+
+    const listDiv = document.getElementById('symptom-list');
+    listDiv.innerHTML = SYMPTOMS.map(s => `
+        <div class="symptom-item" id="item_${s.id}" onclick="toggleSymptom('${s.id}')">
+            <input type="checkbox" id="chk_${s.id}" onclick="event.stopPropagation();toggleSymptom('${s.id}')">
+            <span class="symptom-emoji">${s.icon}</span>
+            <span>${s[lang] || s.en}</span>
+        </div>`).join('');
+
+    // Scroll to checklist
+    checklistDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleSymptom(id) {
+    const item = document.getElementById('item_' + id);
+    const chk  = document.getElementById('chk_'  + id);
+    chk.checked = !chk.checked;
+    item.classList.toggle('selected', chk.checked);
+}
+
+function identifyDisease() {
+    const lang = getLang();
+    const selected = SYMPTOMS.filter(s =>
+        document.getElementById('chk_' + s.id) &&
+        document.getElementById('chk_' + s.id).checked
+    );
+
+    if (selected.length === 0) {
+        alert(dl('no_symptom'));
+        return;
+    }
+
+    // Count disease matches
+    const diseaseCount = {};
+    selected.forEach(s => {
+        s.diseases.forEach(d => {
+            diseaseCount[d] = (diseaseCount[d] || 0) + 1;
+        });
+    });
+
+    // Sort by match count
+    const sorted = Object.entries(diseaseCount).sort((a, b) => b[1] - a[1]);
+    const topDisease = sorted[0][0];
+    const disease    = DISEASES[topDisease];
+
+    const resultDiv = document.getElementById('specific-disease-result');
+    resultDiv.style.display = 'block';
+
+    const multipleMatch = sorted.length > 1 && sorted[0][1] === sorted[1][1];
+
+    resultDiv.innerHTML = `
+        <div class="disease-result-box ${disease.type}">
+            <h3>${dl('disease_identified')} ${disease.icon} ${disease.name[lang] || disease.name.en}</h3>
+            ${multipleMatch ? `<p style="color:#856404;font-size:13px;margin-bottom:10px;">${dl('multiple_possible')}</p>` : ''}
+
+            <div class="precaution-list">
+                <h4>${dl('cause_label')} ${disease.cause[lang] || disease.cause.en}</h4>
+            </div>
+
+            <div class="immediate-action-box">
+                <h4>${dl('immediate_label')}</h4>
+                <ol>
+                    ${(disease.immediate[lang] || disease.immediate.en).map(a => `<li>${a}</li>`).join('')}
+                </ol>
+            </div>
+
+            <div class="precaution-list" style="margin-top:15px;">
+                <h4>${dl('prevention_label')}</h4>
+                <ol>
+                    ${(disease.prevention[lang] || disease.prevention.en).map(p => `<li>${p}</li>`).join('')}
+                </ol>
+            </div>
+
+            ${sorted.length > 1 ? `
+            <div style="margin-top:15px;padding:12px;background:white;border-radius:8px;">
+                <p style="font-size:13px;color:#666;font-weight:bold;">Other possible diseases:</p>
+                ${sorted.slice(1).map(([d, count]) => `
+                    <p style="font-size:13px;color:#888;">• ${DISEASES[d] ? (DISEASES[d].name[lang] || DISEASES[d].name.en) : d} (${count} symptom match)</p>
+                `).join('')}
+            </div>` : ''}
+
+            <button class="btn-primary" onclick="resetDetection()" style="margin-top:20px;">
+                ${dl('scan_another')}
+            </button>
+        </div>`;
+
+    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    loadHistory();
+}
+
+function resetDetection() {
+    selectedFile = null;
+    document.getElementById('preview-img').style.display            = 'none';
+    document.getElementById('detect-btn').style.display             = 'none';
+    document.getElementById('ml-result-box').style.display          = 'none';
+    document.getElementById('symptom-checklist').style.display      = 'none';
+    document.getElementById('specific-disease-result').style.display = 'none';
+    document.getElementById('image-input').value                    = '';
+    document.getElementById('upload-area').innerHTML = `
+        <div class="upload-icon">📷</div>
+        <p><strong>${t('detect_upload_click')}</strong> ${t('detect_upload_or')}</p>
+        <p>${t('detect_upload_formats')}</p>`;
+}
+
+async function loadHistory() {
+    try {
+        const scans = await getDiseaseHistoryAPI();
+        const tbody = document.getElementById('history-tbody');
+        if (!Array.isArray(scans) || scans.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#777">${t('dashboard_no_scans')}</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = scans.map(s => `
+            <tr>
+                <td>${new Date(s.created_at).toLocaleDateString()}</td>
+                <td><span class="badge ${s.predicted_disease==='healthy'?'badge-low':'badge-high'}">
+                    ${s.predicted_disease==='healthy' ? t('disease_healthy_status') : t('disease_diseased_status')}
+                </span></td>
+                <td><strong>${s.confidence_score}%</strong></td>
+                <td>${s.image ? `<a href="javascript:void(0)" onclick="showImage('${s.image_url || 'http://127.0.0.1:8000' + s.image}')">View 🖼️</a>` : '-'}</td>
+                <td style="font-size:12px;max-width:200px;">${(s.treatment_suggestion||'').substring(0,80)}...</td>
+            </tr>`).join('');
+    } catch(e) { console.error(e); }
+}
+
+function showImage(url) {
+    if (!url.startsWith('http')) url = 'http://127.0.0.1:8000' + url;
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `position:fixed;top:0;left:0;width:100%;height:100%;
+        background:rgba(0,0,0,0.85);z-index:9999;display:flex;
+        align-items:center;justify-content:center;cursor:pointer;flex-direction:column;`;
+    overlay.innerHTML = `
+        <img src="${url}" style="max-width:85vw;max-height:80vh;border-radius:12px;
+            box-shadow:0 0 40px rgba(255,255,255,0.3);"
+            onerror="this.parentElement.innerHTML='<p style=color:white;font-size:18px;padding:20px>Image not found!</p>'">
+        <p style="color:white;margin-top:20px;font-size:16px;opacity:0.8;">✕ Click anywhere to close</p>`;
+    overlay.onclick = () => document.body.removeChild(overlay);
+    document.body.appendChild(overlay);
+}
+
+loadHistory();
+</script>
+</body>
+</html>

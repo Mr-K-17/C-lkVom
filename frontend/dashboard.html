@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkworm Care — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div class="page-container">
+    <h1 class="page-title"><span id="welcome_text"></span> <span id="farmer-name">Farmer</span>!</h1>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">🌿</div><div class="stat-number" id="total-batches">-</div><div class="stat-label" id="lbl_total_batches"></div></div>
+        <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-number" id="active-batches">-</div><div class="stat-label" id="lbl_active_batches"></div></div>
+        <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-number" id="harvested-batches">-</div><div class="stat-label" id="lbl_harvested"></div></div>
+        <div class="stat-card"><div class="stat-icon">🔬</div><div class="stat-number" id="total-scans">0</div><div class="stat-label" id="lbl_disease_scans"></div></div>
+    </div>
+    <div class="card">
+        <h2 id="lbl_quick_actions"></h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+            <button class="btn-primary" onclick="window.location.href='detect.html'" id="btn_detect_now"></button>
+            <button class="btn-primary" onclick="window.location.href='farm.html'" id="btn_add_batch" style="background:linear-gradient(135deg,#1a5276,#2980b9);"></button>
+            <button class="btn-primary" onclick="window.location.href='treatment.html'" id="btn_view_treatment" style="background:linear-gradient(135deg,#6c3483,#9b59b6);"></button>
+            <button class="btn-primary" onclick="window.location.href='market.html'" id="btn_view_market" style="background:linear-gradient(135deg,#b9770e,#f39c12);"></button>
+        </div>
+    </div>
+    <div class="card" id="harvest-advisory-card" style="display:none">
+        <h2 id="lbl_harvest_advisory_title"></h2>
+        <p id="lbl_harvest_advisory_subtitle" style="color:#666;margin-top:-8px;margin-bottom:16px;font-size:14px;"></p>
+        <div id="harvest-advisory-list"></div>
+    </div>
+    <div class="card">
+        <h2 id="lbl_recent_batches"></h2>
+        <div class="table-container">
+            <table>
+                <thead><tr>
+                    <th id="th_batch_name"></th>
+                    <th id="th_stage"></th>
+                    <th id="th_start_date"></th>
+                    <th id="th_harvest_date"></th>
+                    <th id="th_days_running"></th>
+                </tr></thead>
+                <tbody id="batches-tbody"><tr><td colspan="5" class="loading">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card">
+        <h2 id="lbl_recent_scans"></h2>
+        <div class="table-container">
+            <table>
+                <thead><tr>
+                    <th id="th_date"></th>
+                    <th id="th_result"></th>
+                    <th id="th_confidence"></th>
+                    <th id="th_treatment_summary"></th>
+                </tr></thead>
+                <tbody id="scans-tbody"><tr><td colspan="4" class="loading">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/harvest_translations.js"></script>
+<script>
+    checkLogin();
+    document.getElementById('navbar-container').innerHTML = getNavbar('dashboard');
+
+    function applyTranslations() {
+        document.getElementById('welcome_text').textContent      = t('dashboard_welcome');
+        document.getElementById('lbl_total_batches').textContent = t('dashboard_total_batches');
+        document.getElementById('lbl_active_batches').textContent= t('dashboard_active_batches');
+        document.getElementById('lbl_harvested').textContent     = t('dashboard_harvested');
+        document.getElementById('lbl_disease_scans').textContent = t('dashboard_disease_scans');
+        document.getElementById('lbl_quick_actions').textContent = t('dashboard_quick_actions');
+        document.getElementById('btn_detect_now').textContent    = t('dashboard_detect_now');
+        document.getElementById('btn_add_batch').textContent     = t('dashboard_add_batch');
+        document.getElementById('btn_view_treatment').textContent= t('dashboard_view_treatment');
+        document.getElementById('btn_view_market').textContent   = t('dashboard_view_market');
+        document.getElementById('lbl_recent_batches').textContent= t('dashboard_recent_batches');
+        document.getElementById('lbl_recent_scans').textContent  = t('dashboard_recent_scans');
+        document.getElementById('th_batch_name').textContent     = t('dashboard_batch_name');
+        document.getElementById('th_stage').textContent          = t('dashboard_stage');
+        document.getElementById('th_start_date').textContent     = t('dashboard_start_date');
+        document.getElementById('th_harvest_date').textContent   = t('dashboard_harvest_date');
+        document.getElementById('th_days_running').textContent   = t('dashboard_days_running');
+        document.getElementById('lbl_harvest_advisory_title').textContent    = t('harvest_advisory_title');
+        document.getElementById('lbl_harvest_advisory_subtitle').textContent = t('harvest_advisory_subtitle');
+        document.getElementById('th_date').textContent           = t('dashboard_date');
+        document.getElementById('th_result').textContent         = t('dashboard_result');
+        document.getElementById('th_confidence').textContent     = t('dashboard_confidence');
+        document.getElementById('th_treatment_summary').textContent = t('dashboard_treatment_summary');
+    }
+    applyTranslations();
+
+    async function loadDashboard() {
+        try {
+            const result = await getFarmDashboardAPI();
+            const farmer = JSON.parse(localStorage.getItem('user_data') || '{}');
+document.getElementById('farmer-name').textContent = farmer.username || farmer.first_name || '';
+            document.getElementById('total-batches').textContent     = result.farm_summary?.total_batches ?? 0;
+            document.getElementById('active-batches').textContent    = result.farm_summary?.active_batches ?? 0;
+            document.getElementById('harvested-batches').textContent = result.farm_summary?.harvested_batches ?? 0;
+
+            const batches = result.recent_batches || [];
+            const tbody = document.getElementById('batches-tbody');
+            tbody.innerHTML = batches.length ? batches.map(b => `<tr>
+                <td>${b.batch_name}</td>
+                <td>${t('stage_' + b.current_stage)}</td>
+                <td>${b.start_date}</td>
+                <td>${b.expected_harvest_date || '-'}</td>
+                <td>${b.days_running} ${t('farm_days')}</td>
+            </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:#777">${t('dashboard_no_batches')} <a href="farm.html">${t('dashboard_add_one')}</a></td></tr>`;
+
+            const scans = result.recent_scans || [];
+            const scansBody = document.getElementById('scans-tbody');
+            scansBody.innerHTML = scans.length ? scans.map(s => `<tr>
+                <td>${s.date}</td>
+                <td>${s.result}</td>
+                <td>${s.confidence}%</td>
+                <td>${s.treatment_summary || '-'}</td>
+            </tr>`).join('') : `<tr><td colspan="4" style="text-align:center;color:#777">${t('dashboard_no_scans')} <a href="detect.html">${t('dashboard_scan_now')}</a></td></tr>`;
+        } catch (e) {
+            console.error('Dashboard load failed', e);
+        }
+    }
+
+    // -- Harvest Price Advisory --------------------------------
+    const num   = v => Number(v).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const rupee = v => (v === null || v === undefined) ? '–' : '₹' + num(v);
+    const fillText = (text, vars) => Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(v), text);
+    const escHtml = s => String(s ?? '').replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function loadHarvestAdvisory() {
+        const card = document.getElementById('harvest-advisory-card');
+        const list = document.getElementById('harvest-advisory-list');
+        try {
+            const { status, data } = await getHarvestAdvisoryAPI();
+            if (status !== 200) return;
+            const rows = Array.isArray(data) ? data : [];
+            if (!rows.length) return;
+
+            card.style.display = 'block';
+            list.innerHTML = rows.map(renderHarvestRow).join('');
+        } catch (e) {
+            // this card is a bonus, so a failed fetch just leaves it hidden
+        }
+    }
+
+    function renderHarvestRow(row) {
+        let dateLine;
+        if (row.days_until_harvest === null) dateLine = t('harvest_advisory_no_date');
+        else if (row.days_until_harvest > 0)  dateLine = fillText(t('harvest_advisory_days_left'), { n: row.days_until_harvest });
+        else if (row.days_until_harvest === 0) dateLine = t('harvest_advisory_today');
+        else                                   dateLine = fillText(t('harvest_advisory_overdue'), { n: Math.abs(row.days_until_harvest) });
+
+        const rec = row.recommendation || { code: 'none' };
+        const recText = rec.code === 'none'
+            ? t('harvest_advisory_no_price')
+            : fillText(t('market_rec_' + rec.code), { current: num(rec.current_price), avg: num(rec.week_average) });
+        const recColor = { sell: '#155724', wait: '#856404', stable: '#1565c0', none: '#666' }[rec.code];
+        const recBg    = { sell: '#d4edda', wait: '#fff3cd', stable: '#e3f2fd', none: '#f4f4f4' }[rec.code];
+
+        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+                             padding:14px;border:1px solid #eee;border-radius:10px;margin-bottom:10px;">
+            <div>
+                <strong>${escHtml(row.batch_name)}</strong>
+                <span style="color:#666;font-size:13px;"> • ${escHtml(t('harvest_advisory_stage'))}: ${escHtml(t('stage_' + row.current_stage))}</span>
+                <div style="font-size:13px;color:#555;margin-top:2px;">${escHtml(dateLine)}</div>
+            </div>
+            <div style="text-align:right;background:${recBg};color:${recColor};padding:8px 14px;border-radius:8px;font-size:13px;max-width:320px;">
+                ${row.best_market ? `<div style="font-weight:600;">${rupee(row.best_market.price_per_kg)}/kg — ${escHtml(row.best_market.name)}</div>` : ''}
+                <div>${escHtml(recText)}</div>
+            </div>
+        </div>`;
+    }
+
+    loadDashboard();
+    loadHarvestAdvisory();
+</script>
+</body>
+</html>

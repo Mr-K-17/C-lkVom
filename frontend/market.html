@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkworm Care — Market Prices</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .filter-grid   { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; }
+        .rec-banner    { padding:16px 20px; border-radius:12px; margin-bottom:20px; font-size:16px; font-weight:600; line-height:1.5; }
+        .rec-sell      { background:#d4edda; color:#155724; border:1px solid #c3e6cb; }
+        .rec-wait      { background:#fff3cd; color:#856404; border:1px solid #ffeeba; }
+        .rec-stable    { background:#e3f2fd; color:#1565c0; border:1px solid #bbdefb; }
+        .rec-none      { background:#f4f4f4; color:#555;    border:1px solid #ddd; }
+        .stat-card .stat-number { font-size:34px; }
+        .trend-up      { color:#28a745; font-weight:600; }
+        .trend-down    { color:#dc3545; font-weight:600; }
+        .trend-flat    { color:#777; }
+        .best-row td   { background:#f0fff0; font-weight:600; }
+        .chart-wrap svg { width:100%; height:auto; display:block; }
+        .alert-row     { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+                         padding:12px 14px; border:1px solid #eee; border-radius:10px; margin-bottom:10px; }
+        .alert-row.reached { background:#d4edda; border-color:#28a745; }
+        .alert-row small { color:#666; display:block; margin-top:3px; }
+        .small-btn     { padding:6px 12px; border:none; border-radius:8px; background:#dc3545; color:#fff; cursor:pointer; font-size:13px; }
+    </style>
+</head>
+<body>
+<div id="navbar-container"></div>
+<div class="page-container">
+    <h1 class="page-title" data-i18n="market_title"></h1>
+
+    <div id="market-error" class="alert alert-error" style="display:none"></div>
+    <div id="alerts-banner" class="alert alert-success" style="display:none"></div>
+
+    <!-- Filters -->
+    <div class="card">
+        <h2 data-i18n="market_filters"></h2>
+        <div class="filter-grid">
+            <div class="form-group">
+                <label data-i18n="market_cocoon_type"></label>
+                <select id="f-type" onchange="onTypeChange()"></select>
+            </div>
+            <div class="form-group">
+                <label data-i18n="market_market"></label>
+                <select id="f-market" onchange="loadHistory()"></select>
+            </div>
+            <div class="form-group">
+                <label data-i18n="market_chart_period"></label>
+                <select id="f-days" onchange="loadHistory()"></select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendation -->
+    <div id="rec-banner" class="rec-banner rec-none" data-i18n="market_loading"></div>
+
+    <!-- Summary -->
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-number" id="s-best">–</div><div class="stat-label" id="s-best-label"></div></div>
+        <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-number" id="s-avg">–</div><div class="stat-label" data-i18n="market_week_avg"></div></div>
+        <div class="stat-card"><div class="stat-icon">🏪</div><div class="stat-number" id="s-count">–</div><div class="stat-label" data-i18n="market_markets_reporting"></div></div>
+        <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-number" id="s-date">–</div><div class="stat-label" id="s-date-label"></div></div>
+    </div>
+
+    <!-- Prices by market -->
+    <div class="card">
+        <h2 data-i18n="market_prices_title"></h2>
+        <div class="table-container">
+            <table>
+                <thead><tr>
+                    <th data-i18n="market_th_market"></th>
+                    <th data-i18n="market_th_district"></th>
+                    <th data-i18n="market_th_price"></th>
+                    <th data-i18n="market_th_range"></th>
+                    <th data-i18n="market_th_quantity"></th>
+                    <th data-i18n="market_th_change"></th>
+                </tr></thead>
+                <tbody id="prices-tbody"><tr><td colspan="6" class="loading" data-i18n="market_loading"></td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Trend chart -->
+    <div class="card">
+        <h2 data-i18n="market_history_title"></h2>
+        <div id="chart" class="chart-wrap"><div class="loading" data-i18n="market_loading"></div></div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="card">
+        <h2 data-i18n="market_alerts_title"></h2>
+        <div id="alert-msg" class="alert" style="display:none"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;align-items:end;">
+            <div class="form-group" style="margin-bottom:0">
+                <label data-i18n="market_alert_target"></label>
+                <input type="number" id="a-price" min="1" step="1" inputmode="decimal" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+                <label data-i18n="market_cocoon_type"></label>
+                <select id="a-type"></select>
+            </div>
+            <button class="btn-primary" id="a-btn" onclick="addAlert()" data-i18n="market_alert_set"></button>
+        </div>
+        <div id="alerts-list" style="margin-top:20px"></div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script>
+    checkLogin();
+    document.getElementById('navbar-container').innerHTML = getNavbar('market');
+
+    const $ = id => document.getElementById(id);
+    const COCOON_TYPES = ['bivoltine', 'crossbreed', 'multivoltine'];
+    const LOCALES = { en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN' };
+
+    // Prices come from the API, so escape them before putting them in HTML
+    const esc = s => String(s ?? '').replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num   = v => Number(v).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const rupee = v => (v === null || v === undefined) ? '–' : '₹' + num(v);
+    const fmtDate = (iso, opts) =>
+        new Date(iso + 'T00:00:00').toLocaleDateString(LOCALES[getLang()] || 'en-IN', opts);
+    const fill = (text, vars) => Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(v), text);
+
+    function showError(msg) {
+        const box = $('market-error');
+        box.textContent = msg || '';
+        box.style.display = msg ? 'block' : 'none';
+    }
+
+    // ── Static text + dropdowns ───────────────────────────────
+    function applyTranslations() {
+        document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+        $('s-date-label').textContent = t('market_price_date');
+    }
+
+    function fillSelect(select, options, selected) {
+        select.innerHTML = options.map(([value, label]) =>
+            `<option value="${esc(value)}" ${String(value) === String(selected) ? 'selected' : ''}>${esc(label)}</option>`).join('');
+    }
+
+    function setupControls() {
+        const typeOptions = COCOON_TYPES.map(c => [c, t('market_type_' + c)]);
+        fillSelect($('f-type'), typeOptions, 'crossbreed');
+        fillSelect($('a-type'), typeOptions, 'crossbreed');
+        fillSelect($('f-days'), [7, 14, 30].map(d => [d, t('market_days_' + d)]), 7);
+        fillSelect($('f-market'), [['', t('market_all_markets')]], '');
+    }
+
+    async function loadMarkets() {
+        try {
+            const { data } = await getMarketsAPI();
+            const rows = Array.isArray(data) ? data : [];
+            fillSelect($('f-market'), [['', t('market_all_markets')], ...rows.map(m => [m.id, m.name])], '');
+        } catch (e) { /* the filter simply stays on "All markets" */ }
+    }
+
+    // ── Today's prices ────────────────────────────────────────
+    let todayRequest = 0;
+    async function loadToday() {
+        const request = ++todayRequest;
+        const type = $('f-type').value;
+        try {
+            const { status, data } = await getTodayPricesAPI(type);
+            if (request !== todayRequest) return;           // a newer request replaced this one
+            if (status !== 200) throw new Error('bad status');
+            showError('');
+            renderToday(data);
+        } catch (e) {
+            if (request !== todayRequest) return;
+            showError(t('market_error'));
+        }
+    }
+
+    function renderToday(d) {
+        // Recommendation banner
+        const rec = d.recommendation || { code: 'none' };
+        const banner = $('rec-banner');
+        banner.className = 'rec-banner rec-' + rec.code;
+        banner.textContent = rec.code === 'none'
+            ? t('market_rec_none')
+            : fill(t('market_rec_' + rec.code), { current: num(rec.current_price), avg: num(rec.week_average) });
+
+        // Summary cards
+        const best = d.best_market;
+        $('s-best').textContent       = best ? rupee(best.price_per_kg) : '–';
+        $('s-best-label').textContent = best ? `${t('market_best_price')} — ${best.name}` : t('market_best_price');
+        $('s-avg').textContent        = rupee(d.week_average);
+        $('s-count').textContent      = d.total_markets ?? 0;
+        $('s-date').textContent       = d.prices.length ? fmtDate(d.date, { day: 'numeric', month: 'short' }) : '–';
+        $('s-date-label').textContent = d.prices.length
+            ? `${t('market_price_date')} (${d.is_today ? t('market_date_today') : t('market_date_latest')})`
+            : t('market_price_date');
+
+        // Table
+        const tbody = $('prices-tbody');
+        if (!d.prices.length) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#777">${esc(t('market_no_prices'))}</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = d.prices.map((p, i) => {
+            const tr = p.price_trend || { direction: 'new', change: 0 };
+            const trend = {
+                up:     `<span class="trend-up">${t('market_trend_up')} ${rupee(tr.change)}</span>`,
+                down:   `<span class="trend-down">${t('market_trend_down')} ${rupee(tr.change)}</span>`,
+                stable: `<span class="trend-flat">${t('market_trend_same')}</span>`,
+                new:    `<span class="trend-flat">${t('market_trend_new')}</span>`,
+            }[tr.direction];
+            const range = (p.min_price !== null && p.max_price !== null) ? `${rupee(p.min_price)} – ${rupee(p.max_price)}` : '–';
+            return `<tr class="${i === 0 ? 'best-row' : ''}">
+                <td>${i === 0 ? '🏆 ' : ''}${esc(p.market_name)}</td>
+                <td>${esc(p.district)}</td>
+                <td>${rupee(p.price_per_kg)}</td>
+                <td>${range}</td>
+                <td>${p.quantity_kg === null ? '–' : num(p.quantity_kg)}</td>
+                <td>${trend}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    // ── History chart (plain SVG, no library needed) ──────────
+    let historyRequest = 0;
+    async function loadHistory() {
+        const request = ++historyRequest;
+        try {
+            const { status, data } = await getPriceHistoryAPI($('f-type').value, $('f-days').value, $('f-market').value);
+            if (request !== historyRequest) return;
+            if (status !== 200) throw new Error('bad status');
+            renderChart(data.daily_average || []);
+        } catch (e) {
+            if (request !== historyRequest) return;
+            $('chart').innerHTML = `<div class="loading">${esc(t('market_error'))}</div>`;
+        }
+    }
+
+    function renderChart(daily) {
+        const box = $('chart');
+        if (!daily.length) { box.innerHTML = `<div class="loading">${esc(t('market_no_history'))}</div>`; return; }
+
+        const W = 720, H = 280, L = 58, R = 16, T = 16, B = 40;
+        const lows  = daily.map(d => d.lowest),  highs = daily.map(d => d.highest);
+        let min = Math.min(...lows), max = Math.max(...highs);
+        if (max - min < 10) { min -= 5; max += 5; }
+        const pad = (max - min) * 0.08;
+        min -= pad; max += pad;
+
+        const x = i => daily.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (daily.length - 1);
+        const y = v => T + (max - v) * (H - T - B) / (max - min);
+
+        const grid = [0, 1, 2, 3, 4].map(k => {
+            const v = min + k * (max - min) / 4;
+            return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e5e5e5"/>
+                    <text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#777">₹${Math.round(v)}</text>`;
+        }).join('');
+
+        const step = Math.ceil(daily.length / 7);
+        const labels = daily.map((d, i) => (i % step === 0 || i === daily.length - 1)
+            ? `<text x="${x(i)}" y="${H - 14}" text-anchor="middle" font-size="12" fill="#777">${esc(fmtDate(d.date, { day: 'numeric', month: 'short' }))}</text>` : '').join('');
+
+        const band = daily.length > 1
+            ? `<polygon fill="#2d7a1f" opacity="0.12" points="${
+                daily.map((d, i) => `${x(i)},${y(d.highest)}`).join(' ')} ${
+                daily.map((d, i) => `${x(i)},${y(d.lowest)}`).reverse().join(' ')}"/>` : '';
+        const line = daily.length > 1
+            ? `<polyline fill="none" stroke="#2d7a1f" stroke-width="3" stroke-linejoin="round" points="${daily.map((d, i) => `${x(i)},${y(d.average)}`).join(' ')}"/>` : '';
+        const dots = daily.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.average)}" r="5" fill="#1a4a0f">
+            <title>${esc(fmtDate(d.date, { day: 'numeric', month: 'short', year: 'numeric' }))}: ${rupee(d.average)} (${rupee(d.lowest)} – ${rupee(d.highest)})</title></circle>`).join('');
+
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('market_history_title'))}">${grid}${band}${line}${dots}${labels}</svg>`;
+    }
+
+    // ── Price alerts ──────────────────────────────────────────
+    async function loadAlerts() {
+        try {
+            const { status, data } = await getPriceAlertsAPI();
+            if (status !== 200) throw new Error('bad status');
+            renderAlerts(Array.isArray(data) ? data : []);
+        } catch (e) {
+            $('alerts-list').innerHTML = `<div class="loading">${esc(t('market_error'))}</div>`;
+        }
+    }
+
+    function renderAlerts(alerts) {
+        const reached = alerts.filter(a => a.triggered).length;
+        const banner = $('alerts-banner');
+        banner.textContent   = reached ? fill(t('market_alert_banner'), { n: reached }) : '';
+        banner.style.display = reached ? 'block' : 'none';
+
+        const list = $('alerts-list');
+        if (!alerts.length) { list.innerHTML = `<p style="color:#777">${esc(t('market_alert_none'))}</p>`; return; }
+
+        list.innerHTML = alerts.map(a => {
+            let status;
+            if (a.current_price === null)  status = t('market_alert_no_data');
+            else if (a.triggered)          status = fill(t('market_alert_reached'), { market: a.current_market, price: num(a.current_price) });
+            else                           status = fill(t('market_alert_waiting'), { price: num(a.current_price) });
+            return `<div class="alert-row ${a.triggered ? 'reached' : ''}">
+                <div>
+                    <strong>${esc(t('market_alert_goal'))}: ${rupee(a.target_price)}/kg</strong> · ${esc(t('market_type_' + a.cocoon_type))}
+                    <small>${esc(status)}</small>
+                </div>
+                <button class="small-btn" onclick="removeAlert(${Number(a.id)})">${esc(t('market_alert_delete'))}</button>
+            </div>`;
+        }).join('');
+    }
+
+    function alertMessage(text, ok) {
+        const box = $('alert-msg');
+        box.textContent   = text || '';
+        box.className     = 'alert ' + (ok ? 'alert-success' : 'alert-error');
+        box.style.display = text ? 'block' : 'none';
+    }
+
+    async function addAlert() {
+        const price = parseFloat($('a-price').value);
+        if (!(price > 0)) { alertMessage(t('market_alert_invalid'), false); return; }
+
+        $('a-btn').disabled = true;
+        try {
+            const { status } = await createPriceAlertAPI(price, $('a-type').value);
+            if (status === 201) {
+                $('a-price').value = '';
+                alertMessage(t('market_alert_saved'), true);
+                await loadAlerts();
+            } else {
+                alertMessage(t('market_alert_invalid'), false);
+            }
+        } catch (e) {
+            alertMessage(t('market_error'), false);
+        }
+        $('a-btn').disabled = false;
+    }
+
+    async function removeAlert(id) {
+        if (!confirm(t('market_alert_delete_confirm'))) return;
+        try {
+            await deletePriceAlertAPI(id);
+            alertMessage('', true);
+            await loadAlerts();
+        } catch (e) {
+            alertMessage(t('market_error'), false);
+        }
+    }
+
+    // ── Start ─────────────────────────────────────────────────
+    function onTypeChange() {
+        $('a-type').value = $('f-type').value;   // keep the alert form in step with the filter
+        loadToday();
+        loadHistory();
+    }
+
+    applyTranslations();
+    setupControls();
+    loadMarkets();
+    loadToday();
+    loadHistory();
+    loadAlerts();
+</script>
+</body>
+</html>

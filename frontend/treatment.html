@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkworm Care — Treatment Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div class="page-container">
+    <h1 class="page-title" id="treatment_title"></h1>
+    <div class="card">
+        <h2 id="treatment_search"></h2>
+        <div class="form-group">
+            <input type="text" id="search-input" oninput="filterTreatments()" />
+        </div>
+    </div>
+    <div id="treatment-grid" class="treatment-grid">
+        <div class="loading"><div class="spinner"></div><span id="loading_text"></span></div>
+    </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script>
+    checkLogin();
+    document.getElementById('navbar-container').innerHTML = getNavbar('treatment');
+
+    function applyTranslations() {
+        document.getElementById('treatment_title').textContent  = t('treatment_title');
+        document.getElementById('treatment_search').textContent = t('treatment_search');
+        document.getElementById('search-input').placeholder     = t('treatment_search_placeholder');
+        document.getElementById('loading_text').textContent     = t('treatment_loading');
+    }
+    applyTranslations();
+
+    let allTreatments = [];
+    const severityIcons  = { high:'🔴', medium:'🟡', low:'🟢' };
+    const diseaseIcons   = { healthy:'✅', flacherie:'⚠️', grasserie:'🟡', muscardine:'⚪', pebrine:'⚫' };
+
+    function renderTreatments(treatments) {
+        const grid = document.getElementById('treatment-grid');
+        if (!treatments || treatments.length === 0) {
+            grid.innerHTML = `<div class="loading">${t('treatment_no_results')}</div>`;
+            return;
+        }
+        grid.innerHTML = treatments.map(tr => `
+            <div class="treatment-card">
+                <h3>${diseaseIcons[tr.disease_name]||'🐛'} ${tr.disease_name.charAt(0).toUpperCase()+tr.disease_name.slice(1)}</h3>
+                <span class="badge badge-${tr.severity}">
+                    ${severityIcons[tr.severity]} ${t('severity_'+tr.severity)} ${t('treatment_severity')}
+                </span>
+                <hr style="margin:12px 0;border-color:#eee;">
+                <p><strong>${t('treatment_cause')}</strong><br>${tr.cause}</p>
+                <hr style="margin:10px 0;border-color:#eee;">
+                <p><strong>${t('treatment_symptoms')}</strong><br>${tr.symptoms}</p>
+                <hr style="margin:10px 0;border-color:#eee;">
+                <p><strong>${t('treatment_treatment')}</strong><br>${tr.treatment}</p>
+                <hr style="margin:10px 0;border-color:#eee;">
+                <p><strong>${t('treatment_prevention')}</strong><br>${tr.prevention}</p>
+            </div>`).join('');
+    }
+
+    function filterTreatments() {
+        const query    = document.getElementById('search-input').value.toLowerCase();
+        const filtered = allTreatments.filter(tr =>
+            tr.disease_name.toLowerCase().includes(query) ||
+            tr.symptoms.toLowerCase().includes(query) ||
+            tr.cause.toLowerCase().includes(query)
+        );
+        renderTreatments(filtered);
+    }
+
+    async function loadTreatments() {
+        try {
+            const data    = await getTreatmentsAPI();
+            allTreatments = Array.isArray(data) ? data : [];
+            renderTreatments(allTreatments);
+        } catch(e) {
+            document.getElementById('treatment-grid').innerHTML =
+                `<div class="loading">${t('login_error_server')}</div>`;
+        }
+    }
+    loadTreatments();
+</script>
+</body>
+</html>

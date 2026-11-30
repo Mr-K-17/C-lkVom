@@ -1,0 +1,741 @@
+// ── Language Translations ──────────────────────────────────
+const TRANSLATIONS = {
+    en: {
+        // Navbar
+        brand: "🐛 Silkworm Care",
+        nav_dashboard: "🏠 Dashboard",
+        nav_detect: "🔬 Detect Disease",
+        nav_farm: "🌿 Farm Schedule",
+        nav_treatment: "💊 Treatment",
+        nav_logout: "🚪 Logout",
+
+        // Login Page
+        login_title: "Silkworm Care",
+        login_subtitle: "AI-Powered Disease Detection System",
+        login_username: "Username",
+        login_password: "Password",
+        login_btn: "🔐 Login",
+        login_loading: "⏳ Logging in...",
+        login_register_link: "Don't have an account?",
+        login_register_here: "Register here",
+        login_error_empty: "Please enter username and password!",
+        login_error_invalid: "Invalid username or password!",
+        login_error_server: "Server error! Make sure Django is running.",
+
+        // Register Page
+        register_title: "Create Account",
+        register_subtitle: "Join Silkworm Care Platform",
+        register_username: "Username *",
+        register_email: "Email",
+        register_firstname: "First Name",
+        register_lastname: "Last Name",
+        register_phone: "Phone Number",
+        register_village: "Village",
+        register_district: "District",
+        register_state: "State",
+        register_farm_area: "Farm Area (Acres)",
+        register_password: "Password *",
+        register_confirm_password: "Confirm Password *",
+        register_btn: "✅ Create Account",
+        register_loading: "⏳ Creating account...",
+        register_login_link: "Already have an account?",
+        register_login_here: "Login here",
+        register_success: "✅ Account created! Redirecting to login...",
+        register_error_required: "Username and password are required!",
+        register_error_password: "Passwords do not match!",
+
+        // Dashboard
+        dashboard_welcome: "🏠 Welcome,",
+        dashboard_total_batches: "Total Batches",
+        dashboard_active_batches: "Active Batches",
+        dashboard_harvested: "Harvested",
+        dashboard_disease_scans: "Disease Scans",
+        dashboard_quick_actions: "⚡ Quick Actions",
+        dashboard_detect_now: "🔬 Detect Disease Now",
+        dashboard_add_batch: "🌿 Add Farm Batch",
+        dashboard_view_treatment: "💊 View Treatments",
+        dashboard_recent_batches: "🌿 Recent Farm Batches",
+        dashboard_recent_scans: "🔬 Recent Disease Scans",
+        dashboard_batch_name: "Batch Name",
+        dashboard_stage: "Current Stage",
+        dashboard_start_date: "Start Date",
+        dashboard_harvest_date: "Expected Harvest",
+        dashboard_days_running: "Days Running",
+        dashboard_date: "Date",
+        dashboard_result: "Result",
+        dashboard_confidence: "Confidence",
+        dashboard_treatment_summary: "Treatment Summary",
+        dashboard_no_batches: "No batches yet.",
+        dashboard_no_scans: "No scans yet.",
+        dashboard_add_one: "Add one!",
+        dashboard_scan_now: "Scan now!",
+
+        // Detect Page
+        detect_title: "🔬 AI Disease Detection",
+        detect_upload_title: "Upload Silkworm Image",
+        detect_upload_click: "Click to upload",
+        detect_upload_or: "or drag and drop",
+        detect_upload_formats: "Supports JPG, PNG images",
+        detect_btn: "🔍 Detect Disease Now",
+        detect_analyzing: "Analyzing image with AI... Please wait...",
+        detect_history_title: "📋 Detection History",
+        detect_image: "Image",
+        detect_scan_another: "🔄 Scan Another Image",
+        detect_treatment_label: "🩺 Treatment Recommendation:",
+        detect_all_predictions: "📊 All Predictions:",
+        detect_selected: "selected",
+        detect_click_detect: "Click \"Detect Disease Now\" to analyze",
+
+        // Farm Page
+        farm_title: "🌿 Farm Schedule Manager",
+        farm_add_title: "➕ Add New Batch",
+        farm_batch_name: "Batch Name *",
+        farm_batch_placeholder: "e.g. Batch A - June 2026",
+        farm_stage: "Current Stage",
+        farm_start_date: "Start Date *",
+        farm_harvest_date: "Expected Harvest Date",
+        farm_notes: "Notes",
+        farm_notes_placeholder: "Any notes about this batch...",
+        farm_add_btn: "➕ Add Batch",
+        farm_adding: "⏳ Adding...",
+        farm_all_batches: "📋 All Batches",
+        farm_update_stage: "Update Stage",
+        farm_action: "Action",
+        farm_delete: "🗑️ Delete",
+        farm_delete_confirm: "Delete batch? This cannot be undone.",
+        farm_no_batches: "No batches yet. Add one above!",
+        farm_error_required: "Batch name and start date are required!",
+        farm_success: "Batch added successfully!",
+        farm_days: "days",
+        stage_egg: "🥚 Egg Stage",
+        stage_instar1: "1st Instar",
+        stage_instar2: "2nd Instar",
+        stage_instar3: "3rd Instar",
+        stage_instar4: "4th Instar",
+        stage_instar5: "5th Instar",
+        stage_spinning: "🌀 Spinning / Cocoon",
+        stage_harvested: "✅ Harvested",
+
+        // Treatment Page
+        treatment_title: "💊 Disease Treatment Guide",
+        treatment_search: "Search Treatment",
+        treatment_search_placeholder: "Search by disease name...",
+        treatment_cause: "🦠 Cause:",
+        treatment_symptoms: "🔍 Symptoms:",
+        treatment_treatment: "💊 Treatment:",
+        treatment_prevention: "🛡️ Prevention:",
+        treatment_severity: "Severity",
+        treatment_loading: "Loading treatment guides...",
+        treatment_no_results: "No treatment guides found.",
+
+        // Disease results
+        disease_healthy: "✅ Healthy",
+        disease_diseased: "⚠️ Disease Detected",
+        severity_high: "HIGH",
+        severity_medium: "MEDIUM",
+        severity_low: "LOW",
+
+        // Language switcher
+        lang_label: "🌐 Language:",
+
+        // New keys
+        disease_healthy_status: "✅ Healthy",
+        disease_diseased_status: "⚠️ Disease Detected",
+        immediate_action_label: "🚨 Immediate Actions Required:",
+        treatment_label: "🩺 Treatment Recommendation:",
+        all_predictions_label: "📊 All Predictions:",
+        scan_another: "🔄 Scan Another Image",
+        immediate_healthy: "No immediate action needed. Continue regular monitoring and daily care.",
+        immediate_diseased: `🚨 IMMEDIATE ACTIONS REQUIRED:
+
+1. ISOLATE infected larvae from healthy ones RIGHT NOW
+2. Identify disease by symptoms:
+   🟡 Yellow/swollen shiny body      → Grasserie (NPV Virus)
+   ⚪ White cottony powder on body   → White Muscardine (Fungal)
+   ⚫ Black/soft body + foul smell   → Flacherie (Bacterial/Viral)
+   🔵 Black pepper spots on body     → Pebrine — DESTROY ALL BATCHES
+   🟢 Green mold on dead larvae      → Green Muscardine (Fungal)
+   💀 Black spots + sudden death     → Septicemia (Bacterial)
+
+3. Apply LIME POWDER on rearing bed immediately
+4. REMOVE and BURN or BURY infected larvae far from rearing area
+5. Disinfect rearing trays with 2% formalin or bleach solution
+6. Improve VENTILATION — open windows and doors
+7. Stop feeding until situation is controlled
+8. Contact nearest SERICULTURE OFFICER immediately`,
+
+        // Market Prices
+        nav_market: "📈 Market Prices",
+        dashboard_view_market: "📈 Market Prices",
+        market_title: "📈 Cocoon Market Prices",
+        market_filters: "🔍 Filters",
+        market_cocoon_type: "Cocoon Type",
+        market_type_bivoltine: "Bivoltine",
+        market_type_crossbreed: "Crossbreed",
+        market_type_multivoltine: "Multivoltine",
+        market_all_markets: "All Markets",
+        market_market: "Market (for chart)",
+        market_chart_period: "Chart Period",
+        market_days_7: "Last 7 days",
+        market_days_14: "Last 14 days",
+        market_days_30: "Last 30 days",
+        market_best_price: "Best Price",
+        market_week_avg: "7-Day Average",
+        market_markets_reporting: "Markets Reporting",
+        market_price_date: "Price Date",
+        market_date_today: "Today",
+        market_date_latest: "Latest available",
+        market_rec_sell: "✅ Good time to sell! ₹{current}/kg is above the 7-day average of ₹{avg}/kg.",
+        market_rec_wait: "⏳ Consider waiting. ₹{current}/kg is below the 7-day average of ₹{avg}/kg.",
+        market_rec_stable: "📊 Price is stable at ₹{current}/kg (7-day average ₹{avg}/kg).",
+        market_rec_none: "No recommendation available yet.",
+        market_prices_title: "🏪 Prices by Market",
+        market_th_market: "Market",
+        market_th_district: "District",
+        market_th_price: "Price (₹/kg)",
+        market_th_range: "Min – Max",
+        market_th_quantity: "Quantity (kg)",
+        market_th_change: "Change vs previous",
+        market_trend_up: "▲ Up",
+        market_trend_down: "▼ Down",
+        market_trend_same: "– No change",
+        market_trend_new: "New",
+        market_no_prices: "No price data available yet.",
+        market_history_title: "📊 Price Trend (average ₹/kg)",
+        market_no_history: "No history for this period.",
+        market_alerts_title: "🔔 Price Alerts",
+        market_alert_target: "Alert me when the best price reaches (₹/kg)",
+        market_alert_set: "Set Alert",
+        market_alert_saved: "✅ Alert set!",
+        market_alert_invalid: "Enter a valid price greater than 0.",
+        market_alert_none: "You have no active alerts.",
+        market_alert_goal: "Target",
+        market_alert_reached: "🎯 Target reached! {market} is paying ₹{price}/kg.",
+        market_alert_waiting: "Waiting… best price now ₹{price}/kg",
+        market_alert_no_data: "No price data yet",
+        market_alert_delete: "Delete",
+        market_alert_delete_confirm: "Delete this alert?",
+        market_alert_banner: "🎯 {n} of your price alerts reached the target!",
+        market_loading: "Loading prices...",
+        market_error: "Could not load prices. Make sure Django is running.",
+        harvest_advisory_title: "🌾 Harvest Price Advisory",
+        harvest_advisory_subtitle: "Batches nearing harvest, matched to today's market prices",
+        harvest_advisory_none: "No batches are nearing harvest right now.",
+        harvest_advisory_stage: "Stage",
+        harvest_advisory_days_left: "{n} days to harvest",
+        harvest_advisory_today: "Harvest expected today",
+        harvest_advisory_overdue: "{n} days past expected harvest",
+        harvest_advisory_no_date: "No harvest date set",
+        harvest_advisory_no_price: "No price data yet for this cocoon type",
+        farm_cocoon_type_hint: "Matches this batch to market prices for harvest timing tips.",
+    },
+
+    kn: {
+        // Navbar
+        brand: "🐛 ರೇಷ್ಮೆಹುಳು ಆರೈಕೆ",
+        nav_dashboard: "🏠 ಮುಖ್ಯ ಪುಟ",
+        nav_detect: "🔬 ರೋಗ ಪತ್ತೆ",
+        nav_farm: "🌿 ಕೃಷಿ ವೇಳಾಪಟ್ಟಿ",
+        nav_treatment: "💊 ಚಿಕಿತ್ಸೆ",
+        nav_logout: "🚪 ಲಾಗ್ ಔಟ್",
+
+        // Login Page
+        login_title: "ರೇಷ್ಮೆಹುಳು ಆರೈಕೆ",
+        login_subtitle: "AI ಆಧಾರಿತ ರೋಗ ಪತ್ತೆ ವ್ಯವಸ್ಥೆ",
+        login_username: "ಬಳಕೆದಾರ ಹೆಸರು",
+        login_password: "ಪಾಸ್‌ವರ್ಡ್",
+        login_btn: "🔐 ಲಾಗಿನ್",
+        login_loading: "⏳ ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ...",
+        login_register_link: "ಖಾತೆ ಇಲ್ಲವೇ?",
+        login_register_here: "ಇಲ್ಲಿ ನೋಂದಾಯಿಸಿ",
+        login_error_empty: "ದಯವಿಟ್ಟು ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ!",
+        login_error_invalid: "ತಪ್ಪಾದ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್!",
+        login_error_server: "ಸರ್ವರ್ ದೋಷ! Django ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ.",
+
+        // Register Page
+        register_title: "ಖಾತೆ ರಚಿಸಿ",
+        register_subtitle: "ರೇಷ್ಮೆಹುಳು ಆರೈಕೆ ವೇದಿಕೆಗೆ ಸೇರಿ",
+        register_username: "ಬಳಕೆದಾರ ಹೆಸರು *",
+        register_email: "ಇಮೇಲ್",
+        register_firstname: "ಮೊದಲ ಹೆಸರು",
+        register_lastname: "ಕೊನೆಯ ಹೆಸರು",
+        register_phone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ",
+        register_village: "ಗ್ರಾಮ",
+        register_district: "ಜಿಲ್ಲೆ",
+        register_state: "ರಾಜ್ಯ",
+        register_farm_area: "ಕೃಷಿ ಪ್ರದೇಶ (ಎಕರೆ)",
+        register_password: "ಪಾಸ್‌ವರ್ಡ್ *",
+        register_confirm_password: "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ *",
+        register_btn: "✅ ಖಾತೆ ರಚಿಸಿ",
+        register_loading: "⏳ ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ...",
+        register_login_link: "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?",
+        register_login_here: "ಇಲ್ಲಿ ಲಾಗಿನ್ ಮಾಡಿ",
+        register_success: "✅ ಖಾತೆ ರಚಿಸಲಾಗಿದೆ! ಲಾಗಿನ್‌ಗೆ ಮರುನಿರ್ದೇಶಿಸಲಾಗುತ್ತಿದೆ...",
+        register_error_required: "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯ!",
+        register_error_password: "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಾಣಿಕೆಯಾಗುವುದಿಲ್ಲ!",
+
+        // Dashboard
+        dashboard_welcome: "🏠 ಸ್ವಾಗತ,",
+        dashboard_total_batches: "ಒಟ್ಟು ತಂಡಗಳು",
+        dashboard_active_batches: "ಸಕ್ರಿಯ ತಂಡಗಳು",
+        dashboard_harvested: "ಕೊಯ್ಲು ಮಾಡಲಾಗಿದೆ",
+        dashboard_disease_scans: "ರೋಗ ಸ್ಕ್ಯಾನ್‌ಗಳು",
+        dashboard_quick_actions: "⚡ ತ್ವರಿತ ಕ್ರಿಯೆಗಳು",
+        dashboard_detect_now: "🔬 ಈಗ ರೋಗ ಪತ್ತೆ ಮಾಡಿ",
+        dashboard_add_batch: "🌿 ಕೃಷಿ ತಂಡ ಸೇರಿಸಿ",
+        dashboard_view_treatment: "💊 ಚಿಕಿತ್ಸೆ ವೀಕ್ಷಿಸಿ",
+        dashboard_recent_batches: "🌿 ಇತ್ತೀಚಿನ ಕೃಷಿ ತಂಡಗಳು",
+        dashboard_recent_scans: "🔬 ಇತ್ತೀಚಿನ ರೋಗ ಸ್ಕ್ಯಾನ್‌ಗಳು",
+        dashboard_batch_name: "ತಂಡದ ಹೆಸರು",
+        dashboard_stage: "ಪ್ರಸ್ತುತ ಹಂತ",
+        dashboard_start_date: "ಪ್ರಾರಂಭ ದಿನಾಂಕ",
+        dashboard_harvest_date: "ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲು",
+        dashboard_days_running: "ಚಾಲನೆಯಲ್ಲಿರುವ ದಿನಗಳು",
+        dashboard_date: "ದಿನಾಂಕ",
+        dashboard_result: "ಫಲಿತಾಂಶ",
+        dashboard_confidence: "ವಿಶ್ವಾಸ",
+        dashboard_treatment_summary: "ಚಿಕಿತ್ಸೆ ಸಾರಾಂಶ",
+        dashboard_no_batches: "ಇನ್ನೂ ತಂಡಗಳಿಲ್ಲ.",
+        dashboard_no_scans: "ಇನ್ನೂ ಸ್ಕ್ಯಾನ್‌ಗಳಿಲ್ಲ.",
+        dashboard_add_one: "ಒಂದು ಸೇರಿಸಿ!",
+        dashboard_scan_now: "ಈಗ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ!",
+
+        // Detect Page
+        detect_title: "🔬 AI ರೋಗ ಪತ್ತೆ",
+        detect_upload_title: "ರೇಷ್ಮೆಹುಳು ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        detect_upload_click: "ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+        detect_upload_or: "ಅಥವಾ ಎಳೆದು ಬಿಡಿ",
+        detect_upload_formats: "JPG, PNG ಚಿತ್ರಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ",
+        detect_btn: "🔍 ಈಗ ರೋಗ ಪತ್ತೆ ಮಾಡಿ",
+        detect_analyzing: "AI ಯಿಂದ ಚಿತ್ರ ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ...",
+        detect_history_title: "📋 ಪತ್ತೆ ಇತಿಹಾಸ",
+        detect_image: "ಚಿತ್ರ",
+        detect_scan_another: "🔄 ಮತ್ತೊಂದು ಚಿತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+        detect_treatment_label: "🩺 ಚಿಕಿತ್ಸೆ ಶಿಫಾರಸು:",
+        detect_all_predictions: "📊 ಎಲ್ಲಾ ಭವಿಷ್ಯವಾಣಿಗಳು:",
+        detect_selected: "ಆಯ್ಕೆಯಾಗಿದೆ",
+        detect_click_detect: "ವಿಶ್ಲೇಷಿಸಲು \"ಈಗ ರೋಗ ಪತ್ತೆ ಮಾಡಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ",
+
+        // Farm Page
+        farm_title: "🌿 ಕೃಷಿ ವೇಳಾಪಟ್ಟಿ ನಿರ್ವಾಹಕ",
+        farm_add_title: "➕ ಹೊಸ ತಂಡ ಸೇರಿಸಿ",
+        farm_batch_name: "ತಂಡದ ಹೆಸರು *",
+        farm_batch_placeholder: "ಉದಾ. ತಂಡ A - ಜೂನ್ 2026",
+        farm_stage: "ಪ್ರಸ್ತುತ ಹಂತ",
+        farm_start_date: "ಪ್ರಾರಂಭ ದಿನಾಂಕ *",
+        farm_harvest_date: "ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲು ದಿನಾಂಕ",
+        farm_notes: "ಟಿಪ್ಪಣಿಗಳು",
+        farm_notes_placeholder: "ಈ ತಂಡದ ಬಗ್ಗೆ ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳು...",
+        farm_add_btn: "➕ ತಂಡ ಸೇರಿಸಿ",
+        farm_adding: "⏳ ಸೇರಿಸಲಾಗುತ್ತಿದೆ...",
+        farm_all_batches: "📋 ಎಲ್ಲಾ ತಂಡಗಳು",
+        farm_update_stage: "ಹಂತ ನವೀಕರಿಸಿ",
+        farm_action: "ಕ್ರಿಯೆ",
+        farm_delete: "🗑️ ಅಳಿಸಿ",
+        farm_delete_confirm: "ತಂಡ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        farm_no_batches: "ಇನ್ನೂ ತಂಡಗಳಿಲ್ಲ. ಮೇಲೆ ಒಂದು ಸೇರಿಸಿ!",
+        farm_error_required: "ತಂಡದ ಹೆಸರು ಮತ್ತು ಪ್ರಾರಂಭ ದಿನಾಂಕ ಅಗತ್ಯ!",
+        farm_success: "ತಂಡ ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ!",
+        farm_days: "ದಿನಗಳು",
+        stage_egg: "🥚 ಮೊಟ್ಟೆ ಹಂತ",
+        stage_instar1: "1ನೇ ಇನ್‌ಸ್ಟಾರ್",
+        stage_instar2: "2ನೇ ಇನ್‌ಸ್ಟಾರ್",
+        stage_instar3: "3ನೇ ಇನ್‌ಸ್ಟಾರ್",
+        stage_instar4: "4ನೇ ಇನ್‌ಸ್ಟಾರ್",
+        stage_instar5: "5ನೇ ಇನ್‌ಸ್ಟಾರ್",
+        stage_spinning: "🌀 ನೂಲು ತೆಗೆಯುವಿಕೆ",
+        stage_harvested: "✅ ಕೊಯ್ಲು ಮಾಡಲಾಗಿದೆ",
+
+        // Treatment Page
+        treatment_title: "💊 ರೋಗ ಚಿಕಿತ್ಸೆ ಮಾರ್ಗದರ್ಶಿ",
+        treatment_search: "ಚಿಕಿತ್ಸೆ ಹುಡುಕಿ",
+        treatment_search_placeholder: "ರೋಗದ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ...",
+        treatment_cause: "🦠 ಕಾರಣ:",
+        treatment_symptoms: "🔍 ರೋಗಲಕ್ಷಣಗಳು:",
+        treatment_treatment: "💊 ಚಿಕಿತ್ಸೆ:",
+        treatment_prevention: "🛡️ ತಡೆಗಟ್ಟುವಿಕೆ:",
+        treatment_severity: "ತೀವ್ರತೆ",
+        treatment_loading: "ಚಿಕಿತ್ಸೆ ಮಾರ್ಗದರ್ಶಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+        treatment_no_results: "ಚಿಕಿತ್ಸೆ ಮಾರ್ಗದರ್ಶಿಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+
+        // Disease results
+        disease_healthy: "✅ ಆರೋಗ್ಯಕರ",
+        disease_diseased: "⚠️ ರೋಗ ಪತ್ತೆಯಾಗಿದೆ",
+        severity_high: "ಅಧಿಕ",
+        severity_medium: "ಮಧ್ಯಮ",
+        severity_low: "ಕಡಿಮೆ",
+
+        lang_label: "🌐 ಭಾಷೆ:",
+
+        // New keys
+        disease_healthy_status: "✅ ಆರೋಗ್ಯಕರ",
+        disease_diseased_status: "⚠️ ರೋಗ ಪತ್ತೆಯಾಗಿದೆ",
+        immediate_action_label: "🚨 ತಕ್ಷಣ ತೆಗೆದುಕೊಳ್ಳಬೇಕಾದ ಕ್ರಮಗಳು:",
+        treatment_label: "🩺 ಚಿಕಿತ್ಸೆ ಶಿಫಾರಸು:",
+        all_predictions_label: "📊 ಎಲ್ಲಾ ಭವಿಷ್ಯವಾಣಿಗಳು:",
+        scan_another: "🔄 ಮತ್ತೊಂದು ಚಿತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+        immediate_healthy: "ತಕ್ಷಣ ಯಾವುದೇ ಕ್ರಮ ಅಗತ್ಯವಿಲ್ಲ. ನಿಯಮಿತ ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ದೈನಂದಿನ ಆರೈಕೆ ಮುಂದುವರಿಸಿ.",
+        immediate_diseased: `🚨 ತಕ್ಷಣ ತೆಗೆದುಕೊಳ್ಳಬೇಕಾದ ಕ್ರಮಗಳು:
+
+1. ರೋಗಪೀಡಿತ ಹುಳುಗಳನ್ನು ಆರೋಗ್ಯಕರ ಹುಳುಗಳಿಂದ ತಕ್ಷಣ ಬೇರ್ಪಡಿಸಿ
+2. ರೋಗವನ್ನು ಲಕ್ಷಣಗಳಿಂದ ಗುರುತಿಸಿ:
+   🟡 ಹಳದಿ/ಊದಿಕೊಂಡ ಹೊಳೆಯುವ ದೇಹ    → ಗ್ರಾಸ್ಸೆರಿ (NPV ವೈರಸ್)
+   ⚪ ದೇಹದ ಮೇಲೆ ಬಿಳಿ ಹುಡಿ           → ಬಿಳಿ ಮಸ್ಕರ್ಡಿನ್ (ಶಿಲೀಂಧ್ರ)
+   ⚫ ಕಪ್ಪು/ಮೃದು ದೇಹ + ದುರ್ವಾಸನೆ    → ಫ್ಲ್ಯಾಚೆರಿ (ಬ್ಯಾಕ್ಟೀರಿಯಾ/ವೈರಸ್)
+   🔵 ದೇಹದ ಮೇಲೆ ಕರಿಮೆಣಸು ಚುಕ್ಕೆಗಳು → ಪೆಬ್ರಿನ್ — ಎಲ್ಲಾ ತಂಡಗಳನ್ನು ನಾಶಪಡಿಸಿ
+   🟢 ಸತ್ತ ಹುಳುಗಳ ಮೇಲೆ ಹಸಿರು ಶಿಲೀಂಧ್ರ → ಹಸಿರು ಮಸ್ಕರ್ಡಿನ್ (ಶಿಲೀಂಧ್ರ)
+   💀 ಕಪ್ಪು ಚುಕ್ಕೆಗಳು + ಹಠಾತ್ ಸಾವು  → ಸೆಪ್ಟಿಸೀಮಿಯಾ (ಬ್ಯಾಕ್ಟೀರಿಯಾ)
+
+3. ತಕ್ಷಣ ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆಯ ಮೇಲೆ ಸುಣ್ಣದ ಪುಡಿ ಹಾಕಿ
+4. ರೋಗಪೀಡಿತ ಹುಳುಗಳನ್ನು ತೆಗೆದು ಸಾಕಾಣಿಕೆ ಸ್ಥಳದಿಂದ ದೂರ ಸುಡಿ ಅಥವಾ ಹೂಳಿ
+5. ಸಾಕಾಣಿಕೆ ತಟ್ಟೆಗಳನ್ನು 2% ಫಾರ್ಮಲಿನ್ ಅಥವಾ ಬ್ಲೀಚ್ ದ್ರಾವಣದಿಂದ ಸೋಂಕುಮುಕ್ತಗೊಳಿಸಿ
+6. ಗಾಳಿಯಾಡುವಂತೆ ಮಾಡಿ — ಕಿಟಕಿ ಮತ್ತು ಬಾಗಿಲುಗಳನ್ನು ತೆರೆಯಿರಿ
+7. ಪರಿಸ್ಥಿತಿ ನಿಯಂತ್ರಣಕ್ಕೆ ಬರುವವರೆಗೆ ಆಹಾರ ನೀಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ
+8. ತಕ್ಷಣ ಹತ್ತಿರದ ರೇಷ್ಮೆ ಇಲಾಖೆ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ`,
+
+        // Market Prices
+        nav_market: "📈 ಮಾರುಕಟ್ಟೆ ಬೆಲೆ",
+        dashboard_view_market: "📈 ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು",
+        market_title: "📈 ಗೂಡು ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು",
+        market_filters: "🔍 ಫಿಲ್ಟರ್‌ಗಳು",
+        market_cocoon_type: "ಗೂಡಿನ ಪ್ರಕಾರ",
+        market_type_bivoltine: "ಬೈವೋಲ್ಟೈನ್",
+        market_type_crossbreed: "ಮಿಶ್ರತಳಿ (ಕ್ರಾಸ್‌ಬ್ರೀಡ್)",
+        market_type_multivoltine: "ಮಲ್ಟಿವೋಲ್ಟೈನ್",
+        market_all_markets: "ಎಲ್ಲಾ ಮಾರುಕಟ್ಟೆಗಳು",
+        market_market: "ಮಾರುಕಟ್ಟೆ (ಚಾರ್ಟ್‌ಗಾಗಿ)",
+        market_chart_period: "ಚಾರ್ಟ್ ಅವಧಿ",
+        market_days_7: "ಕಳೆದ 7 ದಿನಗಳು",
+        market_days_14: "ಕಳೆದ 14 ದಿನಗಳು",
+        market_days_30: "ಕಳೆದ 30 ದಿನಗಳು",
+        market_best_price: "ಅತ್ಯುತ್ತಮ ಬೆಲೆ",
+        market_week_avg: "7 ದಿನಗಳ ಸರಾಸರಿ",
+        market_markets_reporting: "ಬೆಲೆ ನೀಡಿದ ಮಾರುಕಟ್ಟೆಗಳು",
+        market_price_date: "ಬೆಲೆಯ ದಿನಾಂಕ",
+        market_date_today: "ಇಂದು",
+        market_date_latest: "ಇತ್ತೀಚಿನ ಲಭ್ಯ ಬೆಲೆ",
+        market_rec_sell: "✅ ಮಾರಾಟ ಮಾಡಲು ಒಳ್ಳೆಯ ಸಮಯ! ₹{current}/ಕೆಜಿ ಬೆಲೆ 7 ದಿನಗಳ ಸರಾಸರಿ ₹{avg}/ಕೆಜಿಗಿಂತ ಹೆಚ್ಚಿದೆ.",
+        market_rec_wait: "⏳ ಕಾಯುವುದು ಉತ್ತಮ. ₹{current}/ಕೆಜಿ ಬೆಲೆ 7 ದಿನಗಳ ಸರಾಸರಿ ₹{avg}/ಕೆಜಿಗಿಂತ ಕಡಿಮೆ ಇದೆ.",
+        market_rec_stable: "📊 ಬೆಲೆ ಸ್ಥಿರವಾಗಿದೆ: ₹{current}/ಕೆಜಿ (7 ದಿನಗಳ ಸರಾಸರಿ ₹{avg}/ಕೆಜಿ).",
+        market_rec_none: "ಇನ್ನೂ ಯಾವುದೇ ಶಿಫಾರಸು ಲಭ್ಯವಿಲ್ಲ.",
+        market_prices_title: "🏪 ಮಾರುಕಟ್ಟೆವಾರು ಬೆಲೆಗಳು",
+        market_th_market: "ಮಾರುಕಟ್ಟೆ",
+        market_th_district: "ಜಿಲ್ಲೆ",
+        market_th_price: "ಬೆಲೆ (₹/ಕೆಜಿ)",
+        market_th_range: "ಕನಿಷ್ಠ – ಗರಿಷ್ಠ",
+        market_th_quantity: "ಪ್ರಮಾಣ (ಕೆಜಿ)",
+        market_th_change: "ಹಿಂದಿನ ಬೆಲೆಗೆ ಹೋಲಿಕೆ",
+        market_trend_up: "▲ ಏರಿಕೆ",
+        market_trend_down: "▼ ಇಳಿಕೆ",
+        market_trend_same: "– ಬದಲಾವಣೆ ಇಲ್ಲ",
+        market_trend_new: "ಹೊಸದು",
+        market_no_prices: "ಇನ್ನೂ ಬೆಲೆ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.",
+        market_history_title: "📊 ಬೆಲೆ ಪ್ರವೃತ್ತಿ (ಸರಾಸರಿ ₹/ಕೆಜಿ)",
+        market_no_history: "ಈ ಅವಧಿಗೆ ಯಾವುದೇ ಇತಿಹಾಸ ಲಭ್ಯವಿಲ್ಲ.",
+        market_alerts_title: "🔔 ಬೆಲೆ ಎಚ್ಚರಿಕೆಗಳು",
+        market_alert_target: "ಅತ್ಯುತ್ತಮ ಬೆಲೆ ಈ ಮಟ್ಟ ತಲುಪಿದಾಗ ತಿಳಿಸಿ (₹/ಕೆಜಿ)",
+        market_alert_set: "ಎಚ್ಚರಿಕೆ ಹೊಂದಿಸಿ",
+        market_alert_saved: "✅ ಎಚ್ಚರಿಕೆ ಹೊಂದಿಸಲಾಗಿದೆ!",
+        market_alert_invalid: "0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಮಾನ್ಯ ಬೆಲೆಯನ್ನು ನಮೂದಿಸಿ.",
+        market_alert_none: "ನಿಮಗೆ ಯಾವುದೇ ಸಕ್ರಿಯ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ.",
+        market_alert_goal: "ಗುರಿ",
+        market_alert_reached: "🎯 ಗುರಿ ತಲುಪಿದೆ! {market} ನಲ್ಲಿ ₹{price}/ಕೆಜಿ ಬೆಲೆ ಇದೆ.",
+        market_alert_waiting: "ಕಾಯುತ್ತಿದೆ… ಪ್ರಸ್ತುತ ಅತ್ಯುತ್ತಮ ಬೆಲೆ ₹{price}/ಕೆಜಿ",
+        market_alert_no_data: "ಇನ್ನೂ ಬೆಲೆ ಮಾಹಿತಿ ಇಲ್ಲ",
+        market_alert_delete: "ಅಳಿಸಿ",
+        market_alert_delete_confirm: "ಈ ಎಚ್ಚರಿಕೆಯನ್ನು ಅಳಿಸಬೇಕೇ?",
+        market_alert_banner: "🎯 ನಿಮ್ಮ {n} ಬೆಲೆ ಎಚ್ಚರಿಕೆ(ಗಳು) ಗುರಿ ತಲುಪಿವೆ!",
+        market_loading: "ಬೆಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+        market_error: "ಬೆಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. Django ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+        harvest_advisory_title: "🌾 ಕೊಯ್ಲು ಬೆಲೆ ಸಲಹೆ",
+        harvest_advisory_subtitle: "ಕೊಯ್ಲಿಗೆ ಹತ್ತಿರವಿರುವ ತಂಡಗಳು, ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಲಾಗಿದೆ",
+        harvest_advisory_none: "ಸದ್ಯಕ್ಕೆ ಕೊಯ್ಲಿಗೆ ಹತ್ತಿರವಿರುವ ತಂಡಗಳಿಲ್ಲ.",
+        harvest_advisory_stage: "ಹಂತ",
+        harvest_advisory_days_left: "ಕೊಯ್ಲಿಗೆ {n} ದಿನಗಳು",
+        harvest_advisory_today: "ಇಂದು ಕೊಯ್ಲು ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ",
+        harvest_advisory_overdue: "ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲಿಗಿಂತ {n} ದಿನ ತಡ",
+        harvest_advisory_no_date: "ಕೊಯ್ಲು ದಿನಾಂಕ ಹೊಂದಿಸಿಲ್ಲ",
+        harvest_advisory_no_price: "ಈ ಗೂಡಿನ ಪ್ರಕಾರಕ್ಕೆ ಇನ್ನೂ ಬೆಲೆ ಮಾಹಿತಿ ಇಲ್ಲ",
+        farm_cocoon_type_hint: "ಈ ತಂಡವನ್ನು ಕೊಯ್ಲು ಸಮಯದ ಸಲಹೆಗಾಗಿ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳೊಂದಿಗೆ ಹೊಂದಿಸುತ್ತದೆ.",
+    },
+
+    hi: {
+        // Navbar
+        brand: "🐛 रेशमकीट देखभाल",
+        nav_dashboard: "🏠 डैशबोर्ड",
+        nav_detect: "🔬 रोग पहचान",
+        nav_farm: "🌿 खेत अनुसूची",
+        nav_treatment: "💊 उपचार",
+        nav_logout: "🚪 लॉग आउट",
+
+        // Login Page
+        login_title: "रेशमकीट देखभाल",
+        login_subtitle: "AI-संचालित रोग पहचान प्रणाली",
+        login_username: "उपयोगकर्ता नाम",
+        login_password: "पासवर्ड",
+        login_btn: "🔐 लॉगिन",
+        login_loading: "⏳ लॉगिन हो रहा है...",
+        login_register_link: "खाता नहीं है?",
+        login_register_here: "यहाँ पंजीकरण करें",
+        login_error_empty: "कृपया उपयोगकर्ता नाम और पासवर्ड दर्ज करें!",
+        login_error_invalid: "गलत उपयोगकर्ता नाम या पासवर्ड!",
+        login_error_server: "सर्वर त्रुटि! Django चल रहा है यह सुनिश्चित करें।",
+
+        // Register Page
+        register_title: "खाता बनाएं",
+        register_subtitle: "रेशमकीट देखभाल प्लेटफॉर्म से जुड़ें",
+        register_username: "उपयोगकर्ता नाम *",
+        register_email: "ईमेल",
+        register_firstname: "पहला नाम",
+        register_lastname: "अंतिम नाम",
+        register_phone: "फोन नंबर",
+        register_village: "गाँव",
+        register_district: "जिला",
+        register_state: "राज्य",
+        register_farm_area: "खेत क्षेत्र (एकड़)",
+        register_password: "पासवर्ड *",
+        register_confirm_password: "पासवर्ड पुष्टि करें *",
+        register_btn: "✅ खाता बनाएं",
+        register_loading: "⏳ खाता बनाया जा रहा है...",
+        register_login_link: "पहले से खाता है?",
+        register_login_here: "यहाँ लॉगिन करें",
+        register_success: "✅ खाता बनाया गया! लॉगिन पर पुनर्निर्देशित किया जा रहा है...",
+        register_error_required: "उपयोगकर्ता नाम और पासवर्ड आवश्यक हैं!",
+        register_error_password: "पासवर्ड मेल नहीं खाते!",
+
+        // Dashboard
+        dashboard_welcome: "🏠 स्वागत है,",
+        dashboard_total_batches: "कुल बैच",
+        dashboard_active_batches: "सक्रिय बैच",
+        dashboard_harvested: "कटाई",
+        dashboard_disease_scans: "रोग स्कैन",
+        dashboard_quick_actions: "⚡ त्वरित क्रियाएं",
+        dashboard_detect_now: "🔬 अभी रोग पहचानें",
+        dashboard_add_batch: "🌿 खेत बैच जोड़ें",
+        dashboard_view_treatment: "💊 उपचार देखें",
+        dashboard_recent_batches: "🌿 हाल के खेत बैच",
+        dashboard_recent_scans: "🔬 हाल के रोग स्कैन",
+        dashboard_batch_name: "बैच नाम",
+        dashboard_stage: "वर्तमान चरण",
+        dashboard_start_date: "प्रारंभ तिथि",
+        dashboard_harvest_date: "अपेक्षित कटाई",
+        dashboard_days_running: "चलने के दिन",
+        dashboard_date: "तारीख",
+        dashboard_result: "परिणाम",
+        dashboard_confidence: "विश्वास",
+        dashboard_treatment_summary: "उपचार सारांश",
+        dashboard_no_batches: "अभी तक कोई बैच नहीं।",
+        dashboard_no_scans: "अभी तक कोई स्कैन नहीं।",
+        dashboard_add_one: "एक जोड़ें!",
+        dashboard_scan_now: "अभी स्कैन करें!",
+
+        // Detect Page
+        detect_title: "🔬 AI रोग पहचान",
+        detect_upload_title: "रेशमकीट छवि अपलोड करें",
+        detect_upload_click: "अपलोड करने के लिए क्लिक करें",
+        detect_upload_or: "या खींचें और छोड़ें",
+        detect_upload_formats: "JPG, PNG छवियों का समर्थन करता है",
+        detect_btn: "🔍 अभी रोग पहचानें",
+        detect_analyzing: "AI द्वारा छवि का विश्लेषण किया जा रहा है... कृपया प्रतीक्षा करें...",
+        detect_history_title: "📋 पहचान इतिहास",
+        detect_image: "छवि",
+        detect_scan_another: "🔄 दूसरी छवि स्कैन करें",
+        detect_treatment_label: "🩺 उपचार अनुशंसा:",
+        detect_all_predictions: "📊 सभी भविष्यवाणियां:",
+        detect_selected: "चुना गया",
+        detect_click_detect: "विश्लेषण के लिए \"अभी रोग पहचानें\" क्लिक करें",
+
+        // Farm Page
+        farm_title: "🌿 खेत अनुसूची प्रबंधक",
+        farm_add_title: "➕ नया बैच जोड़ें",
+        farm_batch_name: "बैच नाम *",
+        farm_batch_placeholder: "जैसे बैच A - जून 2026",
+        farm_stage: "वर्तमान चरण",
+        farm_start_date: "प्रारंभ तिथि *",
+        farm_harvest_date: "अपेक्षित कटाई तिथि",
+        farm_notes: "नोट्स",
+        farm_notes_placeholder: "इस बैच के बारे में कोई नोट्स...",
+        farm_add_btn: "➕ बैच जोड़ें",
+        farm_adding: "⏳ जोड़ा जा रहा है...",
+        farm_all_batches: "📋 सभी बैच",
+        farm_update_stage: "चरण अपडेट करें",
+        farm_action: "क्रिया",
+        farm_delete: "🗑️ हटाएं",
+        farm_delete_confirm: "बैच हटाएं? इसे वापस नहीं किया जा सकता।",
+        farm_no_batches: "अभी तक कोई बैच नहीं। ऊपर एक जोड़ें!",
+        farm_error_required: "बैच नाम और प्रारंभ तिथि आवश्यक हैं!",
+        farm_success: "बैच सफलतापूर्वक जोड़ा गया!",
+        farm_days: "दिन",
+        stage_egg: "🥚 अंडा चरण",
+        stage_instar1: "1वां इनस्टार",
+        stage_instar2: "2वां इनस्टार",
+        stage_instar3: "3वां इनस्टार",
+        stage_instar4: "4वां इनस्टार",
+        stage_instar5: "5वां इनस्टार",
+        stage_spinning: "🌀 कताई / कोकून",
+        stage_harvested: "✅ कटाई की गई",
+
+        // Treatment Page
+        treatment_title: "💊 रोग उपचार मार्गदर्शिका",
+        treatment_search: "उपचार खोजें",
+        treatment_search_placeholder: "रोग के नाम से खोजें...",
+        treatment_cause: "🦠 कारण:",
+        treatment_symptoms: "🔍 लक्षण:",
+        treatment_treatment: "💊 उपचार:",
+        treatment_prevention: "🛡️ रोकथाम:",
+        treatment_severity: "गंभीरता",
+        treatment_loading: "उपचार मार्गदर्शिकाएं लोड हो रही हैं...",
+        treatment_no_results: "कोई उपचार मार्गदर्शिका नहीं मिली।",
+
+        // Disease results
+        disease_healthy: "✅ स्वस्थ",
+        disease_diseased: "⚠️ रोग पाया गया",
+        severity_high: "उच्च",
+        severity_medium: "मध्यम",
+        severity_low: "निम्न",
+
+        lang_label: "🌐 भाषा:",
+
+        // New keys
+        disease_healthy_status: "✅ स्वस्थ",
+        disease_diseased_status: "⚠️ रोग पाया गया",
+        immediate_action_label: "🚨 तत्काल कार्रवाई आवश्यक:",
+        treatment_label: "🩺 उपचार अनुशंसा:",
+        all_predictions_label: "📊 सभी भविष्यवाणियां:",
+        scan_another: "🔄 दूसरी छवि स्कैन करें",
+        immediate_healthy: "तत्काल कोई कार्रवाई आवश्यक नहीं। नियमित निगरानी और दैनिक देखभाल जारी रखें।",
+        immediate_diseased: `🚨 तत्काल कार्रवाई आवश्यक:
+
+1. संक्रमित लार्वा को स्वस्थ लार्वा से अभी अलग करें
+2. लक्षणों से रोग पहचानें:
+   🟡 पीला/सूजा हुआ चमकदार शरीर   → घसेरी (NPV वायरस)
+   ⚪ शरीर पर सफेद रुई जैसा पाउडर → सफेद मस्कर्डाइन (कवक)
+   ⚫ काला/मुलायम शरीर + दुर्गंध   → फ्लैचेरी (बैक्टीरिया/वायरस)
+   🔵 शरीर पर काली मिर्च जैसे दाग  → पेब्रिन — सभी बैच नष्ट करें
+   🟢 मृत लार्वा पर हरा फफूंद      → हरी मस्कर्डाइन (कवक)
+   💀 काले धब्बे + अचानक मृत्यु    → सेप्टिसीमिया (बैक्टीरिया)
+
+3. तुरंत पालन बिस्तर पर चूना पाउडर लगाएं
+4. संक्रमित लार्वा को हटाकर पालन स्थल से दूर जलाएं या दफनाएं
+5. पालन ट्रे को 2% फॉर्मलिन या ब्लीच घोल से कीटाणुरहित करें
+6. हवादार बनाएं — खिड़कियां और दरवाजे खोलें
+7. स्थिति नियंत्रण में आने तक भोजन देना बंद करें
+8. तुरंत निकटतम रेशम विभाग अधिकारी से संपर्क करें`,
+
+        // Market Prices
+        nav_market: "📈 बाज़ार भाव",
+        dashboard_view_market: "📈 बाज़ार भाव देखें",
+        market_title: "📈 कोकून बाज़ार भाव",
+        market_filters: "🔍 फ़िल्टर",
+        market_cocoon_type: "कोकून का प्रकार",
+        market_type_bivoltine: "बाइवोल्टाइन",
+        market_type_crossbreed: "क्रॉसब्रीड (संकर)",
+        market_type_multivoltine: "मल्टीवोल्टाइन",
+        market_all_markets: "सभी बाज़ार",
+        market_market: "बाज़ार (चार्ट के लिए)",
+        market_chart_period: "चार्ट की अवधि",
+        market_days_7: "पिछले 7 दिन",
+        market_days_14: "पिछले 14 दिन",
+        market_days_30: "पिछले 30 दिन",
+        market_best_price: "सर्वोत्तम भाव",
+        market_week_avg: "7 दिन का औसत",
+        market_markets_reporting: "भाव देने वाले बाज़ार",
+        market_price_date: "भाव की तारीख़",
+        market_date_today: "आज",
+        market_date_latest: "नवीनतम उपलब्ध",
+        market_rec_sell: "✅ बेचने का अच्छा समय! ₹{current}/किग्रा का भाव 7 दिन के औसत ₹{avg}/किग्रा से अधिक है।",
+        market_rec_wait: "⏳ प्रतीक्षा करना बेहतर होगा। ₹{current}/किग्रा का भाव 7 दिन के औसत ₹{avg}/किग्रा से कम है।",
+        market_rec_stable: "📊 भाव स्थिर है: ₹{current}/किग्रा (7 दिन का औसत ₹{avg}/किग्रा)।",
+        market_rec_none: "अभी कोई सुझाव उपलब्ध नहीं है।",
+        market_prices_title: "🏪 बाज़ार-वार भाव",
+        market_th_market: "बाज़ार",
+        market_th_district: "ज़िला",
+        market_th_price: "भाव (₹/किग्रा)",
+        market_th_range: "न्यूनतम – अधिकतम",
+        market_th_quantity: "मात्रा (किग्रा)",
+        market_th_change: "पिछले भाव से बदलाव",
+        market_trend_up: "▲ बढ़ा",
+        market_trend_down: "▼ घटा",
+        market_trend_same: "– कोई बदलाव नहीं",
+        market_trend_new: "नया",
+        market_no_prices: "अभी कोई भाव उपलब्ध नहीं है।",
+        market_history_title: "📊 भाव का रुझान (औसत ₹/किग्रा)",
+        market_no_history: "इस अवधि के लिए कोई इतिहास उपलब्ध नहीं है।",
+        market_alerts_title: "🔔 भाव अलर्ट",
+        market_alert_target: "सर्वोत्तम भाव इस स्तर पर पहुँचने पर सूचित करें (₹/किग्रा)",
+        market_alert_set: "अलर्ट सेट करें",
+        market_alert_saved: "✅ अलर्ट सेट हो गया!",
+        market_alert_invalid: "0 से अधिक मान्य भाव दर्ज करें।",
+        market_alert_none: "आपका कोई सक्रिय अलर्ट नहीं है।",
+        market_alert_goal: "लक्ष्य",
+        market_alert_reached: "🎯 लक्ष्य पूरा हुआ! {market} में भाव ₹{price}/किग्रा है।",
+        market_alert_waiting: "प्रतीक्षा… अभी सर्वोत्तम भाव ₹{price}/किग्रा",
+        market_alert_no_data: "अभी कोई भाव डेटा नहीं",
+        market_alert_delete: "हटाएँ",
+        market_alert_delete_confirm: "क्या यह अलर्ट हटाना है?",
+        market_alert_banner: "🎯 आपके {n} भाव अलर्ट लक्ष्य तक पहुँच गए हैं!",
+        market_loading: "भाव लोड हो रहे हैं...",
+        market_error: "भाव लोड नहीं हो सके। जाँचें कि Django चल रहा है।",
+        harvest_advisory_title: "🌾 कटाई भाव सलाह",
+        harvest_advisory_subtitle: "कटाई के करीब बैच, आज के बाज़ार भाव के साथ मिलाए गए",
+        harvest_advisory_none: "अभी कटाई के करीब कोई बैच नहीं है।",
+        harvest_advisory_stage: "चरण",
+        harvest_advisory_days_left: "कटाई में {n} दिन",
+        harvest_advisory_today: "आज कटाई अपेक्षित है",
+        harvest_advisory_overdue: "अपेक्षित कटाई से {n} दिन देर",
+        harvest_advisory_no_date: "कटाई की तारीख़ तय नहीं",
+        harvest_advisory_no_price: "इस कोकून प्रकार के लिए अभी कोई भाव नहीं",
+        farm_cocoon_type_hint: "इस बैच को कटाई के समय की सलाह के लिए बाज़ार भाव से मिलाता है।",
+    }
+};
+
+// ── Get current language ────────────────────
+function getLang() {
+    return localStorage.getItem('language') || 'en';
+}
+
+// ── Set language ────────────────────────────
+function setLang(lang) {
+    localStorage.setItem('language', lang);
+    location.reload();
+}
+
+// ── Get translation ─────────────────────────
+function t(key) {
+    const lang = getLang();
+    return TRANSLATIONS[lang][key] || TRANSLATIONS['en'][key] || key;
+}
+
+// ── Language Switcher HTML ──────────────────
+function getLangSwitcher() {
+    const lang = getLang();
+    return `
+        <div style="display:flex;align-items:center;gap:8px;">
+            <span style="color:white;font-size:13px;">${t('lang_label')}</span>
+            <select onchange="setLang(this.value)"
+                style="padding:5px 10px;border-radius:20px;border:none;
+                       background:rgba(255,255,255,0.2);color:white;
+                       cursor:pointer;font-size:13px;">
+                <option value="en" ${lang==='en'?'selected':''}>English</option>
+                <option value="kn" ${lang==='kn'?'selected':''}>ಕನ್ನಡ</option>
+                <option value="hi" ${lang==='hi'?'selected':''}>हिंदी</option>
+            </select>
+        </div>`;
+}
+
+// ── Navbar HTML ─────────────────────────────
+function getNavbar(activePage) {
+    return `
+    <nav class="navbar">
+        <a href="dashboard.html" class="navbar-brand">${t('brand')}</a>
+        <ul class="navbar-links">
+            <li><a href="dashboard.html" ${activePage==='dashboard'?'class="active"':''}>${t('nav_dashboard')}</a></li>
+            <li><a href="detect.html"    ${activePage==='detect'?'class="active"':''}>${t('nav_detect')}</a></li>
+            <li><a href="farm.html"      ${activePage==='farm'?'class="active"':''}>${t('nav_farm')}</a></li>
+            <li><a href="treatment.html" ${activePage==='treatment'?'class="active"':''}>${t('nav_treatment')}</a></li>
+            <li><a href="market.html"    ${activePage==='market'?'class="active"':''}>${t('nav_market')}</a></li>
+            <li>${getLangSwitcher()}</li>
+            <li><button class="logout-btn" onclick="handleLogout()">${t('nav_logout')}</button></li>
+        </ul>
+    </nav>`;
+}

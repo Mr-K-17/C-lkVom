@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkworm Care — Farm Schedule</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div class="page-container">
+    <h1 class="page-title" id="farm_title"></h1>
+    <div class="card">
+        <h2 id="farm_add_title"></h2>
+        <div id="form-error" class="alert alert-error" style="display:none"></div>
+        <div id="form-success" class="alert alert-success" style="display:none"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+            <div class="form-group">
+                <label id="lbl_batch_name"></label>
+                <input type="text" id="batch_name" />
+            </div>
+            <div class="form-group">
+                <label id="lbl_stage"></label>
+                <select id="current_stage"></select>
+            </div>
+            <div class="form-group">
+                <label id="lbl_start_date"></label>
+                <input type="date" id="start_date" onchange="autoCalculateHarvest()" />
+            </div>
+            <div class="form-group">
+                <label id="lbl_harvest_date"></label>
+                <input type="date" id="expected_harvest_date" />
+                <p style="font-size:12px;color:#2d7a1f;margin-top:4px;" id="harvest_hint"></p>
+            </div>
+        </div>
+        <div class="form-group">
+            <label id="lbl_notes"></label>
+            <textarea id="notes" rows="3"></textarea>
+        </div>
+        <button class="btn-primary" onclick="addBatch()" id="add-btn"></button>
+    </div>
+    <div class="card">
+        <h2 id="farm_all_batches"></h2>
+        <div class="table-container">
+            <table>
+                <thead><tr>
+                    <th id="th_batch_name"></th>
+                    <th id="th_stage"></th>
+                    <th id="th_start_date"></th>
+                    <th id="th_harvest_date"></th>
+                    <th id="th_days_running"></th>
+                    <th id="th_update_stage"></th>
+                    <th id="th_action"></th>
+                </tr></thead>
+                <tbody id="batches-tbody">
+                    <tr><td colspan="7" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/harvest_translations.js"></script>
+<script>
+    checkLogin();
+    document.getElementById('navbar-container').innerHTML = getNavbar('farm');
+
+    const stageKeys = ['egg','instar1','instar2','instar3','instar4','instar5','spinning','harvested'];
+
+    // Silkworm rearing cycle = 28-30 days from egg to cocoon
+    const REARING_DAYS = 28;
+
+    function autoCalculateHarvest() {
+        const startDate = document.getElementById('start_date').value;
+        if (!startDate) return;
+        const start   = new Date(startDate);
+        const harvest = new Date(start);
+        harvest.setDate(harvest.getDate() + REARING_DAYS);
+        const harvestStr = harvest.toISOString().split('T')[0];
+        document.getElementById('expected_harvest_date').value = harvestStr;
+        document.getElementById('harvest_hint').textContent =
+            `🌱 Auto-calculated: ${REARING_DAYS} days rearing cycle (Standard silkworm cycle)`;
+    }
+
+    function applyTranslations() {
+        document.getElementById('farm_title').textContent       = t('farm_title');
+        document.getElementById('farm_add_title').textContent   = t('farm_add_title');
+        document.getElementById('lbl_batch_name').textContent   = t('farm_batch_name');
+        document.getElementById('lbl_stage').textContent        = t('farm_stage');
+        document.getElementById('lbl_start_date').textContent   = t('farm_start_date');
+        document.getElementById('lbl_harvest_date').textContent = t('farm_harvest_date');
+        document.getElementById('lbl_notes').textContent        = t('farm_notes');
+        document.getElementById('add-btn').textContent          = t('farm_add_btn');
+        document.getElementById('farm_all_batches').textContent = t('farm_all_batches');
+        document.getElementById('th_batch_name').textContent    = t('dashboard_batch_name');
+        document.getElementById('th_stage').textContent         = t('dashboard_stage');
+        document.getElementById('th_start_date').textContent    = t('dashboard_start_date');
+        document.getElementById('th_harvest_date').textContent  = t('dashboard_harvest_date');
+        document.getElementById('th_days_running').textContent  = t('dashboard_days_running');
+        document.getElementById('th_update_stage').textContent  = t('farm_update_stage');
+        document.getElementById('th_action').textContent        = t('farm_action');
+        document.getElementById('batch_name').placeholder       = t('farm_batch_placeholder');
+        document.getElementById('notes').placeholder            = t('farm_notes_placeholder');
+
+        // Fill stage dropdown
+        const select = document.getElementById('current_stage');
+        select.innerHTML = stageKeys.map(s =>
+            `<option value="${s}">${t('stage_'+s)}</option>`
+        ).join('');
+    }
+    applyTranslations();
+
+    // Set today as default start date and auto-calculate harvest
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('start_date').value = today;
+    autoCalculateHarvest();
+
+    async function addBatch() {
+        const btn        = document.getElementById('add-btn');
+        const errorDiv   = document.getElementById('form-error');
+        const successDiv = document.getElementById('form-success');
+        const data = {
+            batch_name:            document.getElementById('batch_name').value.trim(),
+            current_stage:         document.getElementById('current_stage').value,
+            start_date:            document.getElementById('start_date').value,
+            expected_harvest_date: document.getElementById('expected_harvest_date').value || null,
+            notes:                 document.getElementById('notes').value.trim()
+        };
+        if (!data.batch_name || !data.start_date) {
+            errorDiv.style.display = 'block';
+            errorDiv.textContent   = t('farm_error_required');
+            return;
+        }
+        btn.disabled    = true;
+        btn.textContent = t('farm_adding');
+        errorDiv.style.display   = 'none';
+        successDiv.style.display = 'none';
+        try {
+            const result = await createScheduleAPI(data);
+            if (result.batch) {
+                successDiv.style.display = 'block';
+                successDiv.textContent   = `✅ "${data.batch_name}" ${t('farm_success')}`;
+                document.getElementById('batch_name').value            = '';
+                document.getElementById('notes').value                 = '';
+                document.getElementById('start_date').value            = today;
+                autoCalculateHarvest();
+                loadBatches();
+            } else {
+                errorDiv.style.display = 'block';
+                errorDiv.textContent   = JSON.stringify(result);
+            }
+        } catch(e) {
+            errorDiv.style.display = 'block';
+            errorDiv.textContent   = 'Error! Please try again.';
+        }
+        btn.disabled    = false;
+        btn.textContent = t('farm_add_btn');
+    }
+
+    async function updateStage(id, select) {
+        try {
+            await updateStageAPI(id, select.value);
+            loadBatches();
+        } catch(e) { alert('Error updating stage.'); }
+    }
+
+    async function deleteBatch(id, name) {
+        if (!confirm(t('farm_delete_confirm'))) return;
+        try {
+            await deleteScheduleAPI(id);
+            loadBatches();
+        } catch(e) { alert('Error deleting batch.'); }
+    }
+
+    async function loadBatches() {
+        try {
+            const batches = await getSchedulesAPI();
+            const tbody   = document.getElementById('batches-tbody');
+            if (!Array.isArray(batches) || batches.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#777;">${t('farm_no_batches')}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = batches.map(b => `
+                <tr>
+                    <td><strong>${b.batch_name}</strong><br>
+                        <small style="color:#777">${b.notes||''}</small>
+                    </td>
+                    <td><span class="badge badge-egg">${t('stage_'+b.current_stage)||b.current_stage}</span></td>
+                    <td>${b.start_date}</td>
+                    <td>${b.expected_harvest_date||'-'}</td>
+                    <td><strong>${b.days_running}</strong> ${t('farm_days')}</td>
+                    <td>
+                        <select onchange="updateStage(${b.id},this)"
+                            style="padding:5px;border-radius:5px;border:1px solid #ccc;">
+                            ${stageKeys.map(s =>
+                                `<option value="${s}" ${s===b.current_stage?'selected':''}>${t('stage_'+s)}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn-danger" onclick="deleteBatch(${b.id},'${b.batch_name}')">
+                            ${t('farm_delete')}
+                        </button>
+                    </td>
+                </tr>`).join('');
+        } catch(e) { console.error(e); }
+    }
+    loadBatches();
+</script>
+</body>
+</html>
